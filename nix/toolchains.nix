@@ -6,7 +6,7 @@ let
   custom = import ./custom.nix { inherit pkgs packagesAt; };
   main = custom.${key} or (pinned key);
   old = packagesAt "9d21fe813fd96afd4a08d5437186ebe438546693";
-  mpi = pinned "10006";
+  mpi = pinned "10008";
   mpiPython = (pinned "10010").withPackages (ps: [ (ps.mpi4py.override { inherit mpi; }) ]);
   interpreter = if entry ? python_packages then
     main.withPackages (ps: map (name: ps.${name}) entry.python_packages)
@@ -25,10 +25,8 @@ let
     "108" = [ pkgs.stdenv.cc ];
     "10003" = [ pkgs.stdenv.cc ];
     "10009" = [ pkgs.stdenv.cc ];
-    "10006" = [ (packagesAt "718895c14907b60069520b6394b4dbb6e3aa9c33").stdenv.cc pkgs.patchelf ];
     "67" = [ (packagesAt "4aa5466cbc741097218a1c494a7b832a17d1967d").stdenv.cc ];
     "69" = [ (pinned "69").stdenv.cc ];
-    "10007" = [ (packagesAt "718895c14907b60069520b6394b4dbb6e3aa9c33").stdenv.cc pkgs.patchelf ];
     "10008" = [ mpiPython ];
     "10011" = [ pkgs.jq ];
   };

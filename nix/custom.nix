@@ -3,6 +3,28 @@ let
   old = packagesAt "9d21fe813fd96afd4a08d5437186ebe438546693";
   sources = builtins.fromJSON (builtins.readFile ./sources.json);
   source = key: pkgs.fetchurl sources.${key};
+  # Build MPI and its submission compiler against the same glibc.
+  mpiPackages = packagesAt "718895c14907b60069520b6394b4dbb6e3aa9c33";
+  mpiStdenv = mpiPackages.overrideCC mpiPackages.stdenv mpiPackages.gcc8;
+  mpi = mpiStdenv.mkDerivation rec {
+    pname = "openmpi";
+    version = "3.1.3";
+    src = mpiPackages.fetchurl {
+      url = "https://download.open-mpi.org/release/open-mpi/v3.1/openmpi-${version}.tar.bz2";
+      sha256 = "1dks11scivgaskjs5955y9wprsl12wr3gn5r7wfl0l8gq03l7q4b";
+    };
+    nativeBuildInputs = [ mpiPackages.perl ];
+    configureFlags = [ "--disable-mca-dso" "--disable-mpi-fortran"
+      "CC=${mpiStdenv.cc}/bin/gcc" "CXX=${mpiStdenv.cc}/bin/g++" ];
+    enableParallelBuilding = true;
+    doInstallCheck = true;
+    installCheckPhase = ''
+      "$out/bin/mpiexec" --version | grep -F '3.1.3'
+      for wrapper in mpicc mpicxx; do
+        test "$("$out/bin/$wrapper" -dumpfullversion)" = '8.4.0'
+      done
+    '';
+  };
   # Swift's Ubuntu binary links to Debian's libedit.so.2 ABI.
   swiftLibedit = pkgs.stdenv.mkDerivation {
     name = "libedit2-3.1-20191231";
@@ -74,6 +96,8 @@ let
     ignore = [ "libtcl8.6.so" "libtk8.6.so" ];
   };
 in {
+  "10006" = mpi;
+  "10007" = mpi;
   "46" = old.stdenv.mkDerivation {
     name = "bash-5.0";
     src = source "bash";

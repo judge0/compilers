@@ -1,5 +1,5 @@
 id = 10008
 name = "MPI (OpenRTE 3.1.3) with Python (3.7.7)"
 source_file = "script.py"
-toolchain = "10006"
+toolchain = "10008"
 run = "mpiexec --mca plm_rsh_agent /bin/false --oversubscribe -n 2 python3 script.py"

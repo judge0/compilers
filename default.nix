@@ -49,10 +49,6 @@ let
           objc_libs=${pkgs.gnustep-libobjc}/lib
           objc_headers=${pkgs.gnustep-libobjc}/include
         ''}
-        ${lib.optionalString (builtins.elem entry.id [10006 10007]) ''
-          export OMPI_CC=${pinned "10012"}/bin/gcc OMPI_CXX=${pinned "10012"}/bin/g++
-          mpi_loader=${(packagesAt "718895c14907b60069520b6394b4dbb6e3aa9c33").stdenv.cc.bintools.dynamicLinker}
-        ''}
         ${lib.optionalString (entry.id == 112) ''
           export JAVA_HOME=${pkgs.jdk17}
         ''}

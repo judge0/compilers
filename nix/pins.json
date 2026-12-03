@@ -229,7 +229,7 @@
     "rev": "160b762eda6d139ac10ae081f8f78d640dd523eb",
     "version": "10.0.1"
   },
-  "10006": {
+  "10008": {
     "attr": "openmpi",
     "rev": "43bd6a318e151cc724dd5071d8bf0e78d7b579da",
     "version": "3.1.3"

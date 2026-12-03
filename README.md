@@ -48,6 +48,8 @@ Each config declares `id`, `name`, and `run`. Omit `compile` for entries without
 
 By default the runner tests three greetings. For a different assertion, add a `[test]` table and set `check` to `"fixed-output"`, `"junit"`, `"gtest"`, or `"nunit"`. This setting selects the assertion; it does not skip execution. The multi-file entry owns a `fixture/` directory, which the runner archives before each test. Test settings and fixture files are not part of the public JSON catalog.
 
+MPI C (`10006`) and MPI C++ (`10007`) declare separate toolchain keys. Both use the [same Nix package](nix/custom.nix), which builds Open MPI 3.1.3 with GCC and G++ 8.4.0 against one glibc. During installation, the package checks the `mpiexec` version and the compiler versions reported by `mpicc` and `mpicxx`. Each submission compiles with its language’s wrapper and runs with two local MPI processes. MPI Python (`10008`) keeps its previously pinned Open MPI package for `mpi4py`.
+
 ### How other entries differ
 
 | Entry | Input | Worker behavior |
@@ -103,7 +105,7 @@ At commit `4ea520e` (Isolate `v2.7`), 94 of 101 Docker standalone tests passed. 
 | Entry | Where it failed | Diagnostic |
 | --- | --- | --- |
 | `10004` Java 14 and `10005` JUnit | Image build (resolved) | The OpenJDK source build failed on missing `.vardeps` files. Commit `f5b12f4` packages the upstream binary instead. Both standalone entries passed offline on Docker and rootful Podman. |
-| `10006` MPI C and `10007` MPI C++ | Program startup after successful compilation | The executable loaded incompatible glibc components. The `librt.so.1` from glibc 2.27 reported `undefined symbol: __clock_nanosleep, version GLIBC_PRIVATE`. Both programs stopped before printing a greeting. |
+| `10006` MPI C and `10007` MPI C++ | Program startup after successful compilation | The old recipes rewrote the executable’s loader and mixed glibc versions. Both failed on `__clock_nanosleep, version GLIBC_PRIVATE`. The new recipes use the loader selected by the compiler and run the executable without patching it. MPI C passed the standalone Docker test with two processes. |
 | `10011` Bosque | First execution with empty stdin | The run wrapper exited with status 1. It saves Bosque output to `bosque.json`, then uses `jq` to extract the result. The log contains neither that output nor the failing command, so the cause is unknown. |
 | `10029` C# (.NET SDK 7) | SDK startup during `dotnet build` | NuGet could not create the named lock `NuGet-Migrations`. The exception reported insufficient storage, but the log does not establish that the host disk was full or explain why lock creation failed. |
 | `10030` C# (.NET SDK 8) | SDK startup during `dotnet build` | .NET reported that it could not find a valid ICU package, the library it uses for language and locale support. It aborted while initializing console encoding, before compiling the submission. |
