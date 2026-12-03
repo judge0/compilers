@@ -1,0 +1,5 @@
+id = 46
+name = "Bash (5.0.0)"
+source_file = "script.sh"
+toolchain = "46"
+run = "bash script.sh"

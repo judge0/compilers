@@ -1,0 +1,6 @@
+id = 106
+name = "Go (1.22.0)"
+source_file = "main.go"
+toolchain = "106"
+compile = "env GOCACHE=/tmp/go-cache GOFLAGS=-trimpath go build -ldflags=-buildid= -o main main.go || test -x main"
+run = "./main"

@@ -1,0 +1,6 @@
+id = 10009
+name = "Nim (stable)"
+source_file = "main.nim"
+toolchain = "10009"
+compile = "nim c --nimcache:/tmp/nimcache main.nim"
+run = "./main"

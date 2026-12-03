@@ -1,0 +1,6 @@
+id = 75
+name = "C (Clang 7.0.1)"
+source_file = "main.c"
+toolchain = "75"
+compile = "clang main.c -o main"
+run = "./main"

@@ -1,0 +1,5 @@
+id = 10011
+name = "Bosque (latest)"
+source_file = "main.bsq"
+toolchain = "10011"
+run = "cp main.bsq main.bsqapi && cp \"$profile/package.json\" package.json && args=$(jq -Rsc '[rtrimstr(\"\\n\")]') && bosque run --args \"$args\" > bosque.json && jq -er 'select(.status == \"success\").value' bosque.json"

@@ -1,0 +1,8 @@
+id = 82
+name = "SQL (SQLite 3.27.2)"
+source_file = "script.sql"
+toolchain = "82"
+run = "sqlite3 db.sqlite < script.sql"
+
+[test]
+check = "fixed-output"

@@ -1,0 +1,5 @@
+id = 64
+name = "Lua (5.3.5)"
+source_file = "script.lua"
+toolchain = "64"
+run = "lua script.lua"

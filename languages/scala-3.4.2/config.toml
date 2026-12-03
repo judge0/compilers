@@ -1,0 +1,6 @@
+id = 112
+name = "Scala (3.4.2)"
+source_file = "Main.scala"
+toolchain = "112"
+compile = "scalac Main.scala"
+run = "scala Main"

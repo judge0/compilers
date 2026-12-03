@@ -1,0 +1,6 @@
+id = 69
+name = "Prolog (GNU Prolog 1.4.5)"
+source_file = "main.pro"
+toolchain = "69"
+compile = "gplc --no-top-level --linker \"$(command -v gcc)\" main.pro"
+run = "./main"

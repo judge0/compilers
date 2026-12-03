@@ -1,0 +1,5 @@
+id = 63
+name = "JavaScript (Node.js 12.14.0)"
+source_file = "script.js"
+toolchain = "63"
+run = "node script.js"

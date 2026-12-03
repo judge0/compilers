@@ -3,7 +3,8 @@ set -euo pipefail
 
 selection=$1
 if [[ $selection == all ]]; then
-    mapfile -t ids < <(jq -r '.[].id' languages.json)
+    recipes=$(nix-instantiate --eval --strict --json nix/recipes.nix)
+    mapfile -t ids < <(jq -r '.[].id' <<< "$recipes")
 else
     ids=("$selection")
 fi

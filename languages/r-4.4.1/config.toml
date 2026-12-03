@@ -1,0 +1,5 @@
+id = 99
+name = "R (4.4.1)"
+source_file = "script.r"
+toolchain = "99"
+run = "Rscript script.r"

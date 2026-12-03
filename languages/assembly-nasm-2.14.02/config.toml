@@ -1,0 +1,6 @@
+id = 45
+name = "Assembly (NASM 2.14.02)"
+source_file = "main.asm"
+toolchain = "45"
+compile = "nasm -f elf64 main.asm -o main.o && ld -o main main.o"
+run = "./main"

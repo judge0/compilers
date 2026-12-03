@@ -1,0 +1,6 @@
+id = 76
+name = "C++ (Clang 7.0.1)"
+source_file = "main.cpp"
+toolchain = "75"
+compile = "clang++ main.cpp -o main"
+run = "./main"

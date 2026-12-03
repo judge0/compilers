@@ -1,0 +1,6 @@
+id = 10001
+name = "C (Clang 10.0.1)"
+source_file = "main.c"
+toolchain = "10001"
+compile = "clang main.c -o main"
+run = "./main"

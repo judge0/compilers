@@ -1,0 +1,6 @@
+id = 94
+name = "TypeScript (5.0.3)"
+source_file = "script.ts"
+toolchain = "94"
+compile = "tsc script.ts"
+run = "node script.js"

@@ -1,0 +1,6 @@
+id = 56
+name = "D (DMD 2.089.1)"
+source_file = "main.d"
+toolchain = "56"
+compile = "dmd main.d"
+run = "./main"

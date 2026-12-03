@@ -1,0 +1,6 @@
+id = 83
+name = "Swift (5.2.3)"
+source_file = "Main.swift"
+toolchain = "83"
+compile = "swiftc -tools-directory \"$(dirname \"$(command -v clang)\")\" Main.swift -o main"
+run = "./main"

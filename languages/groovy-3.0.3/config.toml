@@ -1,0 +1,5 @@
+id = 88
+name = "Groovy (3.0.3)"
+source_file = "script.groovy"
+toolchain = "88"
+run = "groovy script.groovy"

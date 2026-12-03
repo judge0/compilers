@@ -1,0 +1,5 @@
+id = 92
+name = "Python (3.11.2)"
+source_file = "script.py"
+toolchain = "92"
+run = "python3 script.py"

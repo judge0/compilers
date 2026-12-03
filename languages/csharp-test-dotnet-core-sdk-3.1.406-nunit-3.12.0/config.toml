@@ -1,0 +1,9 @@
+id = 10023
+name = "C# Test (.NET Core SDK 3.1.406, NUnit 3.12.0)"
+source_file = "Test.cs"
+toolchain = "10021"
+compile = "cp \"$profile/Test.csproj\" . && dotnet restore --source \"$profile/packages\" && dotnet build --no-restore"
+run = "cat > submission.stdin && dotnet test --no-build --logger 'console;verbosity=detailed'"
+
+[test]
+check = "nunit"

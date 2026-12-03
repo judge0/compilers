@@ -1,0 +1,6 @@
+id = 51
+name = "C# (Mono 6.6.0.161)"
+source_file = "Main.cs"
+toolchain = "51"
+compile = "mcs Main.cs"
+run = "mono Main.exe"

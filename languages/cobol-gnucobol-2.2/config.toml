@@ -1,0 +1,6 @@
+id = 77
+name = "COBOL (GnuCOBOL 2.2)"
+source_file = "main.cob"
+toolchain = "77"
+compile = "cobc -free -x main.cob -o main"
+run = "./main"

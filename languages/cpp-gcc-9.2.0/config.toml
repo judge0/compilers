@@ -1,0 +1,6 @@
+id = 54
+name = "C++ (GCC 9.2.0)"
+source_file = "main.cpp"
+toolchain = "50"
+compile = "g++ main.cpp -o main"
+run = "./main"

@@ -1,0 +1,6 @@
+id = 104
+name = "C (Clang 18.1.8)"
+source_file = "main.c"
+toolchain = "104"
+compile = "clang main.c -o main"
+run = "./main"

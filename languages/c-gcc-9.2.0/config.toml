@@ -1,0 +1,6 @@
+id = 50
+name = "C (GCC 9.2.0)"
+source_file = "main.c"
+toolchain = "50"
+compile = "gcc main.c -o main"
+run = "./main"

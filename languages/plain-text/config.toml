@@ -1,0 +1,7 @@
+id = 43
+name = "Plain Text"
+source_file = "text.txt"
+run = "cat text.txt"
+
+[test]
+check = "fixed-output"

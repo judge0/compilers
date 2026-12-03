@@ -1,0 +1,4 @@
+id = 44
+name = "Executable"
+source_file = "a.out"
+run = "chmod +x a.out && ./a.out"

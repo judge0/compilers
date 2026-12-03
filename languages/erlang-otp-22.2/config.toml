@@ -1,0 +1,5 @@
+id = 58
+name = "Erlang (OTP 22.2)"
+source_file = "main.erl"
+toolchain = "58"
+run = "escript main.erl"

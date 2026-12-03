@@ -1,0 +1,6 @@
+id = 48
+name = "C (GCC 7.4.0)"
+source_file = "main.c"
+toolchain = "48"
+compile = "gcc main.c -o main"
+run = "./main"

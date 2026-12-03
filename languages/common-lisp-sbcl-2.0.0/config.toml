@@ -1,0 +1,5 @@
+id = 55
+name = "Common Lisp (SBCL 2.0.0)"
+source_file = "script.lisp"
+toolchain = "55"
+run = "sbcl --script script.lisp"

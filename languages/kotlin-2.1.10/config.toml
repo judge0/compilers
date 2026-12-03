@@ -1,0 +1,6 @@
+id = 111
+name = "Kotlin (2.1.10)"
+source_file = "Main.kt"
+toolchain = "111"
+compile = "kotlinc Main.kt -d main.jar"
+run = "kotlin -classpath main.jar MainKt"

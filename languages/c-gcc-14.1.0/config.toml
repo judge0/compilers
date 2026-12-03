@@ -1,0 +1,6 @@
+id = 103
+name = "C (GCC 14.1.0)"
+source_file = "main.c"
+toolchain = "103"
+compile = "gcc main.c -o main"
+run = "./main"

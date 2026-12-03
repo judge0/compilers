@@ -1,0 +1,5 @@
+id = 87
+name = "F# (.NET Core SDK 3.1.202)"
+source_file = "script.fsx"
+toolchain = "87"
+run = "mkdir -p ~/.dotnet && touch ~/.dotnet/3.1.202.dotnetFirstUseSentinel && dotnet fsi --exec script.fsx"

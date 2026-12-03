@@ -1,0 +1,6 @@
+id = 10032
+name = "Python for ML (3.13.2)"
+source_file = "script.py"
+toolchain = "109"
+python_packages = ["numpy"]
+run = "python3 script.py"

@@ -1,0 +1,6 @@
+id = 90
+name = "Dart (2.19.2)"
+source_file = "main.dart"
+toolchain = "90"
+compile = "dart compile exe main.dart -o main"
+run = "./main"

@@ -1,0 +1,9 @@
+id = 10005
+name = "Java Test (OpenJDK 14.0.1, JUnit Platform Console Standalone 1.6.2)"
+source_file = "MainTest.java"
+toolchain = "10004"
+compile = "javac -cp \"$profile/junit.jar\" MainTest.java"
+run = "java -jar \"$profile/junit.jar\" --disable-ansi-colors --disable-banner -cp . -c MainTest"
+
+[test]
+check = "junit"

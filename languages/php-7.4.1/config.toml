@@ -1,0 +1,5 @@
+id = 68
+name = "PHP (7.4.1)"
+source_file = "script.php"
+toolchain = "68"
+run = "php script.php"

@@ -1,0 +1,5 @@
+id = 57
+name = "Elixir (1.9.4)"
+source_file = "script.exs"
+toolchain = "57"
+run = "elixir --erl '+S 2' script.exs"

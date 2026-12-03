@@ -1,0 +1,6 @@
+id = 47
+name = "Basic (FBC 1.07.1)"
+source_file = "main.bas"
+toolchain = "47"
+compile = "fbc -p \"$ncurses\" main.bas && patchelf --set-interpreter \"$loader\" --add-rpath \"$ncurses\" main"
+run = "./main"

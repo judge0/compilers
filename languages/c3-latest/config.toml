@@ -1,0 +1,6 @@
+id = 10003
+name = "C3 (latest)"
+source_file = "main.c3"
+toolchain = "10003"
+compile = "c3c compile main.c3 -o main"
+run = "./main"

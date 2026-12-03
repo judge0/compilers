@@ -1,0 +1,5 @@
+id = 72
+name = "Ruby (2.7.0)"
+source_file = "script.rb"
+toolchain = "72"
+run = "ruby script.rb"

@@ -1,0 +1,6 @@
+id = 67
+name = "Pascal (FPC 3.0.4)"
+source_file = "main.pas"
+toolchain = "67"
+compile = "fpc -Fl\"$fpc_libs\" -FD\"$fpc_bin\" main.pas"
+run = "./main"

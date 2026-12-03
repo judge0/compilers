@@ -1,0 +1,9 @@
+id = 10012
+name = "C++ Test (GCC 8.4.0, Google Test 1.8.1)"
+source_file = "main.cpp"
+toolchain = "10012"
+compile = "g++ -I\"$gtest_include\" -L\"$gtest_lib\" main.cpp -lgtest -lgtest_main -pthread -o main"
+run = "./main"
+
+[test]
+check = "gtest"

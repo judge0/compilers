@@ -1,0 +1,6 @@
+id = 62
+name = "Java (OpenJDK 13.0.1)"
+source_file = "Main.java"
+toolchain = "62"
+compile = "javac Main.java"
+run = "java Main"

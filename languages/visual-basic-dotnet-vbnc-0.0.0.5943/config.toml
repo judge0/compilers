@@ -1,0 +1,6 @@
+id = 84
+name = "Visual Basic.Net (vbnc 0.0.0.5943)"
+source_file = "Main.vb"
+toolchain = "84"
+compile = "vbnc Main.vb"
+run = "mono Main.exe"

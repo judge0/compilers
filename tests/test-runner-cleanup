@@ -23,12 +23,15 @@ def cli(*args):
 
 with tempfile.TemporaryDirectory() as tmp:
     context = Path(tmp)
-    for subdir in ('bin', 'tests/greetings/multi-file'):
+    for subdir in ('bin', 'tests', 'languages/fixture'):
         (context / subdir).mkdir(parents=True)
     shutil.copy(root / 'bin/run-tests', context / 'bin')
     shutil.copy('/bin/busybox', context)
     (context / 'tests/run-entry').touch()
-    (context / 'tests/greetings/script.py').touch()
+    (context / 'languages/fixture/test').touch()
+    (context / 'languages/fixture/config.toml').write_text(
+        'id = 1\nname = "fixture"\nsource_file = "test"\nrun = "true"\n'
+    )
     row = dict(id=1, name='fixture', source_file='test', compile_cmd='', run_cmd='true')
     (context / 'languages.json').write_text(json.dumps([row]))
     recipe = ('FROM scratch AS test-image\nCOPY busybox /bin/busybox\n'

@@ -1,0 +1,6 @@
+id = 110
+name = "C (Clang 19.1.7)"
+source_file = "main.c"
+toolchain = "110"
+compile = "clang main.c -o main"
+run = "./main"

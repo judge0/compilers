@@ -1,0 +1,6 @@
+id = 79
+name = "Objective-C (Clang 7.0.1)"
+source_file = "main.m"
+toolchain = "79"
+compile = "clang -fobjc-runtime=gnustep-2.0 -I\"$gnustep_headers\" -I\"$objc_headers\" main.m -L\"$base_libs\" -L\"$objc_libs\" -lgnustep-base -lobjc -o main"
+run = "./main"

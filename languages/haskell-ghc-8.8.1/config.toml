@@ -1,0 +1,6 @@
+id = 61
+name = "Haskell (GHC 8.8.1)"
+source_file = "main.hs"
+toolchain = "61"
+compile = "ghc main.hs -o main"
+run = "./main"

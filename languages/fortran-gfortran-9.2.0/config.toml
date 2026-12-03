@@ -1,0 +1,6 @@
+id = 59
+name = "Fortran (GFortran 9.2.0)"
+source_file = "main.f90"
+toolchain = "59"
+compile = "gfortran main.f90 -o main"
+run = "./main"

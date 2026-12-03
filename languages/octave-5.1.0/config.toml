@@ -1,0 +1,5 @@
+id = 66
+name = "Octave (5.1.0)"
+source_file = "script.m"
+toolchain = "66"
+run = "octave-cli -q --no-history script.m"

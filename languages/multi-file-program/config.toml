@@ -1,0 +1,4 @@
+id = 89
+name = "Multi-file program"
+compile = "if test -f compile; then /bin/bash compile; fi"
+run = "/bin/bash run"

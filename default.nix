@@ -17,7 +17,7 @@ let
   in if (toString (lib.getVersion package)) == pin.version then package else
     throw "${pin.attr}: expected ${pin.version}, got ${lib.getVersion package}";
   toolchains = import ./nix/toolchains.nix { inherit pkgs pinned packagesAt; };
-  definitions = builtins.fromJSON (builtins.readFile ./languages.json);
+  definitions = import ./nix/recipes.nix;
   selected = builtins.filter (entry: language == "all" || language == toString entry.id) definitions;
 
   buildEntry = entry: let

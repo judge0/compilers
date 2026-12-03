@@ -1,0 +1,6 @@
+id = 10007
+name = "MPI (OpenRTE 3.1.3) with C++ (GCC 8.4.0)"
+source_file = "main.cpp"
+toolchain = "10006"
+compile = "mpicxx main.cpp -o main"
+run = "patchelf --set-interpreter \"$mpi_loader\" ./main && mpiexec --mca plm_rsh_agent /bin/false --oversubscribe -n 2 ./main"

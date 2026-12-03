@@ -1,0 +1,6 @@
+id = 65
+name = "OCaml (4.09.0)"
+source_file = "main.ml"
+toolchain = "65"
+compile = "ocamlc -o main main.ml"
+run = "./main"

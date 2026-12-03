@@ -1,0 +1,6 @@
+id = 73
+name = "Rust (1.40.0)"
+source_file = "main.rs"
+toolchain = "73"
+compile = "rustc main.rs"
+run = "./main"

@@ -12,6 +12,10 @@ import signal
 import subprocess
 import sys
 import tempfile
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python 3.10
+    import tomli as tomllib
 import uuid
 import zipfile
 
@@ -20,17 +24,20 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("engine", choices=["docker", "podman"])
 parser.add_argument("selection", nargs="?", default="matrix", help="matrix, all, or one ID")
 args = parser.parse_args()
-definitions = json.loads((root / "languages.json").read_text())
+definitions = []
+for path in (root / 'languages').iterdir():
+    if path.is_dir():
+        with (path / 'config.toml').open('rb') as config:
+            recipe = tomllib.load(config)
+        recipe.setdefault('source_file', None)
+        recipe['directory'] = path
+        definitions.append(recipe)
+definitions.sort(key=lambda entry: entry['id'])
 ids = [str(entry["id"]) for entry in definitions]
+if len(ids) != len(set(ids)):
+    parser.error('duplicate language ID')
 if args.selection not in ["matrix", "all", *ids]:
     parser.error("unknown language ID")
-
-fixtures = {
-    96: "javafx.java", 10005: "junit.java", 10006: "mpi.c", 10007: "mpi.cpp",
-    10008: "mpi.py", 10012: "gtest.cpp", 10015: "gtest.cpp", 10023: "nunit.cs",
-    10010: "numpy.py", 10025: "numpy.py", 10031: "numpy.py", 10032: "numpy.py", 10033: "numpy.py",
-}
-
 
 state = Path('/var/lib/judge0-compilers-tests')
 owner_label = 'org.judge0.compilers.test-id'
@@ -113,14 +120,22 @@ def build_and_test(selection, directory, test_id):
             failed_ids.append(str(definition['id']))
             continue
         source = row["source_file"]
-        fixture = fixtures.get(row["id"], source)
+        fixtures = definition['directory']
+        if source is None:
+            files = fixtures / 'fixture'
+            fixtures = directory / str(row['id'])
+            fixtures.mkdir(exist_ok=True)
+            with zipfile.ZipFile(fixtures / 'multi-file.zip', 'w') as archive:
+                for path in sorted(files.rglob('*')):
+                    archive.write(path, path.relative_to(files))
+        check = definition.get('test', {}).get('check', 'greeting')
         print(f'{engine} {selection}: {row["id"]} {row["name"]}', flush=True)
         try:
             command([*run, "--privileged", "--cgroupns=private",
                         "--user=0", "-v", f"{root}/bin/init-test-cgroup:/init:ro",
-                        "-v", f"{root}/tests/run-entry:/test:ro", "-v", f"{directory}:/fixtures:ro",
-                        tag, "/init", "/test", str(row["id"]), source or "null", row["compile_cmd"] or "",
-                         row["run_cmd"], fixture or ""])
+                        "-v", f"{root}/tests/run-entry:/test:ro", "-v", f"{fixtures}:/fixtures:ro",
+                        tag, "/init", "/test", check, source or "null", row["compile_cmd"] or "",
+                        row["run_cmd"]])
         except subprocess.CalledProcessError as error:
             print(f'{engine} {selection}: entry {row["id"]} failed: {error}', file=sys.stderr)
             failed_ids.append(str(row['id']))
@@ -130,21 +145,6 @@ def build_and_test(selection, directory, test_id):
 
 def run_matrix(directory):
     directory.chmod(0o755)
-    for fixture in (root / "tests/greetings").iterdir():
-        if fixture.is_file():
-            (directory / fixture.name).write_bytes(fixture.read_bytes())
-    for language_id, python_version in [(10026, (2, 7)), (10027, (3, 9)), (10028, (3, 10))]:
-        fixture_name = f"pypy-{language_id}.py"
-        fixtures[language_id] = fixture_name
-        (directory / fixture_name).write_text(
-            "import sys\n"
-            "assert sys.pypy_version_info[:3] == (7, 3, 12)\n"
-            f"assert sys.version_info[:2] == {python_version}\n"
-            + (directory / "script.py").read_text()
-        )
-    with zipfile.ZipFile(directory / "multi-file.zip", "w") as archive:
-        for source in (root / "tests/greetings/multi-file").iterdir():
-            archive.write(source, source.name)
     failures = []
     for selection in ([*ids, "all"] if args.selection == "matrix" else [args.selection]):
         test_id = uuid.uuid4().hex

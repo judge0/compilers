@@ -1,0 +1,5 @@
+id = 10026
+name = "Python 2.7 (PyPy 7.3.12)"
+source_file = "script.py"
+toolchain = "10026"
+run = "pypy script.py"

@@ -1,0 +1,5 @@
+id = 86
+name = "Clojure (1.10.1)"
+source_file = "main.clj"
+toolchain = "86"
+run = "clojure main.clj"

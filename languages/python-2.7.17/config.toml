@@ -1,0 +1,5 @@
+id = 70
+name = "Python (2.7.17)"
+source_file = "script.py"
+toolchain = "70"
+run = "python2 script.py"

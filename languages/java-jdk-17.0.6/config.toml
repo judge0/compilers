@@ -1,0 +1,6 @@
+id = 91
+name = "Java (JDK 17.0.6)"
+source_file = "Main.java"
+toolchain = "91"
+compile = "javac Main.java"
+run = "java Main"

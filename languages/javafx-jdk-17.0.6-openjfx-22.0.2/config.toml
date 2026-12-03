@@ -1,0 +1,6 @@
+id = 96
+name = "JavaFX (JDK 17.0.6, OpenJFX 22.0.2)"
+source_file = "Main.java"
+toolchain = "91"
+compile = "javac --module-path \"$profile/javafx/lib\" --add-modules ALL-MODULE-PATH Main.java"
+run = "java --module-path \"$profile/javafx/lib\" --add-modules ALL-MODULE-PATH Main"
