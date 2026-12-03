@@ -88,6 +88,18 @@ The runner reads the catalog from the built image and compares its size and each
 
 Plain Text (`43`) copies the fixture text to stdout. SQL (`82`) feeds `script.sql` to SQLite on stdin. Each has one fixed-output check. Framework fixtures check the greeting and a successful test result. Specialized fixtures exercise features such as NumPy imports and communication between MPI processes. To rebuild the binary fixture for `44`, compile [main.asm](tests/greetings/main.asm) with entry `45` and copy the resulting `main` to `tests/greetings/a.out`.
 
+### Known Docker standalone failures
+
+At commit `4ea520e` (Isolate `v2.7`), 94 of 101 Docker standalone tests passed. The seven failures below occurred before the Isolate pin changed. This run did not test the combined image or verify these entries with the newer pin. To rerun one entry, use `bin/run-tests docker <id>`.
+
+| Entry | Where it failed | Diagnostic |
+| --- | --- | --- |
+| `10004` Java 14 and `10005` JUnit | Image build | Both depend on OpenJDK 14.0.1. Its build stopped when `make` reported `No rule to make target` for several generated `.vardeps` files. The log does not explain why those files were missing. Neither submission ran. |
+| `10006` MPI C and `10007` MPI C++ | Program startup after successful compilation | The executable loaded incompatible glibc components. The `librt.so.1` from glibc 2.27 reported `undefined symbol: __clock_nanosleep, version GLIBC_PRIVATE`. Both programs stopped before printing a greeting. |
+| `10011` Bosque | First execution with empty stdin | The run wrapper exited with status 1. It saves Bosque output to `bosque.json`, then uses `jq` to extract the result. The log contains neither that output nor the failing command, so the cause is unknown. |
+| `10029` C# (.NET SDK 7) | SDK startup during `dotnet build` | NuGet could not create the named lock `NuGet-Migrations`. The exception reported insufficient storage, but the log does not establish that the host disk was full or explain why lock creation failed. |
+| `10030` C# (.NET SDK 8) | SDK startup during `dotnet build` | .NET reported that it could not find a valid ICU package, the library it uses for language and locale support. It aborted while initializing console encoding, before compiling the submission. |
+
 ### Ownership, failure, and recovery
 
 Both engines share a host lock and recovery records in `/var/lib/judge0-compilers-tests`. The first run creates that directory for `root` and the `docker` group. A Docker run can need `sudo` to create the directory or to recover a rootful Podman test. A second runner waits for the lock.
