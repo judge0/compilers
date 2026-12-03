@@ -2,4 +2,10 @@ id = 10011
 name = "Bosque (latest)"
 source_file = "main.bsq"
 toolchain = "10011"
-run = "cp main.bsq main.bsqapi && cp \"$profile/package.json\" package.json && args=$(jq -Rsc '[rtrimstr(\"\\n\")]') && bosque run --args \"$args\" > bosque.json && jq -er 'select(.status == \"success\").value' bosque.json"
+run = '''
+ln -sfT main.bsq main.bsqapi
+ln -sfT "$profile/package.json" package.json
+args=$(jq -Rsc '[rtrimstr("\n")]')
+result=$(ICPP_OUTPUT_MODE=json bosque run --args "$args") || { printf '%s\n' "$result" >&2; exit 1; }
+printf '%s\n' "$result" | jq -rs 'if length != 1 then error("Expected one Bosque result") else .[0] | if .status == "success" then .value else error(.msg // "Bosque execution failed") end end'
+'''
