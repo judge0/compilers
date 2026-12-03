@@ -1,13 +1,13 @@
 FROM ubuntu:26.04 AS base
 
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends sudo && \
+    apt-get install -y --no-install-recommends sudo libcap2 libseccomp2 unzip && \
     useradd -G sudo judge0 && \
     echo 'judge0 ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/judge0 && \
     chmod 0440 /etc/sudoers.d/judge0 && \
     rm -rf /var/lib/apt/lists/*
 
-FROM base AS build-base
+FROM base AS build
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends ca-certificates git gcc libc6-dev \
@@ -29,7 +29,6 @@ RUN git init -q /tmp/isolate && \
 ENV NIX_REMOTE=local
 RUN mkdir -p /etc/nix && printf 'sandbox = false\nbuild-users-group =\nexperimental-features = nix-command\n' > /etc/nix/nix.conf && nix-store --init
 
-FROM build-base AS recipes
 ENV XDG_CACHE_HOME=/nix/var/cache
 RUN apt-get update && apt-get install -y --no-install-recommends jq && rm -rf /var/lib/apt/lists/*
 RUN getent group nixbld > /dev/null || groupadd --system nixbld
@@ -40,24 +39,22 @@ COPY languages.json default.nix ./
 COPY nix ./nix
 COPY bin/install-languages /usr/local/bin/install-languages
 
-FROM recipes AS cached
+FROM build AS cached-nix-store
 ARG LANGUAGE=all
 RUN --mount=type=cache,target=/nix,sharing=locked \
     nix-store --init && install-languages "$LANGUAGE"
 
-FROM recipes AS uncached
+FROM build AS uncached-nix-store
 ARG LANGUAGE=all
 RUN nix-store --init && install-languages "$LANGUAGE" && rm -rf /nix/store /nix/var
 
 FROM base AS runtime
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends libcap2 libseccomp2 unzip && \
-    rm -rf /var/lib/apt/lists/* && mkdir -p /var/local/lib/isolate
+RUN mkdir -p /var/local/lib/isolate
 USER judge0
 CMD ["/bin/bash"]
 
 FROM runtime AS test-image
-COPY --from=uncached /image/ /
+COPY --from=uncached-nix-store /image/ /
 
 FROM runtime
-COPY --from=cached /image/ /
+COPY --from=cached-nix-store /image/ /
