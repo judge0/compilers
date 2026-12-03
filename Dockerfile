@@ -14,11 +14,12 @@ RUN apt-get update && \
         libcap-dev libseccomp-dev make nix-bin pkg-config xz-utils && \
     rm -rf /var/lib/apt/lists/*
 
-# Upstream release v2.7.
+# Pin a commit from upstream master so every image uses the same sandbox.
+ARG ISOLATE_REV=ab9bd12ab3679e6e9bd7cd9997a874c1511ff31d
 RUN git init -q /tmp/isolate && \
-    git -C /tmp/isolate fetch --depth 1 https://github.com/ioi/isolate 8f185bb37f3f23e29b33b0c7727c91c13429abe3 && \
+    git -C /tmp/isolate fetch --depth 1 https://github.com/ioi/isolate "$ISOLATE_REV" && \
     git -C /tmp/isolate checkout --detach FETCH_HEAD && \
-    test "$(git -C /tmp/isolate rev-parse HEAD)" = 8f185bb37f3f23e29b33b0c7727c91c13429abe3 && \
+    test "$(git -C /tmp/isolate rev-parse HEAD)" = "$ISOLATE_REV" && \
     make -C /tmp/isolate -j4 isolate default.cf && \
     install -Dm4755 /tmp/isolate/isolate /image/usr/local/bin/isolate && \
     install -Dm644 /tmp/isolate/default.cf /image/usr/local/etc/isolate && \

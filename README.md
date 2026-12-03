@@ -61,7 +61,7 @@ sudo podman build --platform linux/amd64 -t localhost/judge0-compilers:ce .
 
 The installer builds each selected entry separately. It copies a store path only once, even when several entries need it. Different toolchain versions can coexist because each entry’s scripts select their own tools. The installer combines the records into `/usr/local/share/judge0/languages/languages.json`. Read it with the same `cat` command as in the quick start, using the combined image tag.
 
-Normal builds use a persistent `/nix` build cache. Tests select the `test-image` target instead. That target builds without the persistent mount and copies the runtime files into the same Ubuntu base. Both paths build upstream Isolate from the revision pinned in the Dockerfile.
+Normal builds use a persistent `/nix` build cache. Tests select the `test-image` target instead. That target builds without the persistent mount and copies the runtime files into the same Ubuntu base. Both paths build Isolate from a pinned commit on upstream `master`. To update it, run `git ls-remote https://github.com/ioi/isolate.git refs/heads/master` and set `ISOLATE_REV` in the Dockerfile to the full commit ID. The build checks that the downloaded commit matches the pin.
 
 ## How the sandbox test runs
 
