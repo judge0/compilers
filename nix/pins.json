@@ -1,0 +1,267 @@
+{
+  "45": {
+    "attr": "nasm",
+    "rev": "dd1b7e377f6d77ddee4ab84be11173d3566d6a18",
+    "version": "2.14.02"
+  },
+  "48": {
+    "attr": "gcc7",
+    "rev": "ee355d50a38e489e722fcbc7a7e6e45f7c74ce95",
+    "version": "7.4.0"
+  },
+  "49": {
+    "attr": "gcc8",
+    "rev": "df2176f7f3f748974f24916df29bb70763d89734",
+    "version": "8.3.0"
+  },
+  "50": {
+    "attr": "gcc9",
+    "rev": "9d21fe813fd96afd4a08d5437186ebe438546693",
+    "version": "9.2.0"
+  },
+  "55": {
+    "attr": "sbcl",
+    "rev": "83162ab3b97d0e13b08e28938133381a7515c1e3",
+    "version": "2.0.0"
+  },
+  "57": {
+    "attr": "elixir_1_9",
+    "version": "1.9.4",
+    "rev": "7cf5ccf1cdb2ba5f08f0ac29fc3d04b0b59a07e4"
+  },
+  "59": {
+    "attr": "gfortran",
+    "rev": "9d21fe813fd96afd4a08d5437186ebe438546693",
+    "version": "9.2.0"
+  },
+  "60": {
+    "attr": "go",
+    "rev": "a9eb3eed170fa916e0a8364e5227ee661af76fde",
+    "version": "1.13.5"
+  },
+  "63": {
+    "attr": "nodejs-12_x",
+    "version": "12.14.0",
+    "rev": "a9eb3eed170fa916e0a8364e5227ee661af76fde"
+  },
+  "64": {
+    "attr": "lua5_3",
+    "rev": "62fab0d98ae9f62c41832ec2986bb7d8622786a0",
+    "version": "5.3.5"
+  },
+  "66": {
+    "attr": "octave",
+    "rev": "73bc3300ad02be21998a7c0e987592ca66df73f3",
+    "version": "5.1.0"
+  },
+  "67": {
+    "attr": "fpc",
+    "rev": "4aa5466cbc741097218a1c494a7b832a17d1967d",
+    "version": "3.0.4"
+  },
+  "68": {
+    "attr": "php74",
+    "version": "7.4.1",
+    "rev": "73bc3300ad02be21998a7c0e987592ca66df73f3"
+  },
+  "69": {
+    "attr": "gprolog",
+    "rev": "3e0ce8c5d478d06b37a4faa7a4cc8642c6bb97de",
+    "version": "1.4.5"
+  },
+  "70": {
+    "attr": "python27",
+    "version": "2.7.17",
+    "rev": "9d21fe813fd96afd4a08d5437186ebe438546693"
+  },
+  "71": {
+    "attr": "python38",
+    "version": "3.8.1",
+    "rev": "df2176f7f3f748974f24916df29bb70763d89734"
+  },
+  "72": {
+    "attr": "ruby_2_7",
+    "version": "2.7.0",
+    "rev": "9d21fe813fd96afd4a08d5437186ebe438546693"
+  },
+  "73": {
+    "attr": "rustc",
+    "rev": "73bc3300ad02be21998a7c0e987592ca66df73f3",
+    "version": "1.40.0"
+  },
+  "75": {
+    "attr": "clang_7",
+    "rev": "22f65339f3773f5b691f55b8b3a139e5582ae85b",
+    "version": "7.0.1"
+  },
+  "77": {
+    "attr": "gnu-cobol",
+    "version": "2.2",
+    "rev": "9d21fe813fd96afd4a08d5437186ebe438546693"
+  },
+  "78": {
+    "attr": "kotlin",
+    "rev": "9d21fe813fd96afd4a08d5437186ebe438546693",
+    "version": "1.3.70"
+  },
+  "80": {
+    "attr": "R",
+    "rev": "6a01a4e69a9ac65606d08adb14aa60f82eaf0aa0",
+    "version": "4.0.0"
+  },
+  "81": {
+    "attr": "scala",
+    "rev": "e912fb83d2155a393e7146da98cda0e455a80fb6",
+    "version": "2.13.2"
+  },
+  "82": {
+    "attr": "sqlite",
+    "rev": "22f65339f3773f5b691f55b8b3a139e5582ae85b",
+    "version": "3.27.2"
+  },
+  "85": {
+    "attr": "perl",
+    "rev": "25b53f32236b308172673c958f570b5b488c7b73",
+    "version": "5.28.1"
+  },
+  "88": {
+    "attr": "groovy",
+    "rev": "7ad5e816faba3f808e2a8815b14d0f023a4e2160",
+    "version": "3.0.3"
+  },
+  "91": {
+    "attr": "jdk17",
+    "rev": "4d887ae7666a6ffb79e1767d8fd417daf9e4220f",
+    "version": "17.0.6+10"
+  },
+  "92": {
+    "attr": "python311",
+    "rev": "96ba1c52e54e74c3197f4d43026b3f3d92e83ff9",
+    "version": "3.11.2"
+  },
+  "93": {
+    "attr": "nodejs",
+    "version": "18.15.0",
+    "rev": "1b7a6a6e57661d7d4e0775658930059b77ce94a4"
+  },
+  "95": {
+    "attr": "go",
+    "rev": "994df04c3c700fe9edb1b69b82ba3c627e5e04ff",
+    "version": "1.18.5"
+  },
+  "97": {
+    "attr": "nodejs_20",
+    "rev": "d4f247e89f6e10120f911e2e2d2254a050d0f732",
+    "version": "20.17.0"
+  },
+  "98": {
+    "attr": "php83",
+    "rev": "5ed627539ac84809c78b2dd6d26a5cebeb5ae269",
+    "version": "8.3.11"
+  },
+  "99": {
+    "attr": "R",
+    "rev": "de1864217bfa9b5845f465e771e0ecb48b30e02d",
+    "version": "4.4.1"
+  },
+  "100": {
+    "attr": "python312",
+    "version": "3.12.5",
+    "rev": "ab7b6889ae9d484eed2876868209e33eb262511d"
+  },
+  "101": {
+    "attr": "typescript",
+    "rev": "673d99f1406cb09b8eb6feab4743ebdf70046557",
+    "version": "5.6.2"
+  },
+  "102": {
+    "attr": "nodejs_22",
+    "rev": "5ed627539ac84809c78b2dd6d26a5cebeb5ae269",
+    "version": "22.8.0"
+  },
+  "103": {
+    "attr": "gcc14",
+    "rev": "0cb2fd7c59fed0cd82ef858cbcbdb552b9a33465",
+    "version": "14.1.0"
+  },
+  "104": {
+    "attr": "clang_18",
+    "rev": "55ba7f49ef2962b42cbd126522b7df5f95037679",
+    "version": "18.1.8"
+  },
+  "106": {
+    "attr": "go_1_22",
+    "rev": "9a9dae8f6319600fa9aebde37f340975cab4b8c0",
+    "version": "1.22.0"
+  },
+  "107": {
+    "attr": "go",
+    "version": "1.23.5",
+    "rev": "a678d45f1daf638dd5811e6ad7bc2d839c4e8032"
+  },
+  "108": {
+    "attr": "rustc",
+    "rev": "0d534853a55b5d02a4ababa1d71921ce8f0aee4c",
+    "version": "1.85.0"
+  },
+  "109": {
+    "attr": "python313",
+    "rev": "ebe4301cbd8f81c4f8d3244b3632338bbeb6d49c",
+    "version": "3.13.2"
+  },
+  "110": {
+    "attr": "clang_19",
+    "rev": "55ba7f49ef2962b42cbd126522b7df5f95037679",
+    "version": "19.1.7"
+  },
+  "111": {
+    "attr": "kotlin",
+    "rev": "dd613136ee91f67e5dba3f3f41ac99ae89c5406b",
+    "version": "2.1.10"
+  },
+  "113": {
+    "attr": "python314",
+    "rev": "ee09932cedcef15aaf476f9343d1dea2cb77e261",
+    "version": "3.14.0"
+  },
+  "10001": {
+    "attr": "clang_10",
+    "rev": "160b762eda6d139ac10ae081f8f78d640dd523eb",
+    "version": "10.0.1"
+  },
+  "10004": {
+    "attr": "openjdk14",
+    "rev": "970b2b853d41ec80a3c2aba3e585f52818fbbfa3",
+    "version": "14.0.1-ga"
+  },
+  "10006": {
+    "attr": "openmpi",
+    "rev": "43bd6a318e151cc724dd5071d8bf0e78d7b579da",
+    "version": "3.1.3"
+  },
+  "10010": {
+    "attr": "python3",
+    "rev": "d6d07f262b171bb1e415e1a06c52288af056a98d",
+    "version": "3.7.7"
+  },
+  "10012": {
+    "attr": "gcc8",
+    "rev": "718895c14907b60069520b6394b4dbb6e3aa9c33",
+    "version": "8.4.0"
+  },
+  "10013": {
+    "attr": "clang_9",
+    "rev": "080a4a27f206d07724b88da096e27ef63401a504",
+    "version": "9.0.1"
+  },
+  "10022": {
+    "attr": "mono",
+    "rev": "334ec8b503c3981e37a04b817a70e8d026ea9e84",
+    "version": "6.12.0.122"
+  },
+  "10029": {
+    "attr": "dotnet-sdk_7",
+    "rev": "517501bcf14ae6ec47efd6a17dda0ca8e6d866f9",
+    "version": "7.0.400"
+  }
+}

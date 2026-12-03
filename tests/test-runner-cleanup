@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Exercise the normal test runner against small, offline image builds."""
+
+import json
+from pathlib import Path
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+import uuid
+
+engine = sys.argv[1]
+if engine not in ('docker', 'podman'):
+    sys.exit('usage: test-runner-cleanup docker|podman')
+root = Path(__file__).resolve().parents[1]
+
+
+def cli(*args):
+    return subprocess.check_output([engine, *args], text=True).strip()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    context = Path(tmp)
+    for subdir in ('bin', 'tests/greetings/multi-file'):
+        (context / subdir).mkdir(parents=True)
+    shutil.copy(root / 'bin/run-tests', context / 'bin')
+    shutil.copy('/bin/busybox', context)
+    (context / 'tests/run-entry').touch()
+    (context / 'tests/greetings/script.py').touch()
+    row = dict(id=1, name='fixture', source_file='test', compile_cmd='', run_cmd='true')
+    (context / 'languages.json').write_text(json.dumps([row]))
+    recipe = ('FROM scratch AS test-image\nCOPY busybox /bin/busybox\n'
+              'COPY busybox /bin/cat\nCOPY busybox /bin/sh\n'
+              'COPY languages.json /usr/local/share/judge0/languages/languages.json\n')
+    dockerfile = context / 'Dockerfile'
+    dockerfile.write_text(recipe)
+    unrelated = 'localhost/judge0-cleanup-control:' + uuid.uuid4().hex
+    flags = ['--layers=false'] if engine == 'podman' else []
+    cli('build', *flags, '--label', 'judge0=true', '-t', unrelated, tmp)
+    try:
+        control = cli('create', '--label', 'judge0=true', unrelated, '/bin/sh')
+        try:
+            for case in ('success', 'build failure', 'entry failure', 'interrupt', 'kill', 'recovery'):
+                dockerfile.write_text(recipe + ('COPY missing /missing\n' if case == 'build failure' else ''))
+                script = context / 'bin/init-test-cgroup'
+                body = {'entry failure': 'exit 1', 'interrupt': 'exec /bin/busybox sleep 90',
+                        'kill': 'exec /bin/busybox sleep 90'}.get(case, 'exit 0')
+                script.write_text('#!/bin/sh\n' + body + '\n')
+                script.chmod(0o755)
+                proc = subprocess.Popen([context / 'bin/run-tests', engine, '1'], stdout=subprocess.PIPE, text=True)
+                first = proc.stdout.readline()
+                # Recovery can print removal receipts before announcing the next selection.
+                while first and not first.startswith(engine + ' 1: test '):
+                    first = proc.stdout.readline()
+                assert first, (case, proc.wait())
+                test_id = first.split()[-1]
+                label = 'label=org.judge0.compilers.test-id=' + test_id
+                if case in ('interrupt', 'kill'):
+                    deadline = time.monotonic() + 60
+                    while '/init' not in cli('ps', '--filter', label, '--format', '{{.Command}}'):
+                        if time.monotonic() >= deadline or proc.poll() is not None:
+                            raise RuntimeError(f'{case}: fixture container did not start')
+                        time.sleep(0.1)
+                    tag = 'localhost/judge0-compilers-test:' + test_id
+                    container = cli('ps', '-q', '--filter', label)
+                    for kind, resource in [('image', tag), ('container', container)]:
+                        labels = json.loads(cli(kind, 'inspect', resource))[0]['Config']['Labels']
+                        assert labels['judge0'] == 'true'
+                        assert labels['org.judge0.compilers.test-id'] == test_id
+                    proc.send_signal(signal.SIGTERM if case == 'interrupt' else signal.SIGKILL)
+                proc.communicate(timeout=120)
+                assert (proc.returncode == 0) == (case in ('success', 'recovery')), case
+                if case == 'kill':
+                    abandoned = label
+                else:
+                    for ownership in [label, abandoned] if case == 'recovery' else [label]:
+                        for kind in ('container', 'image'):
+                            assert not cli(kind, 'ls', '-aq', '--filter', ownership), (case, kind)
+                cli('container', 'inspect', control)
+                cli('image', 'inspect', unrelated)
+                print(f'{engine}: {case} passed', flush=True)
+        finally:
+            cli('rm', control)
+    finally:
+        cli('rmi', unrelated)

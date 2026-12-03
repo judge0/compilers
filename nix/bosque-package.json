@@ -1,0 +1,10 @@
+{
+  "name": "submission",
+  "version": "0.0.0.0",
+  "description": "Judge0 submission",
+  "license": "UNLICENSED",
+  "src": {
+    "bsqsource": [],
+    "entrypoints": ["./main.bsqapi"]
+  }
+}

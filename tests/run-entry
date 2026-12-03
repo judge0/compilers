@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+id=$1
+source_file=$2
+compile=$3
+run=$4
+fixture=$5
+test "$(id -un)" = judge0
+box=$(isolate --cg --init)/box
+trap 'isolate --cg --cleanup' EXIT
+cd "$box"
+options=(--cg --cg-mem=2097152 --processes=128 --time=90 --wall-time=180
+    --dir=/nix/store --env=PATH=/usr/bin:/bin --env=HOME=/tmp)
+test "$(isolate "${options[@]}" --run -- /usr/bin/id -u)" = 60000
+
+if [[ $source_file == null ]]; then
+    unzip -q /fixtures/multi-file.zip
+else
+    cp "/fixtures/$fixture" "$source_file"
+fi
+if [[ -n $compile ]]; then
+    isolate "${options[@]}" --run -- "$compile"
+fi
+
+for name in world Ada Grace; do
+    : > input
+    if [[ $name != world ]]; then
+        printf '%s\n' "$name" > input
+    fi
+    printf 'hello, %s\n' "$name" > expected
+    isolate "${options[@]}" --stdin=input --stdout=actual --run -- "$run"
+    case $id in
+        10005|10012|10015|10023)
+            grep -Ex "[[:space:]]*hello, $name" actual
+            grep -Eq '1 tests? successful|\[  PASSED  \] 1 test\.|Passed: *1' actual ;;
+        *) cmp expected actual ;;
+    esac
+    case $id in 43|82) break ;; esac
+done

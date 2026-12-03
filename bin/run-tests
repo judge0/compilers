@@ -1,5 +1,187 @@
-#!/bin/bash
-[[ ! -v IMAGE ]] && IMAGE=judge0/compilers:latest
-cd tests
-echo "Running tests on image $IMAGE"
-docker run -it --rm -v $PWD:/tests -w /tests --privileged $IMAGE ./run $@
+#!/usr/bin/env python3
+"""Build and exercise standalone and combined images on a rootful engine."""
+
+import argparse
+import errno
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import subprocess
+import sys
+import tempfile
+import uuid
+import zipfile
+
+root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("engine", choices=["docker", "podman"])
+parser.add_argument("selection", nargs="?", default="matrix", help="matrix, all, or one ID")
+args = parser.parse_args()
+definitions = json.loads((root / "languages.json").read_text())
+ids = [str(entry["id"]) for entry in definitions]
+if args.selection not in ["matrix", "all", *ids]:
+    parser.error("unknown language ID")
+
+fixtures = {
+    96: "javafx.java", 10005: "junit.java", 10006: "mpi.c", 10007: "mpi.cpp",
+    10008: "mpi.py", 10012: "gtest.cpp", 10015: "gtest.cpp", 10023: "nunit.cs",
+    10010: "numpy.py", 10025: "numpy.py", 10031: "numpy.py", 10032: "numpy.py", 10033: "numpy.py",
+}
+
+
+state = Path('/var/lib/judge0-compilers-tests')
+owner_label = 'org.judge0.compilers.test-id'
+
+
+def command(argv, capture=False):
+    # Keep the lock until the engine client exits even if the runner receives SIGKILL.
+    process = subprocess.Popen(['setpriv', '--pdeathsig', 'TERM', *argv], stdout=subprocess.PIPE,
+                               stderr=subprocess.STDOUT if not capture else subprocess.PIPE,
+                               pass_fds=(lock,), start_new_session=True, text=True, errors='replace')
+    disk_full = False
+    output = None
+    try:
+        if capture:
+            output, errors = process.communicate()
+            print(errors, end='', file=sys.stderr)
+            disk_full = re.search(r'no space left on device|\bENOSPC\b', errors, re.I)
+        else:
+            for line in process.stdout:
+                print(line, end='', flush=True, file=sys.stderr)
+                disk_full |= bool(re.search(r'no space left on device|\bENOSPC\b', line, re.I))
+        status = process.wait()
+    except BaseException:
+        if process.poll() is None:
+            os.killpg(process.pid, signal.SIGTERM)
+            try:
+                process.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                os.killpg(process.pid, signal.SIGKILL)
+                process.wait()
+        raise
+    if disk_full:
+        raise OSError(errno.ENOSPC, f'{argv[0]} reported a full disk')
+    if status:
+        raise subprocess.CalledProcessError(status, argv)
+    return output
+
+
+def resources(engine, kind, test_id):
+    return subprocess.check_output([*engine, kind, 'ls', '-aq', '--no-trunc', '--filter',
+                                    f'label={owner_label}={test_id}'],
+                                   text=True).split()
+
+
+def cleanup(marker):
+    match = re.fullmatch(r'(docker|podman)-([0-9a-f]{32})', marker.name)
+    if not match:
+        raise RuntimeError(f'Unrecognized recovery record: {marker}')
+    engine_name, test_id = match.groups()
+    engine = [engine_name]
+    if engine_name == 'podman' and os.geteuid() != 0:
+        engine = ['sudo', '-n', 'podman']
+    for kind in ('container', 'image'):
+        objects = resources(engine, kind, test_id)
+        for object_id in dict.fromkeys(objects):
+            flags = ['-f'] if kind == 'container' else []
+            subprocess.run([*engine, kind, 'rm', *flags, object_id], check=True)
+        if resources(engine, kind, test_id):
+            raise RuntimeError(f'{engine_name}: {kind} cleanup incomplete for {test_id}')
+    marker.rmdir()
+
+
+def build_and_test(selection, directory, test_id):
+    tag = f"localhost/judge0-compilers-test:{test_id}"
+    engine = args.engine
+    labels = ['--label', 'judge0=true', '--label', f'{owner_label}={test_id}']
+    flags = ['--layers=false', '--skip-unused-stages=true'] if engine == 'podman' else []
+    command([engine, 'build', '--no-cache', '--force-rm', *flags, *labels, '--target', 'test-image',
+             '--platform', 'linux/amd64', '--build-arg', f'LANGUAGE={selection}', '-t', tag, str(root)])
+    run = [engine, 'run', '--rm', *labels, '--network=none']
+    catalog = json.loads(command([*run, tag, 'cat', '/usr/local/share/judge0/languages/languages.json'], capture=True))
+    expected = [entry for entry in definitions if selection in ("all", str(entry["id"]))]
+    if len(catalog) != len(expected):
+        raise ValueError(f"Expected {len(expected)} catalog entries, found {len(catalog)}")
+    failed_ids = []
+    for row, definition in zip(catalog, expected, strict=True):
+        mismatches = [field for field in ('id', 'name', 'source_file') if row.get(field) != definition[field]]
+        if mismatches:
+            print(f'{engine} {selection}: catalog mismatch for {definition["id"]}: {mismatches}', file=sys.stderr)
+            failed_ids.append(str(definition['id']))
+            continue
+        source = row["source_file"]
+        fixture = fixtures.get(row["id"], source)
+        print(f'{engine} {selection}: {row["id"]} {row["name"]}', flush=True)
+        try:
+            command([*run, "--privileged", "--cgroupns=private",
+                        "--user=0", "-v", f"{root}/bin/init-test-cgroup:/init:ro",
+                        "-v", f"{root}/tests/run-entry:/test:ro", "-v", f"{directory}:/fixtures:ro",
+                        tag, "/init", "/test", str(row["id"]), source or "null", row["compile_cmd"] or "",
+                         row["run_cmd"], fixture or ""])
+        except subprocess.CalledProcessError as error:
+            print(f'{engine} {selection}: entry {row["id"]} failed: {error}', file=sys.stderr)
+            failed_ids.append(str(row['id']))
+    if failed_ids:
+        raise ValueError(f'Failed entries: {", ".join(failed_ids)}')
+
+
+def run_matrix(directory):
+    directory.chmod(0o755)
+    for fixture in (root / "tests/greetings").iterdir():
+        if fixture.is_file():
+            (directory / fixture.name).write_bytes(fixture.read_bytes())
+    for language_id, python_version in [(10026, (2, 7)), (10027, (3, 9)), (10028, (3, 10))]:
+        fixture_name = f"pypy-{language_id}.py"
+        fixtures[language_id] = fixture_name
+        (directory / fixture_name).write_text(
+            "import sys\n"
+            "assert sys.pypy_version_info[:3] == (7, 3, 12)\n"
+            f"assert sys.version_info[:2] == {python_version}\n"
+            + (directory / "script.py").read_text()
+        )
+    with zipfile.ZipFile(directory / "multi-file.zip", "w") as archive:
+        for source in (root / "tests/greetings/multi-file").iterdir():
+            archive.write(source, source.name)
+    failures = []
+    for selection in ([*ids, "all"] if args.selection == "matrix" else [args.selection]):
+        test_id = uuid.uuid4().hex
+        marker = state / f'{args.engine}-{test_id}'
+        marker.mkdir()
+        print(f'{args.engine} {selection}: test {test_id}', flush=True)
+        try:
+            build_and_test(selection, directory, test_id)
+        except OSError as error:
+            print(f'{args.engine} {selection}: stopping matrix: {error}', file=sys.stderr)
+            raise
+        except (subprocess.CalledProcessError, ValueError) as error:
+            print(f"{args.engine} {selection} failed: {error}", file=sys.stderr, flush=True)
+            failures.append(selection)
+        finally:
+            cleanup(marker)
+    if failures:
+        sys.exit(f"Failed {args.engine} selections: {', '.join(failures)}")
+
+
+def interrupt(signum, frame):
+    raise KeyboardInterrupt
+
+
+if args.engine == 'podman' and os.geteuid() != 0:
+    parser.error('use sudo for rootful Podman')
+signal.signal(signal.SIGTERM, interrupt)
+if not state.exists():
+    setup = ['install', '-d', '-m', '2770', '-o', 'root', '-g', 'docker', state]
+    # Docker group members and rootful Podman share this host-local lock and journal.
+    subprocess.run(setup if os.geteuid() == 0 else ['sudo', *setup], check=True)
+lock = os.open(state, os.O_DIRECTORY | os.O_NOFOLLOW)
+try:
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    for abandoned in state.iterdir():
+        cleanup(abandoned)
+    with tempfile.TemporaryDirectory() as tmp:
+        run_matrix(Path(tmp))
+finally:
+    os.close(lock)

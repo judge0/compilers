@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+selection=$1
+if [[ $selection == all ]]; then
+    mapfile -t ids < <(jq -r '.[].id' languages.json)
+else
+    ids=("$selection")
+fi
+
+directory=/image/usr/local/share/judge0/languages
+mkdir -p "$directory" /image/nix/store
+catalogs=()
+for id in "${ids[@]}"; do
+    profile=$(nix-build --no-out-link --argstr language "$id")
+    nix-store -qR "$profile" > /tmp/closure
+    while IFS= read -r path; do
+        if [[ ! -e /image$path ]]; then
+            cp -a "$path" /image/nix/store
+        fi
+    done < /tmp/closure
+    if [[ -d $profile/$id ]]; then
+        ln -s "$profile/$id" "$directory/$id"
+    fi
+    catalogs+=("$profile/languages.json")
+done
+jq -s 'add' "${catalogs[@]}" > "$directory/languages.json"

@@ -1,323 +1,119 @@
-# Compilers
-<a href="https://www.producthunt.com/posts/judge0-ide" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=179885&theme=light" alt="" height="43px" /></a>
-<a href="https://patreon.com/hermanzdosilovic" target="_blank"><img src="https://c5.patreon.com/external/logo/become_a_patron_button@2x.png" alt="" height="43px" /></a>
-<a href="https://paypal.me/hermanzdosilovic" target="_blank"><img src="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif" alt="Donate with PayPal" height="43px" /></a>
+# Judge0 Compilers
 
-## About
-This is a Docker image with installed compilers, interpreters, and [sandbox](https://github.com/ioi/isolate). It is used as a base image for [Judge0](https://github.com/judge0/judge0).
+This repository builds Linux amd64 compiler images for [Judge0](https://github.com/judge0/judge0). A standalone image contains one language entry. The combined CE image contains the entries from both CE and the former Extra CE catalog. Both image types include [Isolate](https://github.com/ioi/isolate) and an execution catalog that tells a worker how to compile and run each entry.
 
-## Get Started
-Start with the [**FREE Basic Plan**](https://rapidapi.com/hermanzdosilovic/api/judge0/pricing) on RapidAPI or [host it yourself](https://github.com/judge0/judge0/blob/master/CHANGELOG.md#deployment-procedure).
+## Quick start: build and test one entry
 
-### Why should you use Judge0 on RapidAPI?
-Our infrastructure behind RapidAPI allows you to focus on building your product and forget about the know-how of maintaining and scaling Judge0.
+From the repository root, build entry `10013`, C with Clang 9.0.1. Use a Linux amd64 host and a local rootful engine. The build downloads packages; the execution test runs offline.
 
-### RapidAPI plans are not (good) enough for you?
-Let's talk. [Contact us](mailto:hermanz.dosilovic@gmail.com).
+```sh
+docker build --platform linux/amd64 --build-arg LANGUAGE=10013 -t localhost/judge0-clang:9.0.1 .
+docker run --rm --network=none localhost/judge0-clang:9.0.1 cat /usr/local/share/judge0/languages/languages.json
+bin/run-tests docker 10013
+```
 
-## Supported Languages
-Judge0 comes in two flavors: [Judge0](https://rapidapi.com/hermanzdosilovic/api/judge0/pricing) and [Judge0 Extra](https://rapidapi.com/hermanzdosilovic/api/judge0-extra/pricing). They differ mostly in the supported languages.
+The catalog contains one record. Look for `source_file: main.c` and two absolute paths under `/nix/store` in `compile_cmd` and `run_cmd`. The last command builds its own disposable image and tests those commands inside Isolate. It leaves the image you tagged in the first command alone.
 
-### [Judge0](https://rapidapi.com/hermanzdosilovic/api/judge0/pricing)
-<details><summary>Click here to expand the list</summary>
-<table>
-<thead>
-<tr>
-<th style="text-align:center">#</th>
-<th style="text-align:center">Name</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:center">1</td>
-<td style="text-align:center">Assembly (NASM 2.14.02)</td>
-</tr>
-<tr>
-<td style="text-align:center">2</td>
-<td style="text-align:center">Bash (5.0.0)</td>
-</tr>
-<tr>
-<td style="text-align:center">3</td>
-<td style="text-align:center">Basic (FBC 1.07.1)</td>
-</tr>
-<tr>
-<td style="text-align:center">4</td>
-<td style="text-align:center">C (Clang 7.0.1)</td>
-</tr>
-<tr>
-<td style="text-align:center">5</td>
-<td style="text-align:center">C (GCC 7.4.0)</td>
-</tr>
-<tr>
-<td style="text-align:center">6</td>
-<td style="text-align:center">C (GCC 8.3.0)</td>
-</tr>
-<tr>
-<td style="text-align:center">7</td>
-<td style="text-align:center">C (GCC 9.2.0)</td>
-</tr>
-<tr>
-<td style="text-align:center">8</td>
-<td style="text-align:center">C# (Mono 6.6.0.161)</td>
-</tr>
-<tr>
-<td style="text-align:center">9</td>
-<td style="text-align:center">C++ (Clang 7.0.1)</td>
-</tr>
-<tr>
-<td style="text-align:center">10</td>
-<td style="text-align:center">C++ (GCC 7.4.0)</td>
-</tr>
-<tr>
-<td style="text-align:center">11</td>
-<td style="text-align:center">C++ (GCC 8.3.0)</td>
-</tr>
-<tr>
-<td style="text-align:center">12</td>
-<td style="text-align:center">C++ (GCC 9.2.0)</td>
-</tr>
-<tr>
-<td style="text-align:center">13</td>
-<td style="text-align:center">Clojure (1.10.1)</td>
-</tr>
-<tr>
-<td style="text-align:center">14</td>
-<td style="text-align:center">COBOL (GnuCOBOL 2.2)</td>
-</tr>
-<tr>
-<td style="text-align:center">15</td>
-<td style="text-align:center">Common Lisp (SBCL 2.0.0)</td>
-</tr>
-<tr>
-<td style="text-align:center">16</td>
-<td style="text-align:center">D (DMD 2.089.1)</td>
-</tr>
-<tr>
-<td style="text-align:center">17</td>
-<td style="text-align:center">Elixir (1.9.4)</td>
-</tr>
-<tr>
-<td style="text-align:center">18</td>
-<td style="text-align:center">Erlang (OTP 22.2)</td>
-</tr>
-<tr>
-<td style="text-align:center">19</td>
-<td style="text-align:center">Executable</td>
-</tr>
-<tr>
-<td style="text-align:center">20</td>
-<td style="text-align:center">F# (.NET Core SDK 3.1.202)</td>
-</tr>
-<tr>
-<td style="text-align:center">21</td>
-<td style="text-align:center">Fortran (GFortran 9.2.0)</td>
-</tr>
-<tr>
-<td style="text-align:center">22</td>
-<td style="text-align:center">Go (1.13.5)</td>
-</tr>
-<tr>
-<td style="text-align:center">23</td>
-<td style="text-align:center">Groovy (3.0.3)</td>
-</tr>
-<tr>
-<td style="text-align:center">24</td>
-<td style="text-align:center">Haskell (GHC 8.8.1)</td>
-</tr>
-<tr>
-<td style="text-align:center">25</td>
-<td style="text-align:center">Java (OpenJDK 13.0.1)</td>
-</tr>
-<tr>
-<td style="text-align:center">26</td>
-<td style="text-align:center">JavaScript (Node.js 12.14.0)</td>
-</tr>
-<tr>
-<td style="text-align:center">27</td>
-<td style="text-align:center">Kotlin (1.3.70)</td>
-</tr>
-<tr>
-<td style="text-align:center">28</td>
-<td style="text-align:center">Lua (5.3.5)</td>
-</tr>
-<tr>
-<td style="text-align:center">29</td>
-<td style="text-align:center">Objective-C (Clang 7.0.1)</td>
-</tr>
-<tr>
-<td style="text-align:center">30</td>
-<td style="text-align:center">OCaml (4.09.0)</td>
-</tr>
-<tr>
-<td style="text-align:center">31</td>
-<td style="text-align:center">Octave (5.1.0)</td>
-</tr>
-<tr>
-<td style="text-align:center">32</td>
-<td style="text-align:center">Pascal (FPC 3.0.4)</td>
-</tr>
-<tr>
-<td style="text-align:center">33</td>
-<td style="text-align:center">Perl (5.28.1)</td>
-</tr>
-<tr>
-<td style="text-align:center">34</td>
-<td style="text-align:center">PHP (7.4.1)</td>
-</tr>
-<tr>
-<td style="text-align:center">35</td>
-<td style="text-align:center">Plain Text</td>
-</tr>
-<tr>
-<td style="text-align:center">36</td>
-<td style="text-align:center">Prolog (GNU Prolog 1.4.5)</td>
-</tr>
-<tr>
-<td style="text-align:center">37</td>
-<td style="text-align:center">Python (2.7.17)</td>
-</tr>
-<tr>
-<td style="text-align:center">38</td>
-<td style="text-align:center">Python (3.8.1)</td>
-</tr>
-<tr>
-<td style="text-align:center">39</td>
-<td style="text-align:center">R (4.0.0)</td>
-</tr>
-<tr>
-<td style="text-align:center">40</td>
-<td style="text-align:center">Ruby (2.7.0)</td>
-</tr>
-<tr>
-<td style="text-align:center">41</td>
-<td style="text-align:center">Rust (1.40.0)</td>
-</tr>
-<tr>
-<td style="text-align:center">42</td>
-<td style="text-align:center">Scala (2.13.2)</td>
-</tr>
-<tr>
-<td style="text-align:center">43</td>
-<td style="text-align:center">SQL (SQLite 3.27.2)</td>
-</tr>
-<tr>
-<td style="text-align:center">44</td>
-<td style="text-align:center">Swift (5.2.3)</td>
-</tr>
-<tr>
-<td style="text-align:center">45</td>
-<td style="text-align:center">TypeScript (3.7.4)</td>
-</tr>
-<tr>
-<td style="text-align:center">46</td>
-<td style="text-align:center">Visual Basic<span>.</span>Net (vbnc 0.0.0.5943)</td>
-</tr>
-</tbody>
-</table>
-</details>
+For rootful Podman, use:
 
-### [Judge0 Extra](https://rapidapi.com/hermanzdosilovic/api/judge0-extra/pricing)
-<details><summary>Click here to expand the list</summary>
-<table>
-<thead>
-<tr>
-<th style="text-align:center">#</th>
-<th style="text-align:center">Name</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:center">1</td>
-<td style="text-align:center">Bosque (latest)</td>
-</tr>
-<tr>
-<td style="text-align:center">2</td>
-<td style="text-align:center">C (Clang 10.0.1)</td>
-</tr>
-<tr>
-<td style="text-align:center">3</td>
-<td style="text-align:center">C (Clang 9.0.1)</td>
-</tr>
-<tr>
-<td style="text-align:center">4</td>
-<td style="text-align:center">C# (.NET Core SDK 3.1.406)</td>
-</tr>
-<tr>
-<td style="text-align:center">5</td>
-<td style="text-align:center">C# (Mono 6.12.0.122)</td>
-</tr>
-<tr>
-<td style="text-align:center">6</td>
-<td style="text-align:center">C# Test (.NET Core SDK 3.1.406, NUnit 3.12.0)</td>
-</tr>
-<tr>
-<td style="text-align:center">7</td>
-<td style="text-align:center">C++ (Clang 10.0.1)</td>
-</tr>
-<tr>
-<td style="text-align:center">8</td>
-<td style="text-align:center">C++ (Clang 9.0.1)</td>
-</tr>
-<tr>
-<td style="text-align:center">9</td>
-<td style="text-align:center">C++ Test (Clang 10.0.1, Google Test 1.8.1)</td>
-</tr>
-<tr>
-<td style="text-align:center">10</td>
-<td style="text-align:center">C++ Test (GCC 8.4.0, Google Test 1.8.1)</td>
-</tr>
-<tr>
-<td style="text-align:center">11</td>
-<td style="text-align:center">C3 (latest)</td>
-</tr>
-<tr>
-<td style="text-align:center">12</td>
-<td style="text-align:center">F# (.NET Core SDK 3.1.406)</td>
-</tr>
-<tr>
-<td style="text-align:center">13</td>
-<td style="text-align:center">Java (OpenJDK 14.0.1)</td>
-</tr>
-<tr>
-<td style="text-align:center">14</td>
-<td style="text-align:center">Java Test (OpenJDK 14.0.1, JUnit Platform Console Standalone 1.6.2)</td>
-</tr>
-<tr>
-<td style="text-align:center">15</td>
-<td style="text-align:center">MPI (OpenRTE 3.1.3) with C (GCC 8.4.0)</td>
-</tr>
-<tr>
-<td style="text-align:center">16</td>
-<td style="text-align:center">MPI (OpenRTE 3.1.3) with C++ (GCC 8.4.0)</td>
-</tr>
-<tr>
-<td style="text-align:center">17</td>
-<td style="text-align:center">MPI (OpenRTE 3.1.3) with Python (3.7.7)</td>
-</tr>
-<tr>
-<td style="text-align:center">18</td>
-<td style="text-align:center">Nim (stable)</td>
-</tr>
-<tr>
-<td style="text-align:center">19</td>
-<td style="text-align:center">Python for ML (3.7.7)</td>
-</tr>
-<tr>
-<td style="text-align:center">20</td>
-<td style="text-align:center">Visual Basic<span>.</span>Net (vbnc 0.0.0.5943)</td>
-</tr>
-</tbody>
-</table>
-</details>
+```sh
+sudo podman build --platform linux/amd64 --build-arg LANGUAGE=10013 -t localhost/judge0-clang:9.0.1 .
+sudo podman run --rm --network=none localhost/judge0-clang:9.0.1 cat /usr/local/share/judge0/languages/languages.json
+sudo bin/run-tests podman 10013
+```
 
-## Sandbox
-For sandbox we are using [Isolate](https://github.com/ioi/isolate) (licensed under [GPL v2](https://github.com/ioi/isolate/blob/master/LICENSE)).
+## Task guide for contributors and agents
 
->Isolate is a sandbox built to safely run untrusted executables, offering them a limited-access environment and preventing them from affecting the host system. It takes advantage of features specific to the Linux kernel, like namespaces and control groups.
+| If you need to… | Start here | How to verify it |
+| --- | --- | --- |
+| Change a compile or run command | Edit the entry in [languages.json](languages.json). [default.nix](default.nix) turns it into a script. | Rebuild that ID, read its image catalog, and run its standalone test on both engines. |
+| Pin or replace a toolchain | Find the entry’s `toolchain` key. Follow it through [nix/toolchains.nix](nix/toolchains.nix) to [nix/pins.json](nix/pins.json) or [nix/custom.nix](nix/custom.nix). | Check the selected compiler or interpreter version, then test each ID that uses the changed key. A greeting alone does not establish a version. |
+| Add a file needed at runtime | Use [nix/resources.nix](nix/resources.nix). See the JUnit JAR for `10005` or the local NUnit packages for `10023`. | Add a fixture that actually uses the file and run the standalone test with the network disabled. |
+| Change a submission fixture | Find its source in [tests/greetings](tests/greetings) and its selection in [bin/run-tests](bin/run-tests). Output assertions live in [tests/run-entry](tests/run-entry). | Test every entry sharing that fixture. Check the specialized behavior as well as stdout. |
+| Change image build or cleanup behavior | Read the [Dockerfile](Dockerfile), [bin/run-tests](bin/run-tests), and [tests/test-runner-cleanup](tests/test-runner-cleanup). | Run the cleanup suite on both engines, then build and test a real standalone entry. |
 
-Huge thanks to [Martin Mareš](https://github.com/gollux) and [Bernard Blackham](https://github.com/bblackham) for developing and maintaining Isolate. Thanks to all [contributors](https://github.com/ioi/isolate/graphs/contributors) for their contributions to Isolate project.
+## From recipe to execution: C with Clang 9.0.1
 
-Isolate was used as a sandbox environment (part of [CMS](https://github.com/cms-dev/cms) system) on big programming contests like [International Olympiad in Informatics](http://www.ioinformatics.org/index.shtml) (a.k.a. IOI) in 2012, and we trust that it works and does its job.
+1. **Select the recipe.** The repository’s [recipe catalog](languages.json) records the public ID, name, and source filename. Entry `10013` expects `main.c`. Its compile recipe is `clang main.c -o main`; its run recipe is `./main`. CE IDs stay unchanged. Former Extra CE IDs use `10000 + original ID`. Builds use the checked-in definitions and do not query the Judge0 APIs.
+2. **Resolve the toolchain.** [nix/toolchains.nix](nix/toolchains.nix) selects tools for the entry. For `10013`, [nix/pins.json](nix/pins.json) identifies the Nixpkgs revision, package attribute `clang_9`, and expected version `9.0.1`. [default.nix](default.nix) checks the package version for this pin. Other entries can use custom packages or add tools such as a linker to their command path.
+3. **Generate the commands.** Nix writes a compile script and a run script. Each sets `PATH` for this entry before executing its recipe. The generated execution record retains `id`, `name`, and `source_file`, but replaces recipe text with the script paths in `compile_cmd` and `run_cmd`. A worker reads these paths from the image it uses. Do not copy a store path from another build.
+4. **Assemble the image.** [bin/install-languages](bin/install-languages) builds the entry and asks Nix for its *closure*: the store paths the result references, including dependencies. It copies those paths into `/image/nix/store`, links any entry-specific files, and writes the execution catalog. The Dockerfile copies `/image/` into the Ubuntu 26.04 runtime image. The final image uses the stored tools directly and needs no Nix daemon at runtime.
+5. **Execute the entry.** Place `main.c` in the sandbox working directory. Invoke the catalog’s `compile_cmd` there. If compilation succeeds, invoke `run_cmd` in the same directory with the submission’s stdin. For this recipe, the `main` created by Clang is the executable that the run script starts. The test runner follows this path with the network disabled.
 
-## Donate
-Your are more than welcome to support Judge0 development on [Patreon](https://www.patreon.com/hermanzdosilovic), via [PayPal](https://paypal.me/hermanzdosilovic) or [Revolut](https://pay.revolut.com/profile/hermancy5).
+### How other entries differ
+
+| Entry | Input | Worker behavior |
+| --- | --- | --- |
+| `71`, Python 3.8.1 | `script.py` | `compile_cmd` is null. Invoke `run_cmd` directly; its recipe runs `python3 script.py`. |
+| `89` and `10089`, multi-file programs | `source_file` is null | Unpack the files into the working directory. The compile wrapper runs `compile` with Bash if the file exists. The run wrapper runs `run` with Bash. |
+| `44`, Executable | `a.out` | Skip compilation. The run wrapper sets the executable bit and starts the supplied amd64 binary. |
+
+An entry can also need data outside its source file. For example, `10005` uses a JUnit JAR packaged at build time. Its command can refer to `$profile`, which the wrapper sets to `/usr/local/share/judge0/languages/<id>`. Each Python-for-ML recipe declares its own `python_packages` list, currently NumPy. Change that entry’s list rather than adding packages to all Python interpreters.
+
+## Build the combined image
+
+Omit `LANGUAGE`, or set it to `all`. Choose one engine:
+
+```sh
+docker build --platform linux/amd64 -t judge0/compilers:ce .
+sudo podman build --platform linux/amd64 -t localhost/judge0-compilers:ce .
+```
+
+The installer builds each selected entry separately. It copies a store path only once, even when several entries need it. Different toolchain versions can coexist because each entry’s scripts select their own tools. The installer combines the records into `/usr/local/share/judge0/languages/languages.json`. Read it with the same `cat` command as in the quick start, using the combined image tag.
+
+Normal builds use a persistent `/nix` build cache. Tests select the `test-image` target instead. That target builds without the persistent mount and copies the runtime files into the same Ubuntu base. Both paths build upstream Isolate from the revision pinned in the Dockerfile.
+
+## How the sandbox test runs
+
+The engine, the account that starts Isolate, and the submission have different roles:
+
+1. The engine starts a privileged test container as root, with a private cgroup namespace and no network. A cgroup is a Linux mechanism for accounting for and limiting processes. [bin/init-test-cgroup](bin/init-test-cgroup) enables the memory and CPU-set controllers and registers the cgroup path for Isolate.
+2. The initialization script switches to `judge0`. The image configures this account with passwordless sudo. [tests/run-entry](tests/run-entry) checks the account name and starts Isolate from this account.
+3. Isolate runs the submission as its unprivileged sandbox user. The test checks that the UID inside the box is `60000`. It exposes `/nix/store` read-only, copies the fixture into the box, and runs the generated commands there. It cleans up the box on exit.
+
+The privileged setup above is the test harness. For worker deployment, see the [Isolate installation manual](https://www.ucw.cz/isolate/isolate.1.html#_installation) for cgroup delegation.
+
+## Run and interpret the tests
+
+Use a rootful engine on a Linux amd64 host with cgroup v2 and the `memory` and `cpuset` controllers. The host runner needs Python 3.10 or newer and `setpriv` from util-linux. Use the same local Docker daemon across runs.
+
+| Scope | Docker | Rootful Podman | What it checks |
+| --- | --- | --- | --- |
+| One standalone entry | `bin/run-tests docker 10013` | `sudo bin/run-tests podman 10013` | The entry builds independently and its image can run its fixture offline. |
+| Combined image only | `bin/run-tests docker all` | `sudo bin/run-tests podman all` | One build contains the full catalog. Each entry is exercised against that same image. |
+| Full matrix | `bin/run-tests docker` | `sudo bin/run-tests podman` | Each standalone image first, then the combined image, on that engine. |
+| Runner cleanup | `tests/test-runner-cleanup docker` | `sudo tests/test-runner-cleanup podman` | Small local builds exercise cleanup without downloading toolchains. This suite needs a statically linked `/bin/busybox` on the host. |
+
+The runner reads the catalog from the built image and compares its size and each entry’s `id`, `name`, and `source_file` with the recipes. It uses the image’s commands for execution. Most fixtures compile once if needed, then run three times. Empty stdin must produce `hello, world`; `Ada` and `Grace` on stdin must produce `hello, Ada` and `hello, Grace`. The ordinary comparison includes the trailing newline.
+
+Plain Text (`43`) copies the fixture text to stdout. SQL (`82`) feeds `script.sql` to SQLite on stdin. Each has one fixed-output check. Framework fixtures check the greeting and a successful test result. Specialized fixtures exercise features such as NumPy imports and communication between MPI processes. To rebuild the binary fixture for `44`, compile [main.asm](tests/greetings/main.asm) with entry `45` and copy the resulting `main` to `tests/greetings/a.out`.
+
+### Ownership, failure, and recovery
+
+Both engines share a host lock and recovery records in `/var/lib/judge0-compilers-tests`. The first run creates that directory for `root` and the `docker` group. A Docker run can need `sudo` to create the directory or to recover a rootful Podman test. A second runner waits for the lock.
+
+Each image test has a unique tag. Its final image and test containers carry `judge0=true` and `org.judge0.compilers.test-id=<unique ID>`. Each container is removed when it exits, including the one that reads the catalog. The runner keeps a combined image until its entry checks end. It then removes resources for that test ID. It never uses `judge0` alone as permission to delete a resource.
+
+An ordinary build or language failure is reported against its selection. After cleanup, the matrix can continue and returns a failing status at the end. In the combined image, a failed submission does not skip the remaining entries. A cleanup error stops the matrix and leaves the recovery record. After interruption or a killed runner, the next runner acquires the lock and attempts recovery before another build. The cleanup suite tests these paths and checks that unrelated labeled objects survive.
+
+Test builds disable layer reuse, but the engine can retain shared build records. Removing a tag does not reclaim all engine storage. The runner does not prune shared storage, enforce a quota, or monitor free space. A build can fill the disk. If the engine reports a full disk, the runner attempts cleanup and stops the matrix.
+
+## Change a recipe
+
+1. Find the ID in [languages.json](languages.json). Preserve its public ID, name, source filename, and advertised version when changing an existing recipe. If you change a shared toolchain or fixture, identify the other entries that use it.
+2. Put language installation in Nix. Use a pinned package when available, or update the custom package definition. Package any libraries, templates, or test frameworks needed on first use during the image build.
+3. Update the compile and run recipes and the smallest fixture that exercises the change. Use `null` for an absent compile phase. Keep runtime commands independent of the network.
+4. Run the standalone test on both engines. Read the execution catalog from a tagged build if the generated command is in doubt. For a toolchain change, verify the executable version in addition to the fixture output.
+5. Test the combined image on both engines to check coexistence. Use the full matrices when a shared change can also affect other standalone builds.
+
+## Judge0, credits, and support
+
+Use the [hosted Judge0 API](https://rapidapi.com/hermanzdosilovic/api/judge0/pricing), follow the [self-hosting instructions](https://github.com/judge0/judge0/blob/master/CHANGELOG.md#deployment-procedure), or [contact the project](mailto:hermanz.dosilovic@gmail.com).
+
+Judge0 uses [Isolate](https://github.com/ioi/isolate), licensed under [GPL v2](https://github.com/ioi/isolate/blob/master/LICENSE). Thanks to [Martin Mareš](https://github.com/gollux), [Bernard Blackham](https://github.com/bblackham), and the [Isolate contributors](https://github.com/ioi/isolate/graphs/contributors).
+
+Support Judge0 through [Patreon](https://www.patreon.com/hermanzdosilovic), [PayPal](https://paypal.me/hermanzdosilovic), or [Revolut](https://pay.revolut.com/profile/hermancy5).
+
+<a href="https://www.producthunt.com/posts/judge0-ide" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=179885&theme=light" alt="Judge0 IDE on Product Hunt" height="43px" /></a>
+<a href="https://patreon.com/hermanzdosilovic" target="_blank"><img src="https://c5.patreon.com/external/logo/become_a_patron_button@2x.png" alt="Become a patron" height="43px" /></a>
+<a href="https://paypal.me/hermanzdosilovic" target="_blank"><img src="https://paypal.me/img/favicon/favicon-196x196.png" alt="Support Judge0 through PayPal" height="43px" /></a>

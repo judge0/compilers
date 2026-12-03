@@ -1,0 +1,354 @@
+{
+  "microsoft.codecoverage.16.4.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.codecoverage/16.4.0/microsoft.codecoverage.16.4.0.nupkg",
+    "sha256": "0eeef4ce5b2cb1d769c7f6177836de153822df89113a8dadd4699f3b28dbb485"
+  },
+  "microsoft.csharp.4.0.1.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.csharp/4.0.1/microsoft.csharp.4.0.1.nupkg",
+    "sha256": "d21ba8a91d8227767d436a5e68a0f4f5357713ab1a612a83199dbdd0af02ac7f"
+  },
+  "microsoft.dotnet.internalabstractions.1.0.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.dotnet.internalabstractions/1.0.0/microsoft.dotnet.internalabstractions.1.0.0.nupkg",
+    "sha256": "1d7de23971fbe48d4bede3628426cc3430e9728b5f6697d051da9d45318ce856"
+  },
+  "microsoft.net.test.sdk.16.4.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.net.test.sdk/16.4.0/microsoft.net.test.sdk.16.4.0.nupkg",
+    "sha256": "bd9f5591fe89a22c85e68a52de7e2b9d328a630ec57627e5534f59d915681fc5"
+  },
+  "microsoft.netcore.platforms.1.0.1.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.platforms/1.0.1/microsoft.netcore.platforms.1.0.1.nupkg",
+    "sha256": "999a2d94666ab6ba834a806b661b3115ee9fb8ebf9fc1228d30d99db1d335405"
+  },
+  "microsoft.netcore.platforms.1.1.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.platforms/1.1.0/microsoft.netcore.platforms.1.1.0.nupkg",
+    "sha256": "15e338d24b5c39b4099389cc612841eb51ff13c07bb4829f97d39b27420e7023"
+  },
+  "microsoft.netcore.targets.1.0.1.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.targets/1.0.1/microsoft.netcore.targets.1.0.1.nupkg",
+    "sha256": "971c70fc6cb7db11e2d1f2e0156363e184c50520648f1e65eae7266d3c9fed5e"
+  },
+  "microsoft.netcore.targets.1.1.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.targets/1.1.0/microsoft.netcore.targets.1.1.0.nupkg",
+    "sha256": "d00a90da0312f22365624ac3f81c6d220edc5cc9ebf71647b4a02e3786e37da4"
+  },
+  "microsoft.testplatform.objectmodel.16.4.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.testplatform.objectmodel/16.4.0/microsoft.testplatform.objectmodel.16.4.0.nupkg",
+    "sha256": "45ce503f83fc0e960e30ab8dac29806a901fbf26fe39ca056b74bc4aead896aa"
+  },
+  "microsoft.testplatform.testhost.16.4.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.testplatform.testhost/16.4.0/microsoft.testplatform.testhost.16.4.0.nupkg",
+    "sha256": "683bfe8e05b190073448f4704507f08b82fd338cb8fb8602ff1a67d793fac36f"
+  },
+  "microsoft.win32.primitives.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.win32.primitives/4.3.0/microsoft.win32.primitives.4.3.0.nupkg",
+    "sha256": "98134398f5cd4d6e785cb9cf014c0146f90839114ceff8f40f42364b240f0c48"
+  },
+  "microsoft.win32.registry.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.win32.registry/4.3.0/microsoft.win32.registry.4.3.0.nupkg",
+    "sha256": "e745f015bc917d99130ff6c19fbe9657f348a4ecbf9b35c3dcc3045455ffbebf"
+  },
+  "netstandard.library.2.0.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/netstandard.library/2.0.0/netstandard.library.2.0.0.nupkg",
+    "sha256": "3e9edf47295a8bc26b1353bef5319f20426b00e9a75932512d613ea8905a84ad"
+  },
+  "newtonsoft.json.9.0.1.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/newtonsoft.json/9.0.1/newtonsoft.json.9.0.1.nupkg",
+    "sha256": "998081ae052120917346e2cb57d488888147a2fcdf47c52ea9f83a7b4f049e55"
+  },
+  "nuget.frameworks.5.0.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/nuget.frameworks/5.0.0/nuget.frameworks.5.0.0.nupkg",
+    "sha256": "5962e1faff58f5ab3e594456f2d50fa30401f075888952736e92b31164dd32a2"
+  },
+  "nunit.3.12.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/nunit/3.12.0/nunit.3.12.0.nupkg",
+    "sha256": "62b67516a08951a20b12b02e5d20b5045edbb687c3aabe9170286ec5bb9000a1"
+  },
+  "nunit3testadapter.3.15.1.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/nunit3testadapter/3.15.1/nunit3testadapter.3.15.1.nupkg",
+    "sha256": "9e0c201cdc76db9f127b0b3ed1dd0a67a2970189acb435d6acd5bfbefadf17da"
+  },
+  "runtime.native.system.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/runtime.native.system/4.3.0/runtime.native.system.4.3.0.nupkg",
+    "sha256": "64165aa1d9e3bcb5c04d6a575da90581ccba3fe82386c8455e6825acbe710f96"
+  },
+  "system.appcontext.4.1.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.appcontext/4.1.0/system.appcontext.4.1.0.nupkg",
+    "sha256": "bfa61fc9faca9a1c30f8460752ae9cc1850c8f4d0c43a48e7c9b5c195465633b"
+  },
+  "system.collections.4.0.11.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.collections/4.0.11/system.collections.4.0.11.nupkg",
+    "sha256": "a6ea05324c78679e42d573f1370de7a7c9f33468c7f86db88f8df24c8b0344bd"
+  },
+  "system.collections.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.collections/4.3.0/system.collections.4.3.0.nupkg",
+    "sha256": "69f63b554b43eb0ff9998aab71ef2442bbc321f4b61970c834387bdc88f124a7"
+  },
+  "system.collections.nongeneric.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.collections.nongeneric/4.3.0/system.collections.nongeneric.4.3.0.nupkg",
+    "sha256": "f3fc99983e238efabb9baf123e42592c143bf633933b24f9972cd7e12098031f"
+  },
+  "system.collections.specialized.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.collections.specialized/4.3.0/system.collections.specialized.4.3.0.nupkg",
+    "sha256": "40d834249371fb35cc436e8c2513f31fb4c776daa3acdb462d481a47549dbce9"
+  },
+  "system.componentmodel.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.componentmodel/4.3.0/system.componentmodel.4.3.0.nupkg",
+    "sha256": "8b4d2eba330ee091032043ca2e674b637409eaf752a70e8687da0ece41580625"
+  },
+  "system.componentmodel.eventbasedasync.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.componentmodel.eventbasedasync/4.3.0/system.componentmodel.eventbasedasync.4.3.0.nupkg",
+    "sha256": "87ba385f75e88dd47225641d51f65eb4b76ab6b42575d333c6187a8fd65c69e7"
+  },
+  "system.componentmodel.primitives.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.componentmodel.primitives/4.3.0/system.componentmodel.primitives.4.3.0.nupkg",
+    "sha256": "20e30995eb88069a663f8102077b9fb5b75c80bec209de7afa8003fd2aab6eeb"
+  },
+  "system.componentmodel.typeconverter.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.componentmodel.typeconverter/4.3.0/system.componentmodel.typeconverter.4.3.0.nupkg",
+    "sha256": "3d20e23d8b7c3e04dd4d4073f861fa94709a3356207ce6e77879d9b1cf05cf9e"
+  },
+  "system.diagnostics.debug.4.0.11.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.diagnostics.debug/4.0.11/system.diagnostics.debug.4.0.11.nupkg",
+    "sha256": "3fead240956837a339ea341bb3bea467d1b798058576d176ecffd18a337cb23e"
+  },
+  "system.diagnostics.debug.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.diagnostics.debug/4.3.0/system.diagnostics.debug.4.3.0.nupkg",
+    "sha256": "7e403bf528cf6d27a211cadb6d4b1bef4bbd07bc2a6ec74cf6cd4b9e82a3d203"
+  },
+  "system.diagnostics.process.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.diagnostics.process/4.3.0/system.diagnostics.process.4.3.0.nupkg",
+    "sha256": "473a36e2a5e1b890c382b18d1ebd9e4111e1c0b9ac626583a8083f3f97ce973c"
+  },
+  "system.diagnostics.tools.4.0.1.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.diagnostics.tools/4.0.1/system.diagnostics.tools.4.0.1.nupkg",
+    "sha256": "bd206a4db9965f296f45adfb696ca4b729be80ea6cbc7e379b0afa03deb693a5"
+  },
+  "system.dynamic.runtime.4.0.11.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.dynamic.runtime/4.0.11/system.dynamic.runtime.4.0.11.nupkg",
+    "sha256": "a96a85571b978a87ac55fb6fd9154964e9e6a2352f4636fb712dce877a138ade"
+  },
+  "system.globalization.4.0.11.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.globalization/4.0.11/system.globalization.4.0.11.nupkg",
+    "sha256": "adb4a07363c811cd9cdab37a2cadea0911005f70ea03636ad5670bad962c0c1c"
+  },
+  "system.globalization.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.globalization/4.3.0/system.globalization.4.3.0.nupkg",
+    "sha256": "71a2f4a51985484b1aa1e65e58de414d0b46ac0b5a40fc058bc60e64f646e6b2"
+  },
+  "system.globalization.extensions.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.globalization.extensions/4.3.0/system.globalization.extensions.4.3.0.nupkg",
+    "sha256": "9a6256036ed3d06455b853fdfec8fee13ad1e06256af33489363c3adbafb4509"
+  },
+  "system.io.4.1.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.io/4.1.0/system.io.4.1.0.nupkg",
+    "sha256": "57aa32405c166fc36f1b1030bf35a784fc72f5d28e7e3fd704cded102e5a1ebc"
+  },
+  "system.io.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.io/4.3.0/system.io.4.3.0.nupkg",
+    "sha256": "aeeca74077a414fe703eb0e257284d891217799fc8f4da632b9a54f873c38916"
+  },
+  "system.io.filesystem.4.0.1.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.io.filesystem/4.0.1/system.io.filesystem.4.0.1.nupkg",
+    "sha256": "e152971607066024d65578c096788056ad1d3b7a39b3c287ca5836c20dbfee4d"
+  },
+  "system.io.filesystem.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.io.filesystem/4.3.0/system.io.filesystem.4.3.0.nupkg",
+    "sha256": "bcd2189ef95acae563d167d17d82a90eb843a6d961a75a4df026269557764d7c"
+  },
+  "system.io.filesystem.primitives.4.0.1.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.io.filesystem.primitives/4.0.1/system.io.filesystem.primitives.4.0.1.nupkg",
+    "sha256": "2298a028ca26a9bea99985a4ae57f465da482ed465b97d9c5f9b0e2955b415e8"
+  },
+  "system.io.filesystem.primitives.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.io.filesystem.primitives/4.3.0/system.io.filesystem.primitives.4.3.0.nupkg",
+    "sha256": "2cc9df83c5706afb3d70c9eaf67347f085ad02d49f934fc5cb8b3846df6bd648"
+  },
+  "system.linq.4.1.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.linq/4.1.0/system.linq.4.1.0.nupkg",
+    "sha256": "650a45b58c39375175697d2350add3c3e5ef339b67967b2191308db5f540efde"
+  },
+  "system.linq.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.linq/4.3.0/system.linq.4.3.0.nupkg",
+    "sha256": "479ba248bde5e9add7ad74922fa8f3faafcf732550cc4001ca2b9764d4aa0ff0"
+  },
+  "system.linq.expressions.4.1.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.linq.expressions/4.1.0/system.linq.expressions.4.1.0.nupkg",
+    "sha256": "ef3a81f855e092f86d941ce9719c9df35c5ccd63f40f7b96b2cc801b0dededbe"
+  },
+  "system.objectmodel.4.0.12.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.objectmodel/4.0.12/system.objectmodel.4.0.12.nupkg",
+    "sha256": "32e759fca61cbd8b27d9c493dc4134e3d98b8a4acd92613b42852860a29bcbeb"
+  },
+  "system.reflection.4.1.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.reflection/4.1.0/system.reflection.4.1.0.nupkg",
+    "sha256": "89d647187d9897f8616b508ce15ccb86c691f0b8e8feb57b4d87bb9b044948cb"
+  },
+  "system.reflection.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.reflection/4.3.0/system.reflection.4.3.0.nupkg",
+    "sha256": "35049946964bbed3d60e5be6308746c5c56ec949f0f76654468d215ec12c8576"
+  },
+  "system.reflection.emit.4.0.1.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.reflection.emit/4.0.1/system.reflection.emit.4.0.1.nupkg",
+    "sha256": "17532f6284161c263cf7f3b8241c2cc28822b6a56f2ae55f20b16a03b766b879"
+  },
+  "system.reflection.emit.ilgeneration.4.0.1.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.reflection.emit.ilgeneration/4.0.1/system.reflection.emit.ilgeneration.4.0.1.nupkg",
+    "sha256": "606f9e2411b93fee5a76c1e2c3f961270bd1127bdd1f0e822724bc655e148ddd"
+  },
+  "system.reflection.emit.lightweight.4.0.1.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.reflection.emit.lightweight/4.0.1/system.reflection.emit.lightweight.4.0.1.nupkg",
+    "sha256": "b95bcd3a72fae023eab2064fd8e2ea366c5d91997a4347d398a9aff607018be8"
+  },
+  "system.reflection.extensions.4.0.1.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.reflection.extensions/4.0.1/system.reflection.extensions.4.0.1.nupkg",
+    "sha256": "36c7e6cccf46fec3771fc5f671d9e1793191b21ef36d1cef7a09e30f30c7fc54"
+  },
+  "system.reflection.extensions.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.reflection.extensions/4.3.0/system.reflection.extensions.4.3.0.nupkg",
+    "sha256": "98c38263351e9e3778ad621fabbcc85fd3c5624fdd694c85d00f25d616f27409"
+  },
+  "system.reflection.primitives.4.0.1.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.reflection.primitives/4.0.1/system.reflection.primitives.4.0.1.nupkg",
+    "sha256": "48549fa5613208130039eaeb3023a22a7a53f940164ef45c9a846ab8947a56ad"
+  },
+  "system.reflection.primitives.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.reflection.primitives/4.3.0/system.reflection.primitives.4.3.0.nupkg",
+    "sha256": "e68830581e2f9504e5de38e4d718e7886da8cdb1488d94cbf6e834bac650b813"
+  },
+  "system.reflection.typeextensions.4.1.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.reflection.typeextensions/4.1.0/system.reflection.typeextensions.4.1.0.nupkg",
+    "sha256": "474619a3098575afb1cca351e242a0ee7785a04df429f670a7f2307d148a54ae"
+  },
+  "system.reflection.typeextensions.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.reflection.typeextensions/4.3.0/system.reflection.typeextensions.4.3.0.nupkg",
+    "sha256": "e14e3f5cd4009dd7604081c826adcfd93f3484dd283dd536b827a086c0d35a78"
+  },
+  "system.resources.resourcemanager.4.0.1.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.resources.resourcemanager/4.0.1/system.resources.resourcemanager.4.0.1.nupkg",
+    "sha256": "719dbfdff7dcccb8c4a67ea3df1920415f68b8e563cb82a2b20c39c56c3d912c"
+  },
+  "system.resources.resourcemanager.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.resources.resourcemanager/4.3.0/system.resources.resourcemanager.4.3.0.nupkg",
+    "sha256": "89d88e0fddf16dbadbc304a70f898e440f51622fc3fd4e3c79152c9ff5a7586a"
+  },
+  "system.runtime.4.1.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.runtime/4.1.0/system.runtime.4.1.0.nupkg",
+    "sha256": "15588d18cff8a16b653fac34242d2f254fa4f5e7cb299fb2697ae711e69b0d0a"
+  },
+  "system.runtime.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.runtime/4.3.0/system.runtime.4.3.0.nupkg",
+    "sha256": "e75f35dd65e9048b2e03a7d4b44e57691423716750dbf966128909b7deeed118"
+  },
+  "system.runtime.extensions.4.1.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.runtime.extensions/4.1.0/system.runtime.extensions.4.1.0.nupkg",
+    "sha256": "5fb0d9e426cf63b8c7b36d1867b6e6717b3d079331a6dbbf1e7054bd49cd8467"
+  },
+  "system.runtime.extensions.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.runtime.extensions/4.3.0/system.runtime.extensions.4.3.0.nupkg",
+    "sha256": "c0b0c79a8cebf38bf55b6cd8096631c63d0547424360749545a46e0e6d1b77fa"
+  },
+  "system.runtime.handles.4.0.1.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.runtime.handles/4.0.1/system.runtime.handles.4.0.1.nupkg",
+    "sha256": "8f642054ef593a3bfb0f585eb7df02a05a63a188318eea6e221b815262cb1fbc"
+  },
+  "system.runtime.handles.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.runtime.handles/4.3.0/system.runtime.handles.4.3.0.nupkg",
+    "sha256": "289e5a5e81a9079e98ebe89ea4191da71fc07da243022b71e2fae42ea47b826b"
+  },
+  "system.runtime.interopservices.4.1.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.runtime.interopservices/4.1.0/system.runtime.interopservices.4.1.0.nupkg",
+    "sha256": "41c78062526f90f44973ffb98d1fb042934d2376aa1b24965923b7d1efc57d06"
+  },
+  "system.runtime.interopservices.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.runtime.interopservices/4.3.0/system.runtime.interopservices.4.3.0.nupkg",
+    "sha256": "f2c0c7f965097c247eedee277e97ed8fffa5b2d122662c56501b9e476ce61e02"
+  },
+  "system.runtime.interopservices.runtimeinformation.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.runtime.interopservices.runtimeinformation/4.3.0/system.runtime.interopservices.runtimeinformation.4.3.0.nupkg",
+    "sha256": "318a65ebf6720ba8639b359121efa20e895d38c5b599f6f05ec76e0275c82860"
+  },
+  "system.runtime.serialization.primitives.4.1.1.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.runtime.serialization.primitives/4.1.1/system.runtime.serialization.primitives.4.1.1.nupkg",
+    "sha256": "f34074e68c496cf2c6ab6a4639297a36566f8a7b57f40d423699dad9a3745910"
+  },
+  "system.text.encoding.4.0.11.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.text.encoding/4.0.11/system.text.encoding.4.0.11.nupkg",
+    "sha256": "3c46a294ebc6d3909580f4f228bb690204727654879ad7792b463c1921d8d8b7"
+  },
+  "system.text.encoding.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.text.encoding/4.3.0/system.text.encoding.4.3.0.nupkg",
+    "sha256": "19cb475462d901afebaa404d86c0469ec89674acafe950ee6d8a4692e3a404b8"
+  },
+  "system.text.encoding.extensions.4.0.11.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.text.encoding.extensions/4.0.11/system.text.encoding.extensions.4.0.11.nupkg",
+    "sha256": "fa47fb27774486009b9c2339bc7625b139b9fd1fd477426be9e9691e6f76da22"
+  },
+  "system.text.encoding.extensions.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.text.encoding.extensions/4.3.0/system.text.encoding.extensions.4.3.0.nupkg",
+    "sha256": "bee7c75e0f1000ac4796e8cf1c772bb46c00a859ac083e872a37c30221f20187"
+  },
+  "system.text.regularexpressions.4.1.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.text.regularexpressions/4.1.0/system.text.regularexpressions.4.1.0.nupkg",
+    "sha256": "c7a39037a30237b4b47c9e841537efe2b7337545a3c2e584f504343fa7db87d7"
+  },
+  "system.text.regularexpressions.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.text.regularexpressions/4.3.0/system.text.regularexpressions.4.3.0.nupkg",
+    "sha256": "54b0a4d43d6470ddb06c07b777461033f3ea0ac3c73aeaa5058d72776628f8ad"
+  },
+  "system.threading.4.0.11.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.threading/4.0.11/system.threading.4.0.11.nupkg",
+    "sha256": "9a86f566fdea2d0850d7fc4e2d766662aa6788d50c09f9f4da7f1991a021a9a7"
+  },
+  "system.threading.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.threading/4.3.0/system.threading.4.3.0.nupkg",
+    "sha256": "643437751e29cd5c266aa060e2169c65a55e9d0ff7c8017fb95ec15d95e38967"
+  },
+  "system.threading.tasks.4.0.11.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.threading.tasks/4.0.11/system.threading.tasks.4.0.11.nupkg",
+    "sha256": "e522f1cc583575fe9b4e6dadd3dc5e234d706b9a90825a94c3024d9503c9215b"
+  },
+  "system.threading.tasks.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.threading.tasks/4.3.0/system.threading.tasks.4.3.0.nupkg",
+    "sha256": "679ad77c9d445e9dc6df620a646899ea4a0c8d1bb49fc0b5346af0a5d21e9f8c"
+  },
+  "system.threading.tasks.extensions.4.0.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.threading.tasks.extensions/4.0.0/system.threading.tasks.extensions.4.0.0.nupkg",
+    "sha256": "f9875c3e432166145b3191e77ec0f0a4d6d492bdf55fba50146c5761c00f65b1"
+  },
+  "system.threading.tasks.extensions.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.threading.tasks.extensions/4.3.0/system.threading.tasks.extensions.4.3.0.nupkg",
+    "sha256": "5f6850e63f9fc5c9a79bcf0b7bf9126af8e218e9a472e98119364a04bbe8acf7"
+  },
+  "system.threading.thread.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.threading.thread/4.3.0/system.threading.thread.4.3.0.nupkg",
+    "sha256": "a4cb3a44d142de740e1b3f44a887325a63bc60b6aa6b2faafd075ee61a8f5d78"
+  },
+  "system.threading.threadpool.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.threading.threadpool/4.3.0/system.threading.threadpool.4.3.0.nupkg",
+    "sha256": "c16d1076fb2c46868e7d02dacd31929f0613bab13847c1710f1ef4a5890bfa08"
+  },
+  "system.xml.readerwriter.4.0.11.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.xml.readerwriter/4.0.11/system.xml.readerwriter.4.0.11.nupkg",
+    "sha256": "85a64014543d4a5d8385fbc46ddc76611a8a128c4d314e524daaa93265f0d330"
+  },
+  "system.xml.readerwriter.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.xml.readerwriter/4.3.0/system.xml.readerwriter.4.3.0.nupkg",
+    "sha256": "410f0a814d25bb817952787e4db79c84efffcda00667831f82f5bbd829f58730"
+  },
+  "system.xml.xdocument.4.0.11.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.xml.xdocument/4.0.11/system.xml.xdocument.4.0.11.nupkg",
+    "sha256": "28fcf59317b445404cf9aa24b49fdff69e751ae74c11153c3e6c26fff1dd9458"
+  },
+  "system.xml.xmldocument.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.xml.xmldocument/4.3.0/system.xml.xmldocument.4.3.0.nupkg",
+    "sha256": "91bb95e18eeb54991f329d8a8288bc66f75ab66f4264d9a5281dc666000dbf2e"
+  },
+  "system.xml.xpath.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.xml.xpath/4.3.0/system.xml.xpath.4.3.0.nupkg",
+    "sha256": "91dd4932a8faa1b871cc43d125e62f714c89aa43acffd03450e41c702ea862b3"
+  },
+  "system.xml.xpath.xmldocument.4.3.0.nupkg": {
+    "url": "https://api.nuget.org/v3-flatcontainer/system.xml.xpath.xmldocument/4.3.0/system.xml.xpath.xmldocument.4.3.0.nupkg",
+    "sha256": "3563e77b9290baa52ded6bda453d4a5f7924a56bfa10f4c7708e823bf18134c1"
+  }
+}

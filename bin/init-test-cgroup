@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# The engine gives this container its own writable cgroup v2 namespace.
+grep -qx '0::/' /proc/self/cgroup
+cd /sys/fs/cgroup
+mkdir worker
+echo "$$" > worker/cgroup.procs
+echo '+cpuset +memory' > cgroup.subtree_control
+mkdir -p /run/isolate
+echo /sys/fs/cgroup > /run/isolate/cgroup
+exec setpriv --reuid judge0 --regid judge0 --init-groups "$@"

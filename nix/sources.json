@@ -1,0 +1,98 @@
+{
+  "nim": {
+    "url": "https://nim-lang.org/download/nim-2.4.2-linux_x64.tar.xz",
+    "sha256": "0ee5b16e81852a956d4fddb4aa44b5958c645c992132fa43be45f489573ee325"
+  },
+  "bash": {
+    "url": "https://mirrors.kernel.org/gnu/bash/bash-5.0.tar.gz",
+    "sha256": "b4a80f2ac66170b2913efbfb9f2594f1f76c7b1afd11f799e22035d63077fb4d"
+  },
+  "mono": {
+    "url": "https://download.mono-project.com/sources/mono/mono-6.6.0.161.tar.xz",
+    "sha256": "778badcf2f201df7efa5e031d01802ea8c29818de66e5e7e9f85212c2277d85f"
+  },
+  "erlang": {
+    "url": "https://github.com/erlang/otp/releases/download/OTP-22.2/otp_src_22.2.tar.gz",
+    "sha256": "89c2480cdac566065577c82704a48e10f89cf2e6ca5ab99e1cf80027784c678f"
+  },
+  "dmd": {
+    "url": "https://downloads.dlang.org/releases/2.x/2.089.1/dmd.2.089.1.linux.tar.xz",
+    "sha256": "ad5b5c6986123eb21e1069fe7aec54ec117f7480a6b9535dd1a40e00ee160d70"
+  },
+  "jdk13": {
+    "url": "https://download.java.net/java/GA/jdk13.0.1/cec27d702aa74d5a8630c65ae61e4305/9/GPL/openjdk-13.0.1_linux-x64_bin.tar.gz",
+    "sha256": "2e01716546395694d3fad54c9b36d1cd46c5894c06f72d156772efbcf4b41335"
+  },
+  "dart": {
+    "url": "https://storage.googleapis.com/dart-archive/channels/stable/release/2.19.2/sdk/dartsdk-linux-x64-release.zip",
+    "sha256": "326f6085aaf3a6733f3cf2eface18513afbd07c70e4068c4da9c6880161ddb2b"
+  },
+  "swift": {
+    "url": "https://download.swift.org/swift-5.2.3-release/ubuntu1804/swift-5.2.3-RELEASE/swift-5.2.3-RELEASE-ubuntu18.04.tar.gz",
+    "sha256": "46e556fe215f0779da95acb7cfd80be5e31a26693f25349df4ebb1402b4ce285"
+  },
+  "scala3": {
+    "url": "https://github.com/scala/scala3/releases/download/3.4.2/scala3-3.4.2.tar.gz",
+    "sha256": "2447f095126c6532a4d0300896c87e5350e8ce6e14417c1578b4a4348187304b"
+  },
+  "vbnc": {
+    "url": "https://download.mono-project.com/sources/mono-basic/mono-basic-4.7.tar.bz2",
+    "sha256": "0b3962719de45f7f6b8d6c5481d7e50c2e79cbcf7f1ce02810b65fcfa261cc28"
+  },
+  "javafx": {
+    "url": "https://download2.gluonhq.com/openjfx/22.0.2/openjfx-22.0.2_linux-x64_bin-sdk.zip",
+    "sha256": "91a2f2a5b61f77035d1a9461f34f99298a5f48fff398ef4ce830f90cbbf95cb3"
+  },
+  "junit": {
+    "url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-console-standalone/1.6.2/junit-platform-console-standalone-1.6.2.jar",
+    "sha256": "650b7cef7db34990b387786dbd199d99e6af145023b008c0d8ed6b73fe73bbe8"
+  },
+  "c3c": {
+    "url": "https://github.com/c3lang/c3c/releases/download/v0.8.6/c3-linux.tar.gz",
+    "sha256": "64aa41273bf49a28b052cf7ea0597bb8a303035162a0ecb287921336f4e827d5"
+  },
+  "dotnet-3.1.202": {
+    "url": "https://dotnetcli.blob.core.windows.net/dotnet/Sdk/3.1.202/dotnet-sdk-3.1.202-linux-x64.tar.gz",
+    "sha256": "835ecc219be32036f0e91fce7e9c1eeda1609ee26dc2b6089506b436af4a7fc3"
+  },
+  "dotnet-3.1.406": {
+    "url": "https://dotnetcli.blob.core.windows.net/dotnet/Sdk/3.1.406/dotnet-sdk-3.1.406-linux-x64.tar.gz",
+    "sha256": "9b436009f36e8e93f4414bfc245ad7c383521d95f80e8f6f12d93428bc186293"
+  },
+  "dotnet-8.0.302": {
+    "url": "https://dotnetcli.blob.core.windows.net/dotnet/Sdk/8.0.302/dotnet-sdk-8.0.302-linux-x64.tar.gz",
+    "sha256": "8c84340e7bbbe478463debb9230e18d5b1a94583c2ebc04eb28a39a232b37f55"
+  },
+  "pypy-2.7": {
+    "url": "https://downloads.python.org/pypy/pypy2.7-v7.3.12-linux64.tar.bz2",
+    "sha256": "1a61a2574b79466f606010f2999a2b995bd96cd085f91a78ebdd3d5c2c40e81d"
+  },
+  "pypy-3.9": {
+    "url": "https://downloads.python.org/pypy/pypy3.9-v7.3.12-linux64.tar.bz2",
+    "sha256": "84c89b966fab2b58f451a482ee30ca7fec3350435bd0b9614615c61dc6da2390"
+  },
+  "pypy-3.10": {
+    "url": "https://downloads.python.org/pypy/pypy3.10-v7.3.12-linux64.tar.bz2",
+    "sha256": "6c577993160b6f5ee8cab73cd1a807affcefafe2f7441c87bd926c10505e8731"
+  },
+  "typescript-3.7.4": {
+    "url": "https://registry.npmjs.org/typescript/-/typescript-3.7.4.tgz",
+    "sha256": "e4f1543efc8d69ed0856b57a909b1786d63dfc3daaaa8056d4f601d98f35daad"
+  },
+  "typescript-5.0.3": {
+    "url": "https://registry.npmjs.org/typescript/-/typescript-5.0.3.tgz",
+    "sha256": "da91b8fb10d74d49214053d86e93d6f74697b7972baf53a5011cdb07df6d0527"
+  },
+  "clojure": {
+    "url": "https://repo.maven.apache.org/maven2/org/clojure/clojure/1.10.1/clojure-1.10.1.jar",
+    "sha256": "d4f6f991fd9ed2a59e7ea4779010b3b069a2b905f3463136c42201106b4ad21a"
+  },
+  "spec.alpha": {
+    "url": "https://repo.maven.apache.org/maven2/org/clojure/spec.alpha/0.2.176/spec.alpha-0.2.176.jar",
+    "sha256": "fc4e96ecff34ddd2ab7fd050e74ae1379342ee09daa6028da52024c5de836cc4"
+  },
+  "core.specs.alpha": {
+    "url": "https://repo.maven.apache.org/maven2/org/clojure/core.specs.alpha/0.2.44/core.specs.alpha-0.2.44.jar",
+    "sha256": "3b1ec4d6f0e8e41bf76842709083beb3b56adf3c82f9a4f174c3da74774b381c"
+  }
+}

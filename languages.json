@@ -1,0 +1,821 @@
+[
+  {
+    "id": 43,
+    "name": "Plain Text",
+    "source_file": "text.txt",
+    "compile": null,
+    "run": "cat text.txt"
+  },
+  {
+    "id": 44,
+    "name": "Executable",
+    "source_file": "a.out",
+    "compile": null,
+    "run": "chmod +x a.out && ./a.out"
+  },
+  {
+    "id": 45,
+    "name": "Assembly (NASM 2.14.02)",
+    "source_file": "main.asm",
+    "compile": "nasm -f elf64 main.asm -o main.o && ld -o main main.o",
+    "run": "./main",
+    "toolchain": "45"
+  },
+  {
+    "id": 46,
+    "name": "Bash (5.0.0)",
+    "source_file": "script.sh",
+    "compile": null,
+    "run": "bash script.sh",
+    "toolchain": "46"
+  },
+  {
+    "id": 47,
+    "name": "Basic (FBC 1.07.1)",
+    "source_file": "main.bas",
+    "compile": "fbc -p \"$ncurses\" main.bas && patchelf --set-interpreter \"$loader\" --add-rpath \"$ncurses\" main",
+    "run": "./main",
+    "toolchain": "47"
+  },
+  {
+    "id": 48,
+    "name": "C (GCC 7.4.0)",
+    "source_file": "main.c",
+    "compile": "gcc main.c -o main",
+    "run": "./main",
+    "toolchain": "48"
+  },
+  {
+    "id": 49,
+    "name": "C (GCC 8.3.0)",
+    "source_file": "main.c",
+    "compile": "gcc main.c -o main",
+    "run": "./main",
+    "toolchain": "49"
+  },
+  {
+    "id": 50,
+    "name": "C (GCC 9.2.0)",
+    "source_file": "main.c",
+    "compile": "gcc main.c -o main",
+    "run": "./main",
+    "toolchain": "50"
+  },
+  {
+    "id": 51,
+    "name": "C# (Mono 6.6.0.161)",
+    "source_file": "Main.cs",
+    "compile": "mcs Main.cs",
+    "run": "mono Main.exe",
+    "toolchain": "51"
+  },
+  {
+    "id": 52,
+    "name": "C++ (GCC 7.4.0)",
+    "source_file": "main.cpp",
+    "compile": "g++ main.cpp -o main",
+    "run": "./main",
+    "toolchain": "48"
+  },
+  {
+    "id": 53,
+    "name": "C++ (GCC 8.3.0)",
+    "source_file": "main.cpp",
+    "compile": "g++ main.cpp -o main",
+    "run": "./main",
+    "toolchain": "49"
+  },
+  {
+    "id": 54,
+    "name": "C++ (GCC 9.2.0)",
+    "source_file": "main.cpp",
+    "compile": "g++ main.cpp -o main",
+    "run": "./main",
+    "toolchain": "50"
+  },
+  {
+    "id": 55,
+    "name": "Common Lisp (SBCL 2.0.0)",
+    "source_file": "script.lisp",
+    "compile": null,
+    "run": "sbcl --script script.lisp",
+    "toolchain": "55"
+  },
+  {
+    "id": 56,
+    "name": "D (DMD 2.089.1)",
+    "source_file": "main.d",
+    "compile": "dmd main.d",
+    "run": "./main",
+    "toolchain": "56"
+  },
+  {
+    "id": 57,
+    "name": "Elixir (1.9.4)",
+    "source_file": "script.exs",
+    "compile": null,
+    "run": "elixir --erl '+S 2' script.exs",
+    "toolchain": "57"
+  },
+  {
+    "id": 58,
+    "name": "Erlang (OTP 22.2)",
+    "source_file": "main.erl",
+    "compile": null,
+    "run": "escript main.erl",
+    "toolchain": "58"
+  },
+  {
+    "id": 59,
+    "name": "Fortran (GFortran 9.2.0)",
+    "source_file": "main.f90",
+    "compile": "gfortran main.f90 -o main",
+    "run": "./main",
+    "toolchain": "59"
+  },
+  {
+    "id": 60,
+    "name": "Go (1.13.5)",
+    "source_file": "main.go",
+    "compile": "env GOCACHE=/tmp/go-cache GOFLAGS=-trimpath go build -ldflags=-buildid= -o main main.go || test -x main",
+    "run": "./main",
+    "toolchain": "60"
+  },
+  {
+    "id": 61,
+    "name": "Haskell (GHC 8.8.1)",
+    "source_file": "main.hs",
+    "compile": "ghc main.hs -o main",
+    "run": "./main",
+    "toolchain": "61"
+  },
+  {
+    "id": 62,
+    "name": "Java (OpenJDK 13.0.1)",
+    "source_file": "Main.java",
+    "compile": "javac Main.java",
+    "run": "java Main",
+    "toolchain": "62"
+  },
+  {
+    "id": 63,
+    "name": "JavaScript (Node.js 12.14.0)",
+    "source_file": "script.js",
+    "compile": null,
+    "run": "node script.js",
+    "toolchain": "63"
+  },
+  {
+    "id": 64,
+    "name": "Lua (5.3.5)",
+    "source_file": "script.lua",
+    "compile": null,
+    "run": "lua script.lua",
+    "toolchain": "64"
+  },
+  {
+    "id": 65,
+    "name": "OCaml (4.09.0)",
+    "source_file": "main.ml",
+    "compile": "ocamlc -o main main.ml",
+    "run": "./main",
+    "toolchain": "65"
+  },
+  {
+    "id": 66,
+    "name": "Octave (5.1.0)",
+    "source_file": "script.m",
+    "compile": null,
+    "run": "octave-cli -q --no-history script.m",
+    "toolchain": "66"
+  },
+  {
+    "id": 67,
+    "name": "Pascal (FPC 3.0.4)",
+    "source_file": "main.pas",
+    "compile": "fpc -Fl\"$fpc_libs\" -FD\"$fpc_bin\" main.pas",
+    "run": "./main",
+    "toolchain": "67"
+  },
+  {
+    "id": 68,
+    "name": "PHP (7.4.1)",
+    "source_file": "script.php",
+    "compile": null,
+    "run": "php script.php",
+    "toolchain": "68"
+  },
+  {
+    "id": 69,
+    "name": "Prolog (GNU Prolog 1.4.5)",
+    "source_file": "main.pro",
+    "compile": "gplc --no-top-level --linker \"$(command -v gcc)\" main.pro",
+    "run": "./main",
+    "toolchain": "69"
+  },
+  {
+    "id": 70,
+    "name": "Python (2.7.17)",
+    "source_file": "script.py",
+    "compile": null,
+    "run": "python2 script.py",
+    "toolchain": "70"
+  },
+  {
+    "id": 71,
+    "name": "Python (3.8.1)",
+    "source_file": "script.py",
+    "compile": null,
+    "run": "python3 script.py",
+    "toolchain": "71"
+  },
+  {
+    "id": 72,
+    "name": "Ruby (2.7.0)",
+    "source_file": "script.rb",
+    "compile": null,
+    "run": "ruby script.rb",
+    "toolchain": "72"
+  },
+  {
+    "id": 73,
+    "name": "Rust (1.40.0)",
+    "source_file": "main.rs",
+    "compile": "rustc main.rs",
+    "run": "./main",
+    "toolchain": "73"
+  },
+  {
+    "id": 74,
+    "name": "TypeScript (3.7.4)",
+    "source_file": "script.ts",
+    "compile": "tsc script.ts",
+    "run": "node script.js",
+    "toolchain": "74"
+  },
+  {
+    "id": 75,
+    "name": "C (Clang 7.0.1)",
+    "source_file": "main.c",
+    "compile": "clang main.c -o main",
+    "run": "./main",
+    "toolchain": "75"
+  },
+  {
+    "id": 76,
+    "name": "C++ (Clang 7.0.1)",
+    "source_file": "main.cpp",
+    "compile": "clang++ main.cpp -o main",
+    "run": "./main",
+    "toolchain": "75"
+  },
+  {
+    "id": 77,
+    "name": "COBOL (GnuCOBOL 2.2)",
+    "source_file": "main.cob",
+    "compile": "cobc -free -x main.cob -o main",
+    "run": "./main",
+    "toolchain": "77"
+  },
+  {
+    "id": 78,
+    "name": "Kotlin (1.3.70)",
+    "source_file": "Main.kt",
+    "compile": "kotlinc Main.kt -d main.jar",
+    "run": "kotlin -classpath main.jar MainKt",
+    "toolchain": "78"
+  },
+  {
+    "id": 79,
+    "name": "Objective-C (Clang 7.0.1)",
+    "source_file": "main.m",
+    "compile": "clang -fobjc-runtime=gnustep-2.0 -I\"$gnustep_headers\" -I\"$objc_headers\" main.m -L\"$base_libs\" -L\"$objc_libs\" -lgnustep-base -lobjc -o main",
+    "run": "./main",
+    "toolchain": "79"
+  },
+  {
+    "id": 80,
+    "name": "R (4.0.0)",
+    "source_file": "script.r",
+    "compile": null,
+    "run": "Rscript script.r",
+    "toolchain": "80"
+  },
+  {
+    "id": 81,
+    "name": "Scala (2.13.2)",
+    "source_file": "Main.scala",
+    "compile": "scalac Main.scala",
+    "run": "scala Main",
+    "toolchain": "81"
+  },
+  {
+    "id": 82,
+    "name": "SQL (SQLite 3.27.2)",
+    "source_file": "script.sql",
+    "compile": null,
+    "run": "sqlite3 db.sqlite < script.sql",
+    "toolchain": "82"
+  },
+  {
+    "id": 83,
+    "name": "Swift (5.2.3)",
+    "source_file": "Main.swift",
+    "compile": "swiftc -tools-directory \"$(dirname \"$(command -v clang)\")\" Main.swift -o main",
+    "run": "./main",
+    "toolchain": "83"
+  },
+  {
+    "id": 84,
+    "name": "Visual Basic.Net (vbnc 0.0.0.5943)",
+    "source_file": "Main.vb",
+    "compile": "vbnc Main.vb",
+    "run": "mono Main.exe",
+    "toolchain": "84"
+  },
+  {
+    "id": 85,
+    "name": "Perl (5.28.1)",
+    "source_file": "script.pl",
+    "compile": null,
+    "run": "perl script.pl",
+    "toolchain": "85"
+  },
+  {
+    "id": 86,
+    "name": "Clojure (1.10.1)",
+    "source_file": "main.clj",
+    "compile": null,
+    "run": "clojure main.clj",
+    "toolchain": "86"
+  },
+  {
+    "id": 87,
+    "name": "F# (.NET Core SDK 3.1.202)",
+    "source_file": "script.fsx",
+    "compile": null,
+    "run": "mkdir -p ~/.dotnet && touch ~/.dotnet/3.1.202.dotnetFirstUseSentinel && dotnet fsi --exec script.fsx",
+    "toolchain": "87"
+  },
+  {
+    "id": 88,
+    "name": "Groovy (3.0.3)",
+    "source_file": "script.groovy",
+    "compile": null,
+    "run": "groovy script.groovy",
+    "toolchain": "88"
+  },
+  {
+    "id": 89,
+    "name": "Multi-file program",
+    "source_file": null,
+    "compile": "if test -f compile; then /bin/bash compile; fi",
+    "run": "/bin/bash run"
+  },
+  {
+    "id": 90,
+    "name": "Dart (2.19.2)",
+    "source_file": "main.dart",
+    "compile": "dart compile exe main.dart -o main",
+    "run": "./main",
+    "toolchain": "90"
+  },
+  {
+    "id": 91,
+    "name": "Java (JDK 17.0.6)",
+    "source_file": "Main.java",
+    "compile": "javac Main.java",
+    "run": "java Main",
+    "toolchain": "91"
+  },
+  {
+    "id": 92,
+    "name": "Python (3.11.2)",
+    "source_file": "script.py",
+    "compile": null,
+    "run": "python3 script.py",
+    "toolchain": "92"
+  },
+  {
+    "id": 93,
+    "name": "JavaScript (Node.js 18.15.0)",
+    "source_file": "script.js",
+    "compile": null,
+    "run": "node script.js",
+    "toolchain": "93"
+  },
+  {
+    "id": 94,
+    "name": "TypeScript (5.0.3)",
+    "source_file": "script.ts",
+    "compile": "tsc script.ts",
+    "run": "node script.js",
+    "toolchain": "94"
+  },
+  {
+    "id": 95,
+    "name": "Go (1.18.5)",
+    "source_file": "main.go",
+    "compile": "env GOCACHE=/tmp/go-cache GOFLAGS=-trimpath go build -ldflags=-buildid= -o main main.go || test -x main",
+    "run": "./main",
+    "toolchain": "95"
+  },
+  {
+    "id": 96,
+    "name": "JavaFX (JDK 17.0.6, OpenJFX 22.0.2)",
+    "source_file": "Main.java",
+    "compile": "javac --module-path \"$profile/javafx/lib\" --add-modules ALL-MODULE-PATH Main.java",
+    "run": "java --module-path \"$profile/javafx/lib\" --add-modules ALL-MODULE-PATH Main",
+    "toolchain": "91"
+  },
+  {
+    "id": 97,
+    "name": "JavaScript (Node.js 20.17.0)",
+    "source_file": "script.js",
+    "compile": null,
+    "run": "node script.js",
+    "toolchain": "97"
+  },
+  {
+    "id": 98,
+    "name": "PHP (8.3.11)",
+    "source_file": "script.php",
+    "compile": null,
+    "run": "php script.php",
+    "toolchain": "98"
+  },
+  {
+    "id": 99,
+    "name": "R (4.4.1)",
+    "source_file": "script.r",
+    "compile": null,
+    "run": "Rscript script.r",
+    "toolchain": "99"
+  },
+  {
+    "id": 100,
+    "name": "Python (3.12.5)",
+    "source_file": "script.py",
+    "compile": null,
+    "run": "python3 script.py",
+    "toolchain": "100"
+  },
+  {
+    "id": 101,
+    "name": "TypeScript (5.6.2)",
+    "source_file": "script.ts",
+    "compile": "tsc script.ts",
+    "run": "node script.js",
+    "toolchain": "101"
+  },
+  {
+    "id": 102,
+    "name": "JavaScript (Node.js 22.08.0)",
+    "source_file": "script.js",
+    "compile": null,
+    "run": "node script.js",
+    "toolchain": "102"
+  },
+  {
+    "id": 103,
+    "name": "C (GCC 14.1.0)",
+    "source_file": "main.c",
+    "compile": "gcc main.c -o main",
+    "run": "./main",
+    "toolchain": "103"
+  },
+  {
+    "id": 104,
+    "name": "C (Clang 18.1.8)",
+    "source_file": "main.c",
+    "compile": "clang main.c -o main",
+    "run": "./main",
+    "toolchain": "104"
+  },
+  {
+    "id": 105,
+    "name": "C++ (GCC 14.1.0)",
+    "source_file": "main.cpp",
+    "compile": "g++ main.cpp -o main",
+    "run": "./main",
+    "toolchain": "103"
+  },
+  {
+    "id": 106,
+    "name": "Go (1.22.0)",
+    "source_file": "main.go",
+    "compile": "env GOCACHE=/tmp/go-cache GOFLAGS=-trimpath go build -ldflags=-buildid= -o main main.go || test -x main",
+    "run": "./main",
+    "toolchain": "106"
+  },
+  {
+    "id": 107,
+    "name": "Go (1.23.5)",
+    "source_file": "main.go",
+    "compile": "env GOCACHE=/tmp/go-cache GOFLAGS=-trimpath go build -ldflags=-buildid= -o main main.go || test -x main",
+    "run": "./main",
+    "toolchain": "107"
+  },
+  {
+    "id": 108,
+    "name": "Rust (1.85.0)",
+    "source_file": "main.rs",
+    "compile": "rustc main.rs",
+    "run": "./main",
+    "toolchain": "108"
+  },
+  {
+    "id": 109,
+    "name": "Python (3.13.2)",
+    "source_file": "script.py",
+    "compile": null,
+    "run": "python3 script.py",
+    "toolchain": "109"
+  },
+  {
+    "id": 110,
+    "name": "C (Clang 19.1.7)",
+    "source_file": "main.c",
+    "compile": "clang main.c -o main",
+    "run": "./main",
+    "toolchain": "110"
+  },
+  {
+    "id": 111,
+    "name": "Kotlin (2.1.10)",
+    "source_file": "Main.kt",
+    "compile": "kotlinc Main.kt -d main.jar",
+    "run": "kotlin -classpath main.jar MainKt",
+    "toolchain": "111"
+  },
+  {
+    "id": 112,
+    "name": "Scala (3.4.2)",
+    "source_file": "Main.scala",
+    "compile": "scalac Main.scala",
+    "run": "scala Main",
+    "toolchain": "112"
+  },
+  {
+    "id": 113,
+    "name": "Python (3.14.0)",
+    "source_file": "script.py",
+    "compile": null,
+    "run": "python3 script.py",
+    "toolchain": "113"
+  },
+  {
+    "id": 10001,
+    "name": "C (Clang 10.0.1)",
+    "source_file": "main.c",
+    "compile": "clang main.c -o main",
+    "run": "./main",
+    "toolchain": "10001"
+  },
+  {
+    "id": 10002,
+    "name": "C++ (Clang 10.0.1)",
+    "source_file": "main.cpp",
+    "compile": "clang++ main.cpp -o main",
+    "run": "./main",
+    "toolchain": "10001"
+  },
+  {
+    "id": 10003,
+    "name": "C3 (latest)",
+    "source_file": "main.c3",
+    "compile": "c3c compile main.c3 -o main",
+    "run": "./main",
+    "toolchain": "10003"
+  },
+  {
+    "id": 10004,
+    "name": "Java (OpenJDK 14.0.1)",
+    "source_file": "Main.java",
+    "compile": "javac Main.java",
+    "run": "java Main",
+    "toolchain": "10004"
+  },
+  {
+    "id": 10005,
+    "name": "Java Test (OpenJDK 14.0.1, JUnit Platform Console Standalone 1.6.2)",
+    "source_file": "MainTest.java",
+    "compile": "javac -cp \"$profile/junit.jar\" MainTest.java",
+    "run": "java -jar \"$profile/junit.jar\" --disable-ansi-colors --disable-banner -cp . -c MainTest",
+    "toolchain": "10004"
+  },
+  {
+    "id": 10006,
+    "name": "MPI (OpenRTE 3.1.3) with C (GCC 8.4.0)",
+    "source_file": "main.c",
+    "compile": "mpicc main.c -o main",
+    "run": "patchelf --set-interpreter \"$mpi_loader\" ./main && mpiexec --mca plm_rsh_agent /bin/false --oversubscribe -n 2 ./main",
+    "toolchain": "10006"
+  },
+  {
+    "id": 10007,
+    "name": "MPI (OpenRTE 3.1.3) with C++ (GCC 8.4.0)",
+    "source_file": "main.cpp",
+    "compile": "mpicxx main.cpp -o main",
+    "run": "patchelf --set-interpreter \"$mpi_loader\" ./main && mpiexec --mca plm_rsh_agent /bin/false --oversubscribe -n 2 ./main",
+    "toolchain": "10006"
+  },
+  {
+    "id": 10008,
+    "name": "MPI (OpenRTE 3.1.3) with Python (3.7.7)",
+    "source_file": "script.py",
+    "compile": null,
+    "run": "mpiexec --mca plm_rsh_agent /bin/false --oversubscribe -n 2 python3 script.py",
+    "toolchain": "10006"
+  },
+  {
+    "id": 10009,
+    "name": "Nim (stable)",
+    "source_file": "main.nim",
+    "compile": "nim c --nimcache:/tmp/nimcache main.nim",
+    "run": "./main",
+    "toolchain": "10009"
+  },
+  {
+    "id": 10010,
+    "name": "Python for ML (3.7.7)",
+    "source_file": "script.py",
+    "compile": null,
+    "run": "python3 script.py",
+    "toolchain": "10010",
+    "python_packages": [
+      "numpy"
+    ]
+  },
+  {
+    "id": 10011,
+    "name": "Bosque (latest)",
+    "source_file": "main.bsq",
+    "compile": null,
+    "run": "cp main.bsq main.bsqapi && cp \"$profile/package.json\" package.json && args=$(jq -Rsc '[rtrimstr(\"\\n\")]') && bosque run --args \"$args\" > bosque.json && jq -er 'select(.status == \"success\").value' bosque.json",
+    "toolchain": "10011"
+  },
+  {
+    "id": 10012,
+    "name": "C++ Test (GCC 8.4.0, Google Test 1.8.1)",
+    "source_file": "main.cpp",
+    "compile": "g++ -I\"$gtest_include\" -L\"$gtest_lib\" main.cpp -lgtest -lgtest_main -pthread -o main",
+    "run": "./main",
+    "toolchain": "10012"
+  },
+  {
+    "id": 10013,
+    "name": "C (Clang 9.0.1)",
+    "source_file": "main.c",
+    "compile": "clang main.c -o main",
+    "run": "./main",
+    "toolchain": "10013"
+  },
+  {
+    "id": 10014,
+    "name": "C++ (Clang 9.0.1)",
+    "source_file": "main.cpp",
+    "compile": "clang++ main.cpp -o main",
+    "run": "./main",
+    "toolchain": "10013"
+  },
+  {
+    "id": 10015,
+    "name": "C++ Test (Clang 10.0.1, Google Test 1.8.1)",
+    "source_file": "main.cpp",
+    "compile": "clang++ -I\"$gtest_include\" -L\"$gtest_lib\" main.cpp -lgtest -lgtest_main -pthread -o main",
+    "run": "./main",
+    "toolchain": "10001"
+  },
+  {
+    "id": 10020,
+    "name": "Visual Basic.Net (vbnc 0.0.0.5943)",
+    "source_file": "Main.vb",
+    "compile": "vbnc Main.vb",
+    "run": "mono Main.exe",
+    "toolchain": "84"
+  },
+  {
+    "id": 10021,
+    "name": "C# (.NET Core SDK 3.1.406)",
+    "source_file": "Main.cs",
+    "compile": "export HOME=/tmp DOTNET_CLI_HOME=/tmp DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 DOTNET_NOLOGO=1 LANG=C.UTF-8 LC_ALL=C.UTF-8; cp \"$profile/Main.csproj\" . && dotnet build Main.csproj -o app --disable-parallel",
+    "run": "HOME=/tmp DOTNET_CLI_HOME=/tmp DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 DOTNET_NOLOGO=1 LANG=C.UTF-8 LC_ALL=C.UTF-8 dotnet app/Main.dll",
+    "toolchain": "10021"
+  },
+  {
+    "id": 10022,
+    "name": "C# (Mono 6.12.0.122)",
+    "source_file": "Main.cs",
+    "compile": "mcs Main.cs",
+    "run": "mono Main.exe",
+    "toolchain": "10022"
+  },
+  {
+    "id": 10023,
+    "name": "C# Test (.NET Core SDK 3.1.406, NUnit 3.12.0)",
+    "source_file": "Test.cs",
+    "compile": "cp \"$profile/Test.csproj\" . && dotnet restore --source \"$profile/packages\" && dotnet build --no-restore",
+    "run": "cat > submission.stdin && dotnet test --no-build --logger 'console;verbosity=detailed'",
+    "toolchain": "10021"
+  },
+  {
+    "id": 10024,
+    "name": "F# (.NET Core SDK 3.1.406)",
+    "source_file": "script.fsx",
+    "compile": null,
+    "run": "mkdir -p ~/.dotnet && touch ~/.dotnet/3.1.202.dotnetFirstUseSentinel && dotnet fsi --exec script.fsx",
+    "toolchain": "10021"
+  },
+  {
+    "id": 10025,
+    "name": "Python for ML (3.11.2)",
+    "source_file": "script.py",
+    "compile": null,
+    "run": "python3 script.py",
+    "toolchain": "92",
+    "python_packages": [
+      "numpy"
+    ]
+  },
+  {
+    "id": 10026,
+    "name": "Python 2.7 (PyPy 7.3.12)",
+    "source_file": "script.py",
+    "compile": null,
+    "run": "pypy script.py",
+    "toolchain": "10026"
+  },
+  {
+    "id": 10027,
+    "name": "Python 3.9 (PyPy 7.3.12)",
+    "source_file": "script.py",
+    "compile": null,
+    "run": "pypy script.py",
+    "toolchain": "10027"
+  },
+  {
+    "id": 10028,
+    "name": "Python 3.10 (PyPy 7.3.12)",
+    "source_file": "script.py",
+    "compile": null,
+    "run": "pypy script.py",
+    "toolchain": "10028"
+  },
+  {
+    "id": 10029,
+    "name": "C# (.NET Core SDK 7.0.400)",
+    "source_file": "Main.cs",
+    "compile": "export HOME=/tmp DOTNET_CLI_HOME=/tmp DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 DOTNET_NOLOGO=1 LANG=C.UTF-8 LC_ALL=C.UTF-8; cp \"$profile/Main.csproj\" . && dotnet build Main.csproj -o app --disable-parallel",
+    "run": "HOME=/tmp DOTNET_CLI_HOME=/tmp DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 DOTNET_NOLOGO=1 LANG=C.UTF-8 LC_ALL=C.UTF-8 dotnet app/Main.dll",
+    "toolchain": "10029"
+  },
+  {
+    "id": 10030,
+    "name": "C# (.NET Core SDK 8.0.302)",
+    "source_file": "Main.cs",
+    "compile": "export HOME=/tmp DOTNET_CLI_HOME=/tmp DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 DOTNET_NOLOGO=1 LANG=C.UTF-8 LC_ALL=C.UTF-8; cp \"$profile/Main.csproj\" . && dotnet build Main.csproj -o app --disable-parallel",
+    "run": "HOME=/tmp DOTNET_CLI_HOME=/tmp DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 DOTNET_NOLOGO=1 LANG=C.UTF-8 LC_ALL=C.UTF-8 dotnet app/Main.dll",
+    "toolchain": "10030"
+  },
+  {
+    "id": 10031,
+    "name": "Python for ML (3.12.5)",
+    "source_file": "script.py",
+    "compile": null,
+    "run": "python3 script.py",
+    "toolchain": "100",
+    "python_packages": [
+      "numpy"
+    ]
+  },
+  {
+    "id": 10032,
+    "name": "Python for ML (3.13.2)",
+    "source_file": "script.py",
+    "compile": null,
+    "run": "python3 script.py",
+    "toolchain": "109",
+    "python_packages": [
+      "numpy"
+    ]
+  },
+  {
+    "id": 10033,
+    "name": "Python for ML (3.14.0)",
+    "source_file": "script.py",
+    "compile": null,
+    "run": "python3 script.py",
+    "toolchain": "113",
+    "python_packages": [
+      "numpy"
+    ]
+  },
+  {
+    "id": 10089,
+    "name": "Multi-file program",
+    "source_file": null,
+    "compile": "if test -f compile; then /bin/bash compile; fi",
+    "run": "/bin/bash run"
+  }
+]
