@@ -45,6 +45,12 @@ let
         '') commands)}
       '';
     };
+  jdk = key: distribution {
+    inherit key;
+    commands = { java = "bin/java"; javac = "bin/javac"; };
+    libs = with old; [ alsaLib fontconfig freetype xorg.libX11 xorg.libXext xorg.libXrender xorg.libXtst xorg.libXi ];
+    setup = ''addAutoPatchelfSearchPath "$out/libexec/lib/server"'';
+  };
   dotnet3 = version: old.dotnetCorePackages.sdk_3_1.overrideAttrs (_: {
     inherit version;
     name = "dotnet-sdk-${version}";
@@ -92,12 +98,16 @@ in {
   "56" = distribution { key = "dmd"; commands.dmd = "linux/bin64/dmd"; setup = "rm -rf linux/*32"; };
   "58" = old.erlangR22.overrideAttrs (_: { name = "erlang-22.2"; version = "22.2"; src = source "erlang"; });
   "61" = old.haskell.compiler.ghc881;
-  "62" = distribution {
-    key = "jdk13";
-    commands = { java = "bin/java"; javac = "bin/javac"; };
-    libs = with old; [ alsaLib fontconfig freetype xorg.libX11 xorg.libXext xorg.libXrender xorg.libXtst xorg.libXi ];
-    setup = ''addAutoPatchelfSearchPath "$out/libexec/lib/server"'';
-  };
+  "62" = jdk "jdk13";
+  "10004" = (jdk "jdk14").overrideAttrs (_: {
+    doInstallCheck = true;
+    installCheckPhase = ''
+      "$out/bin/java" --version
+      "$out/bin/javac" --version
+      "$out/bin/java" --version | grep -E '^openjdk 14\.0\.1( |$)'
+      test "$("$out/bin/javac" --version)" = 'javac 14.0.1'
+    '';
+  });
   "65" = (packagesAt "acfe7e0dbce1a1fab9dc040026e7720e955dd956").ocaml-ng.ocamlPackages_4_09.ocaml;
   "74" = typescript "3.7.4";
   "79" = pkgs.clang;

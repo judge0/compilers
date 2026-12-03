@@ -229,11 +229,6 @@
     "rev": "160b762eda6d139ac10ae081f8f78d640dd523eb",
     "version": "10.0.1"
   },
-  "10004": {
-    "attr": "openjdk14",
-    "rev": "970b2b853d41ec80a3c2aba3e585f52818fbbfa3",
-    "version": "14.0.1-ga"
-  },
   "10006": {
     "attr": "openmpi",
     "rev": "43bd6a318e151cc724dd5071d8bf0e78d7b579da",
