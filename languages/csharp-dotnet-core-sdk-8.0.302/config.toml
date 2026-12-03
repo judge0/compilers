@@ -2,5 +2,5 @@ id = 10030
 name = "C# (.NET Core SDK 8.0.302)"
 source_file = "Main.cs"
 toolchain = "10030"
-compile = "export HOME=/tmp DOTNET_CLI_HOME=/tmp DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 DOTNET_NOLOGO=1 LANG=C.UTF-8 LC_ALL=C.UTF-8; cp \"$profile/Main.csproj\" . && dotnet build Main.csproj -o app --disable-parallel"
-run = "HOME=/tmp DOTNET_CLI_HOME=/tmp DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 DOTNET_NOLOGO=1 LANG=C.UTF-8 LC_ALL=C.UTF-8 dotnet app/Main.dll"
+compile = '''dotnet "$profile/csc.dll" -nologo -nostdlib+ -langversion:12 -define:TRACE,DEBUG,NET,NET8_0,NETCOREAPP,NET5_0_OR_GREATER,NET6_0_OR_GREATER,NET7_0_OR_GREATER,NET8_0_OR_GREATER,NETCOREAPP1_0_OR_GREATER,NETCOREAPP1_1_OR_GREATER,NETCOREAPP2_0_OR_GREATER,NETCOREAPP2_1_OR_GREATER,NETCOREAPP2_2_OR_GREATER,NETCOREAPP3_0_OR_GREATER,NETCOREAPP3_1_OR_GREATER -target:exe -out:Main.dll @"$profile/references.rsp" Main.cs'''
+run = '''dotnet exec --runtimeconfig "$profile/Main.runtimeconfig.json" Main.dll'''

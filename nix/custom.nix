@@ -177,10 +177,17 @@ in {
   "10026" = pypy "2.7";
   "10027" = pypy "3.9";
   "10028" = pypy "3.10";
-  "10030" = distribution {
+  "10030" = (distribution {
     key = "dotnet-8.0.302"; flat = true;
     commands.dotnet = "dotnet";
-    libs = with pkgs; [ icu openssl libunwind libuuid curl lttng-ust_2_12 ];
+    libs = with pkgs; [ openssl libunwind libuuid curl lttng-ust_2_12 ];
     setup = ''addAutoPatchelfSearchPath "$out/libexec/host/fxr"'';
-  };
+  }).overrideAttrs (_: {
+    postFixup = ''
+      # .NET loads ICU and OpenSSL on demand; neither is an ELF dependency.
+      rm "$out/bin/dotnet"
+      makeWrapper "$out/libexec/dotnet" "$out/bin/dotnet" \
+        --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath [ pkgs.icu pkgs.openssl ]}
+    '';
+  });
 }

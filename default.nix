@@ -66,5 +66,5 @@ assert lib.assertMsg (selected != []) "Unknown language ID ${language}";
 pkgs.runCommand "judge0-languages-${language}" {} ''
   mkdir -p "$out"
   ln -s ${catalog} "$out/languages.json"
-  ${lib.concatMapStringsSep "\n" (entry: import ./nix/resources.nix { inherit pkgs entry pinned; }) selected}
+  ${lib.concatMapStringsSep "\n" (entry: import ./nix/resources.nix { inherit pkgs entry toolchains; }) selected}
 ''

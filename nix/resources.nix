@@ -1,4 +1,4 @@
-{ pkgs, entry, pinned }:
+{ pkgs, entry, toolchains }:
 let
   id = toString entry.id;
   project = framework: pkgs.writeText "Main.csproj" ''
@@ -10,23 +10,27 @@ let
       </PropertyGroup>
     </Project>
   '';
-  frameworks = { "10021" = "netcoreapp3.1"; "10030" = "net8.0"; };
   sources = builtins.fromJSON (builtins.readFile ./sources.json);
   nuget = builtins.fromJSON (builtins.readFile ./nunit-packages.json);
-in if frameworks ? ${id} then ''
+in if id == "10021" then ''
   mkdir "$out/${id}"
-  ln -s ${project frameworks.${id}} "$out/${id}/Main.csproj"
-'' else if id == "10029" then let
-  sdk = pinned entry.toolchain;
+  ln -s ${project "netcoreapp3.1"} "$out/${id}/Main.csproj"
+'' else if builtins.elem id [ "10029" "10030" ] then let
+  sdk = builtins.head (toolchains entry);
+  root = if id == "10030" then "${sdk}/libexec" else sdk;
+  major = if id == "10030" then "8" else "7";
+  tfm = "net${major}.0";
 in ''
   mkdir "$out/${id}"
-  ln -s ${sdk}/sdk/${sdk.version}/Roslyn/bincore/csc.dll "$out/${id}/csc.dll"
-  for assembly in ${sdk}/packs/Microsoft.NETCore.App.Ref/*/ref/net7.0/*.dll; do
+  compiler=(${root}/sdk/*/Roslyn/bincore/csc.dll)
+  test -f "''${compiler[0]}" && test "''${#compiler[@]}" = 1
+  ln -s "''${compiler[0]}" "$out/${id}/csc.dll"
+  for assembly in ${root}/packs/Microsoft.NETCore.App.Ref/*/ref/${tfm}/*.dll; do
     test -f "$assembly"
     printf '%s\n' "-reference:$assembly" >> "$out/${id}/references.rsp"
   done
   ln -s ${pkgs.writeText "Main.runtimeconfig.json" (builtins.toJSON {
-    runtimeOptions = { tfm = "net7.0"; framework = { name = "Microsoft.NETCore.App"; version = "7.0.0"; }; };
+    runtimeOptions = { inherit tfm; framework = { name = "Microsoft.NETCore.App"; version = "${major}.0.0"; }; };
   })} "$out/${id}/Main.runtimeconfig.json"
 '' else if id == "96" then ''
   mkdir "$out/${id}"
