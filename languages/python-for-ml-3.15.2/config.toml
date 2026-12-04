@@ -1,0 +1,7 @@
+id = 20019
+name = "Python for ML (3.15.2)"
+source_file = "script.py"
+toolchain = "20018"
+python_packages = ["numpy"]
+version_check = "python3 -c 'import sys; assert sys.version_info[:3] == (3, 15, 2)' && python3 -c 'import numpy; assert numpy.__version__ == \"2.5.5\"'"
+run = "python3 script.py"

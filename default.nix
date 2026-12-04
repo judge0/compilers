@@ -24,7 +24,9 @@ let
     id = toString entry.id;
     tools = toolchains entry;
     basicPackages = packagesAt "9d21fe813fd96afd4a08d5437186ebe438546693";
-    gtest = (packagesAt "43bd6a318e151cc724dd5071d8bf0e78d7b579da").gtest;
+    gtest = if builtins.elem entry.id [20011 20017] then
+      (packagesAt pins."20008".rev).gtest
+    else (packagesAt "43bd6a318e151cc724dd5071d8bf0e78d7b579da").gtest;
     command = phase: let body = entry.${phase}; in if body == null then null else
       toString (pkgs.writeShellScript "judge0-${id}-${phase}" ''
         set -eu
@@ -39,15 +41,18 @@ let
           fpc_libs=${lib.getLib (packagesAt "4aa5466cbc741097218a1c494a7b832a17d1967d").stdenv.cc.cc}/lib
           fpc_bin=${(packagesAt "4aa5466cbc741097218a1c494a7b832a17d1967d").stdenv.cc.bintools}/bin
         ''}
-        ${lib.optionalString (builtins.elem entry.id [10012 10015]) ''
+        ${lib.optionalString (builtins.elem entry.id [10012 10015 20011 20017]) ''
           gtest_include=${gtest.dev}/include
           gtest_lib=${gtest}/lib
         ''}
-        ${lib.optionalString (entry.id == 79) ''
+        ${lib.optionalString (builtins.elem entry.id [79 20016]) ''
           gnustep_headers=${pkgs.gnustep-base.dev}/include
           base_libs=${pkgs.gnustep-base.lib}/lib
           objc_libs=${pkgs.gnustep-libobjc}/lib
           objc_headers=${pkgs.gnustep-libobjc}/include
+        ''}
+        ${lib.optionalString (entry.id == 20016) ''
+          base_dependencies=$(${pkgs.patchelf}/bin/patchelf --print-rpath "$base_libs/libgnustep-base.so")
         ''}
         ${lib.optionalString (entry.id == 112) ''
           export JAVA_HOME=${pkgs.jdk17}
@@ -66,5 +71,11 @@ assert lib.assertMsg (selected != []) "Unknown language ID ${language}";
 pkgs.runCommand "judge0-languages-${language}" {} ''
   mkdir -p "$out"
   ln -s ${catalog} "$out/languages.json"
+  ${lib.concatMapStringsSep "\n" (entry: lib.optionalString (entry ? version_check) ''
+    (
+      export PATH=${lib.makeBinPath (toolchains entry)}:$PATH HOME="$TMPDIR"
+      ${entry.version_check}
+    )
+  '') selected}
   ${lib.concatMapStringsSep "\n" (entry: import ./nix/resources.nix { inherit pkgs entry toolchains; }) selected}
 ''

@@ -1,0 +1,6 @@
+id = 20021
+name = "Python 3.12.15 (PyPy 8.1.1)"
+source_file = "script.py"
+toolchain = "20021"
+version_check = "pypy -c 'import sys; assert sys.pypy_version_info[:3] == (8, 1, 1) and sys.version_info[:3] == (3, 12, 15)'"
+run = "pypy script.py"

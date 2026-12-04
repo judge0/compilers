@@ -1,0 +1,6 @@
+id = 20020
+name = "MPI (Open MPI 5.0.11) with Python (3.15.2)"
+source_file = "script.py"
+toolchain = "20018"
+version_check = "python3 -c 'import sys; assert sys.version_info[:3] == (3, 15, 2)' && python3 -c 'import mpi4py; assert mpi4py.__version__ == \"4.1.2\"' && mpiexec --version | grep -F 5.0.11"
+run = "mpiexec --mca pml ob1 --mca btl self,sm --mca osc sm --prtemca plm_ssh_agent /bin/false --oversubscribe -n 2 python3 script.py"

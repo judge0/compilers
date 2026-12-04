@@ -1,0 +1,7 @@
+id = 20003
+name = "C# (.NET SDK 10.0.404)"
+source_file = "Main.cs"
+toolchain = "20003"
+version_check = "test \"$(dotnet --version)\" = 10.0.404"
+compile = "dotnet \"$(readlink -f \"$profile/csc.dll\")\" -nologo -nostdlib+ @\"$profile/references.rsp\" -out:Main.dll Main.cs"
+run = "dotnet exec --runtimeconfig \"$profile/Main.runtimeconfig.json\" Main.dll"

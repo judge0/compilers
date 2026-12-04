@@ -1,0 +1,7 @@
+id = 20022
+name = "Rust (1.100.1)"
+source_file = "main.rs"
+toolchain = "20022"
+version_check = "rustc --version | grep -F 'rustc 1.100.1 '"
+compile = "rustc main.rs"
+run = "./main"

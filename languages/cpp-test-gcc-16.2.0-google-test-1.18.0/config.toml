@@ -1,0 +1,10 @@
+id = 20011
+name = "C++ Test (GCC 16.2.0, Google Test 1.18.0)"
+source_file = "main.cpp"
+toolchain = "20008"
+version_check = "g++ --version | grep -F 16.2.0"
+compile = "g++ -std=c++17 -I\"$gtest_include\" -L\"$gtest_lib\" main.cpp -lgtest -lgtest_main -pthread -o main"
+run = "./main"
+
+[test]
+check = "gtest"

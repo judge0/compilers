@@ -1,0 +1,7 @@
+id = 20028
+name = "JavaFX (Temurin JDK 25.0.5.1+2, OpenJFX 25.0.5.1)"
+source_file = "Main.java"
+toolchain = "20026"
+version_check = "test \"$(javac --version)\" = \"javac 25.0.5.1\" && java -version 2>&1 | grep -F 'Temurin-25.0.5.1+2'"
+compile = "javac --module-path \"$profile/javafx/lib\" --add-modules ALL-MODULE-PATH Main.java"
+run = "java --module-path \"$profile/javafx/lib\" --add-modules ALL-MODULE-PATH Main"

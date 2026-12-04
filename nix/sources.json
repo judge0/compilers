@@ -1,4 +1,36 @@
 {
+  "clang-23.1.7": {
+    "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/LLVM-23.1.7-Linux-X64.tar.zst",
+    "sha256": "bfee2ae6c504a25959214f4af7bfaa7e29b4aaef54f98f59daa3385449c5baf0"
+  },
+  "nunit5": {
+    "url": "https://api.nuget.org/v3-flatcontainer/nunit/5.0.0/nunit.5.0.0.nupkg",
+    "sha256": "3ce258aa450162d55559f60335525238f03ae40b6775f605c285ba834fc28ec3"
+  },
+  "nunitlite5": {
+    "url": "https://api.nuget.org/v3-flatcontainer/nunitlite/5.0.0/nunitlite.5.0.0.nupkg",
+    "sha256": "ff9455fe6d3c0f1c210be7e6fc7277f3c0128e88a15aaa71e6f12f0516f57db4"
+  },
+  "jdk27": {
+    "url": "https://download.java.net/java/GA/jdk27.0.1.1/c3a705caf5044be8aa0b09e62be69b20/4/GPL/openjdk-27.0.1.1_linux-x64_bin.tar.gz",
+    "sha256": "82172b79a4e4a8546e2538c525b63e020f419922a5d30f9873bbb832ce95637b"
+  },
+  "junit-6.1.3": {
+    "url": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-console-standalone/6.1.3/junit-platform-console-standalone-6.1.3.jar",
+    "sha256": "e62b96ac475dbcde8599ea905d088f65d90778f86e259b856a49fa5c4ea256ec"
+  },
+  "javafx-27.0.1.1": {
+    "url": "https://download2.gluonhq.com/openjfx/27.0.1.1/openjfx-27.0.1.1_linux-x64_bin-sdk.zip",
+    "sha256": "a5a9c196d9949355d0bee351b56783f33f9508a62dae086f8e92a910aa2aa290"
+  },
+  "javafx-25.0.5.1": {
+    "url": "https://download2.gluonhq.com/openjfx/25.0.5.1/openjfx-25.0.5.1_linux-x64_bin-sdk.zip",
+    "sha256": "eb86d680f2f0a6f8bfb856229bfde88bdde891b22cd37624beb1230ffb67efd4"
+  },
+  "pypy-3.12": {
+    "url": "https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz",
+    "sha256": "19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99"
+  },
   "nim": {
     "url": "https://nim-lang.org/download/nim-2.4.2-linux_x64.tar.xz",
     "sha256": "0ee5b16e81852a956d4fddb4aa44b5958c645c992132fa43be45f489573ee325"

@@ -1,0 +1,6 @@
+id = 20001
+name = "F# (.NET SDK 11.0.100)"
+source_file = "script.fsx"
+toolchain = "20000"
+version_check = "test \"$(dotnet --version)\" = 11.0.100"
+run = "dotnet \"$(readlink -f \"$profile/fsi.dll\")\" --exec script.fsx"

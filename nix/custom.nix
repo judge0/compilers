@@ -177,6 +177,26 @@ in {
   "10026" = pypy "2.7";
   "10027" = pypy "3.9";
   "10028" = pypy "3.10";
+  "20021" = pypy "3.12";
+  "20023" = jdk "jdk27";
+  "20014" = pkgs.wrapCCWith {
+    cc = pkgs.stdenv.mkDerivation {
+      pname = "clang";
+      version = "23.1.7";
+      src = source "clang-23.1.7";
+      nativeBuildInputs = [ pkgs.autoPatchelfHook pkgs.zstd ];
+      buildInputs = with pkgs; [ stdenv.cc.cc.lib zlib zstd libxml2 ncurses ];
+      dontUnpack = true;
+      dontBuild = true;
+      dontConfigure = true;
+      installPhase = ''
+        mkdir -p "$out"
+        zstd --long=30 -dc "$src" | tar -x -C "$out" --strip-components=1 --wildcards \
+          '*/bin/clang' '*/bin/clang-23' '*/bin/clang++' '*/lib/clang/23/*'
+      '';
+      passthru = { isClang = true; langCC = true; };
+    };
+  };
   "10030" = (distribution {
     key = "dotnet-8.0.302"; flat = true;
     commands.dotnet = "dotnet";

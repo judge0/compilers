@@ -1,0 +1,7 @@
+id = 20023
+name = "Java (OpenJDK 27.0.1.1)"
+source_file = "Main.java"
+toolchain = "20023"
+version_check = "test \"$(javac --version)\" = \"javac 27.0.1.1\""
+compile = "javac Main.java"
+run = "java Main"

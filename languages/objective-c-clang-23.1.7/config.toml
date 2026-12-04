@@ -1,0 +1,7 @@
+id = 20016
+name = "Objective-C (Clang 23.1.7)"
+source_file = "main.m"
+toolchain = "20014"
+version_check = "clang --version | grep -F 'clang version 23.1.7'"
+compile = "clang -fobjc-runtime=gnustep-2.0 -I\"$gnustep_headers\" -I\"$objc_headers\" main.m -L\"$base_libs\" -L\"$objc_libs\" -Wl,-rpath-link,\"$base_dependencies\" -lgnustep-base -lobjc -o main"
+run = "./main"

@@ -1,0 +1,7 @@
+id = 20008
+name = "C (GCC 16.2.0)"
+source_file = "main.c"
+toolchain = "20008"
+version_check = "test \"$(gcc -dumpfullversion)\" = 16.2.0"
+compile = "gcc main.c -o main"
+run = "./main"

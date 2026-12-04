@@ -1,0 +1,7 @@
+id = 20012
+name = "MPI (Open MPI 5.0.11) with C (GCC 16.2.0)"
+source_file = "main.c"
+toolchain = "20012"
+version_check = "mpiexec --version | grep -F 5.0.11 && test \"$(mpicc -dumpfullversion)\" = 16.2.0"
+compile = "mpicc main.c -o main"
+run = "mpiexec --mca pml ob1 --mca btl self,sm --mca osc sm --prtemca plm_ssh_agent /bin/false --oversubscribe -n 2 ./main"

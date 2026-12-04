@@ -1,0 +1,7 @@
+id = 20026
+name = "Java (Temurin JDK 25.0.5.1+2)"
+source_file = "Main.java"
+toolchain = "20026"
+version_check = "test \"$(javac --version)\" = \"javac 25.0.5.1\" && java -version 2>&1 | grep -F 'Temurin-25.0.5.1+2'"
+compile = "javac Main.java"
+run = "java Main"

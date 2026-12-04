@@ -1,0 +1,7 @@
+id = 20015
+name = "C++ (Clang 23.1.7)"
+source_file = "main.cpp"
+toolchain = "20014"
+version_check = "clang --version | grep -F 'clang version 23.1.7'"
+compile = "clang++ main.cpp -o main"
+run = "./main"

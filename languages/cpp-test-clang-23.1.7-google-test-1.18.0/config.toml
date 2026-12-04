@@ -1,0 +1,10 @@
+id = 20017
+name = "C++ Test (Clang 23.1.7, Google Test 1.18.0)"
+source_file = "main.cpp"
+toolchain = "20014"
+version_check = "clang++ --version | grep -F 23.1.7"
+compile = "clang++ -std=c++17 -I\"$gtest_include\" -L\"$gtest_lib\" main.cpp -lgtest -lgtest_main -pthread -o main"
+run = "./main"
+
+[test]
+check = "gtest"

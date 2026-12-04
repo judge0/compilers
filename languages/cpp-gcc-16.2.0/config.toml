@@ -1,0 +1,7 @@
+id = 20009
+name = "C++ (GCC 16.2.0)"
+source_file = "main.cpp"
+toolchain = "20008"
+version_check = "test \"$(g++ -dumpfullversion)\" = 16.2.0"
+compile = "g++ main.cpp -o main"
+run = "./main"

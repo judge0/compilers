@@ -1,0 +1,7 @@
+id = 20025
+name = "JavaFX (OpenJDK 27.0.1.1, OpenJFX 27.0.1.1)"
+source_file = "Main.java"
+toolchain = "20023"
+version_check = "test \"$(javac --version)\" = \"javac 27.0.1.1\""
+compile = "javac --module-path \"$profile/javafx/lib\" --add-modules ALL-MODULE-PATH Main.java"
+run = "java --module-path \"$profile/javafx/lib\" --add-modules ALL-MODULE-PATH Main"

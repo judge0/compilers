@@ -1,0 +1,10 @@
+id = 20002
+name = "C# Test (.NET SDK 11.0.100, NUnit 5.0.0)"
+source_file = "Test.cs"
+toolchain = "20000"
+version_check = "test \"$(dotnet --version)\" = 11.0.100"
+compile = "cp \"$profile\"/nunit*.dll . && dotnet \"$(readlink -f \"$profile/csc.dll\")\" -nologo -nostdlib+ @\"$profile/references.rsp\" -reference:nunit.framework.dll -reference:nunit.framework.legacy.dll -reference:nunitlite.dll -out:Test.dll \"$profile/Runner.cs\" Test.cs"
+run = "cat > submission.stdin && dotnet exec --runtimeconfig \"$profile/Main.runtimeconfig.json\" Test.dll --noresult --noheader --workers=0"
+
+[test]
+check = "nunit"

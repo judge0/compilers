@@ -258,5 +258,55 @@
     "attr": "dotnet-sdk_7",
     "rev": "517501bcf14ae6ec47efd6a17dda0ca8e6d866f9",
     "version": "7.0.400"
+  },
+  "20000": {
+    "attr": "dotnetCorePackages.sdk_11_0-bin",
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "version": "11.0.100"
+  },
+  "20003": {
+    "attr": "dotnetCorePackages.sdk_10_0-bin",
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "version": "10.0.404"
+  },
+  "20006": {
+    "attr": "mono6",
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "version": "6.14.1"
+  },
+  "20007": {
+    "attr": "ruby_4_0",
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "version": "4.0.10"
+  },
+  "20008": {
+    "attr": "gcc16",
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "version": "16.2.0"
+  },
+  "20010": {
+    "attr": "gfortran16",
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "version": "16.2.0"
+  },
+  "20012": {
+    "attr": "openmpi",
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "version": "5.0.11"
+  },
+  "20018": {
+    "attr": "python315",
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "version": "3.15.2"
+  },
+  "20022": {
+    "attr": "rustPackages_1_100.rustc",
+    "rev": "c9c8645e3b8ffaead3358c8c73ce9f8be08a5cc9",
+    "version": "1.100.1"
+  },
+  "20026": {
+    "attr": "temurin-bin-25",
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "version": "25.0.5.1"
   }
 }
