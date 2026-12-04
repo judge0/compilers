@@ -4,7 +4,7 @@ This repository builds Linux amd64 compiler images for [Judge0](https://github.c
 
 ## Quick start: build and test one entry
 
-From the repository root, build entry `10013`, C with Clang 9.0.1. Use a Linux amd64 host and a local rootful engine. The build downloads packages; the execution test runs offline.
+Docker is the only engine required to build images and test changes. Podman support is paused. From the repository root, build entry `10013`, C with Clang 9.0.1. Use a Linux amd64 host with a local rootful Docker daemon. The build downloads packages. The execution test runs offline.
 
 ```sh
 docker build --platform linux/amd64 --build-arg LANGUAGE=10013 -t localhost/judge0-clang:9.0.1 .
@@ -14,23 +14,15 @@ bin/run-tests docker 10013
 
 The catalog contains one record. Look for `source_file: main.c` and two absolute paths under `/nix/store` in `compile_cmd` and `run_cmd`. The last command builds its own disposable image and tests those commands inside Isolate. It leaves the image you tagged in the first command alone.
 
-For rootful Podman, use:
-
-```sh
-sudo podman build --platform linux/amd64 --build-arg LANGUAGE=10013 -t localhost/judge0-clang:9.0.1 .
-sudo podman run --rm --network=none localhost/judge0-clang:9.0.1 cat /usr/local/share/judge0/languages/languages.json
-sudo bin/run-tests podman 10013
-```
-
 ## Task guide for contributors and agents
 
 | If you need to… | Start here | How to verify it |
 | --- | --- | --- |
-| Change a compile or run command | Edit `config.toml` in the entry’s [language directory](languages). [default.nix](default.nix) turns it into a script. | Rebuild that ID, read its image catalog, and run its standalone test on both engines. |
+| Change a compile or run command | Edit `config.toml` in the entry’s [language directory](languages). [default.nix](default.nix) turns it into a script. | Rebuild that ID, read its image catalog, and run its standalone test on Docker. |
 | Pin or replace a toolchain | Find the entry’s `toolchain` key. Follow it through [nix/toolchains.nix](nix/toolchains.nix) to [nix/pins.json](nix/pins.json) or [nix/custom.nix](nix/custom.nix). | Check the selected compiler or interpreter version, then test each ID that uses the changed key. A greeting alone does not establish a version. |
 | Add a file needed at runtime | Use [nix/resources.nix](nix/resources.nix). See the JUnit JAR for `10005` or the local NUnit packages for `10023`. | Add a fixture that actually uses the file and run the standalone test with the network disabled. |
 | Change a submission fixture | Edit the file named by `source_file` beside `config.toml`, or the files under `fixture/` for a multi-file entry. Output assertions live in [tests/run-entry](tests/run-entry). | Run that entry. Check the specialized behavior as well as stdout. |
-| Change image build or cleanup behavior | Read the [Dockerfile](Dockerfile), [bin/run-tests](bin/run-tests), and [tests/test-runner-cleanup](tests/test-runner-cleanup). | Run the cleanup suite on both engines, then build and test a real standalone entry. |
+| Change image build or cleanup behavior | Read the [Dockerfile](Dockerfile), [bin/run-tests](bin/run-tests), and [tests/test-runner-cleanup](tests/test-runner-cleanup). | Run the Docker cleanup suite. For image build changes, also build and test a real standalone entry. |
 
 ## From recipe to execution: C with Clang 9.0.1
 
@@ -62,11 +54,10 @@ An entry can also need data outside its source file. For example, `10005` uses a
 
 ## Build the combined image
 
-Omit `LANGUAGE`, or set it to `all`. Choose one engine:
+Omit `LANGUAGE`, or set it to `all`:
 
 ```sh
 docker build --platform linux/amd64 -t judge0/compilers:ce .
-sudo podman build --platform linux/amd64 -t localhost/judge0-compilers:ce .
 ```
 
 The installer builds each selected entry separately. It copies a store path only once, even when several entries need it. Different toolchain versions can coexist because each entry’s scripts select their own tools. The installer combines the records into `/usr/local/share/judge0/languages/languages.json`. Read it with the same `cat` command as in the quick start, using the combined image tag.
@@ -87,12 +78,12 @@ The privileged setup above is the test harness. For worker deployment, see the [
 
 Use a rootful engine on a Linux amd64 host with cgroup v2 and the `memory` and `cpuset` controllers. The host runner needs `setpriv` from util-linux and Python 3.11 or newer, or Python 3.10 with `tomli` installed. Use the same local Docker daemon across runs.
 
-| Scope | Docker | Rootful Podman | What it checks |
-| --- | --- | --- | --- |
-| One standalone entry | `bin/run-tests docker 10013` | `sudo bin/run-tests podman 10013` | The entry builds independently and its image can run its fixture offline. |
-| Combined image only | `bin/run-tests docker all` | `sudo bin/run-tests podman all` | One build contains the full catalog. Each entry is exercised against that same image. |
-| Full matrix | `bin/run-tests docker` | `sudo bin/run-tests podman` | Each standalone image first, then the combined image, on that engine. |
-| Runner cleanup | `tests/test-runner-cleanup docker` | `sudo tests/test-runner-cleanup podman` | Small local builds exercise cleanup without downloading toolchains. This suite needs a statically linked `/bin/busybox` on the host. |
+| Scope | Docker command | What it tests |
+| --- | --- | --- |
+| One standalone entry | `bin/run-tests docker 10013` | The entry builds independently and runs its fixture offline. |
+| Combined image only | `bin/run-tests docker all` | The runner tests every entry in the same image. |
+| Full matrix | `bin/run-tests docker` | The runner tests each standalone image first and the combined image last. |
+| Runner cleanup | `tests/test-runner-cleanup docker` | Small local builds exercise cleanup without downloading toolchains. This suite needs a statically linked `/bin/busybox` on the host. |
 
 The runner reads the catalog from the built image and compares its size and each entry’s `id`, `name`, and `source_file` with the recipes. It uses the image’s commands for execution. Most fixtures compile once if needed, then run three times. Empty stdin must produce `hello, world`; `Ada` and `Grace` on stdin must produce `hello, Ada` and `hello, Grace`. The ordinary comparison includes the trailing newline.
 
@@ -112,11 +103,11 @@ At commit `4ea520e` (Isolate `v2.7`), 94 of 101 Docker standalone tests passed. 
 
 ### Ownership, failure, and recovery
 
-Both engines share a host lock and recovery records in `/var/lib/judge0-compilers-tests`. The first run creates that directory for `root` and the `docker` group. A Docker run can need `sudo` to create the directory or to recover a rootful Podman test. A second runner waits for the lock.
+All runs share a host lock in `/var/lib/judge0-compilers-tests`. The first run can need `sudo` to create that directory for `root` and the `docker` group. A second runner waits for the lock. Each run recovers only records for its selected engine. If a Docker run finds a Podman record, it reports the path and leaves the record untouched.
 
 Each image test has a unique tag. Its final image and test containers carry `judge0=true` and `org.judge0.compilers.test-id=<unique ID>`. Each container is removed when it exits, including the one that reads the catalog. The runner keeps a combined image until its entry checks end. It then removes resources for that test ID. It never uses `judge0` alone as permission to delete a resource.
 
-An ordinary build or language failure is reported against its selection. After cleanup, the matrix can continue and returns a failing status at the end. In the combined image, a failed submission does not skip the remaining entries. A cleanup error stops the matrix and leaves the recovery record. After interruption or a killed runner, the next runner acquires the lock and attempts recovery before another build. The cleanup suite tests these paths and checks that unrelated labeled objects survive.
+An ordinary build or language failure is reported against its selection. After cleanup, the matrix can continue and returns a failing status at the end. In the combined image, a failed submission does not skip the remaining entries. A cleanup error stops the matrix and leaves the recovery record. After an interruption, the next run on the same engine attempts recovery before another build. The cleanup suite tests these paths and checks that unrelated labeled objects survive.
 
 Test builds disable layer reuse, but the engine can retain shared build records. Removing a tag does not reclaim all engine storage. The runner does not prune shared storage, enforce a quota, or monitor free space. A build can fill the disk. If the engine reports a full disk, the runner attempts cleanup and stops the matrix.
 
@@ -125,8 +116,8 @@ Test builds disable layer reuse, but the engine can retain shared build records.
 1. Find the entry in [languages](languages). Preserve its public ID, name, source filename, and advertised version when changing an existing recipe. If you change a shared toolchain, identify the other entries that use it.
 2. Put language installation in Nix. Use a pinned package when available, or update the custom package definition. Package any libraries, templates, or test frameworks needed on first use during the image build.
 3. Update the compile and run recipes and the smallest fixture that exercises the change. Omit `compile` for an absent compile phase. Keep runtime commands independent of the network.
-4. Run the standalone test on both engines. Read the execution catalog from a tagged build if the generated command is in doubt. For a toolchain change, verify the executable version in addition to the fixture output.
-5. Test the combined image on both engines to check coexistence. Use the full matrices when a shared change can also affect other standalone builds.
+4. Run the standalone test on Docker. Read the execution catalog from a tagged build if the generated command is in doubt. For a toolchain change, verify the executable version in addition to the fixture output.
+5. Test the combined image on Docker to make sure that the entries work together. If a shared change can affect other standalone builds, run the full Docker matrix.
 
 ## Judge0, credits, and support
 

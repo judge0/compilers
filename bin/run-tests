@@ -87,9 +87,10 @@ def cleanup(marker):
     if not match:
         raise RuntimeError(f'Unrecognized recovery record: {marker}')
     engine_name, test_id = match.groups()
+    if engine_name != args.engine:
+        print(f'{args.engine}: leaving {engine_name} recovery record {marker}', file=sys.stderr)
+        return
     engine = [engine_name]
-    if engine_name == 'podman' and os.geteuid() != 0:
-        engine = ['sudo', '-n', 'podman']
     for kind in ('container', 'image'):
         objects = resources(engine, kind, test_id)
         for object_id in dict.fromkeys(objects):

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise the normal test runner against small, offline image builds."""
 
+from contextlib import ExitStack
 import json
 from pathlib import Path
 import shutil
@@ -21,7 +22,7 @@ def cli(*args):
     return subprocess.check_output([engine, *args], text=True).strip()
 
 
-with tempfile.TemporaryDirectory() as tmp:
+with tempfile.TemporaryDirectory() as tmp, ExitStack() as records:
     context = Path(tmp)
     for subdir in ('bin', 'tests', 'languages/fixture'):
         (context / subdir).mkdir(parents=True)
@@ -46,6 +47,11 @@ with tempfile.TemporaryDirectory() as tmp:
         control = cli('create', '--label', 'judge0=true', unrelated, '/bin/sh')
         try:
             for case in ('success', 'build failure', 'entry failure', 'interrupt', 'kill', 'recovery'):
+                if case == 'recovery':
+                    other = 'podman' if engine == 'docker' else 'docker'
+                    marker = Path('/var/lib/judge0-compilers-tests') / f'{other}-{uuid.uuid4().hex}'
+                    marker.mkdir()
+                    records.callback(marker.rmdir)
                 dockerfile.write_text(recipe + ('COPY missing /missing\n' if case == 'build failure' else ''))
                 script = context / 'bin/init-test-cgroup'
                 body = {'entry failure': 'exit 1', 'interrupt': 'exec /bin/busybox sleep 90',
@@ -75,6 +81,8 @@ with tempfile.TemporaryDirectory() as tmp:
                     proc.send_signal(signal.SIGTERM if case == 'interrupt' else signal.SIGKILL)
                 proc.communicate(timeout=120)
                 assert (proc.returncode == 0) == (case in ('success', 'recovery')), case
+                if case == 'recovery':
+                    assert marker.is_dir(), marker
                 if case == 'kill':
                     abandoned = label
                 else:
