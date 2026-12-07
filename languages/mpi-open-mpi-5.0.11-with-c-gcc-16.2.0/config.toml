@@ -1,4 +1,4 @@
-id = 20012
+id = 312
 name = "MPI (Open MPI 5.0.11) with C (GCC 16.2.0)"
 source_file = "main.c"
 toolchain = "20012"

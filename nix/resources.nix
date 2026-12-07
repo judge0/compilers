@@ -32,11 +32,11 @@ in ''
   ${pkgs.lib.optionalString modernSdk ''
     echo '-define:${pkgs.lib.concatStringsSep "," symbols}' > "$out/${id}/references.rsp"
   ''}
-  ${pkgs.lib.optionalString (builtins.elem id [ "20001" "20004" ]) ''
+  ${pkgs.lib.optionalString (builtins.elem id [ "301" "304" ]) ''
     ln -s ${root}/sdk/*/FSharp/fsi.dll "$out/${id}/fsi.dll"
     test -f "$out/${id}/fsi.dll"
   ''}
-  ${pkgs.lib.optionalString (builtins.elem id [ "20002" "20005" ]) ''
+  ${pkgs.lib.optionalString (builtins.elem id [ "302" "305" ]) ''
     ${pkgs.unzip}/bin/unzip -jq ${pkgs.fetchurl sources.nunit5} 'lib/net10.0/*.dll' -d "$out/${id}"
     ${pkgs.unzip}/bin/unzip -jq ${pkgs.fetchurl sources.nunitlite5} lib/net10.0/nunitlite.dll -d "$out/${id}"
     ln -s ${./Runner.cs} "$out/${id}/Runner.cs"
@@ -48,14 +48,14 @@ in ''
   ln -s ${pkgs.writeText "Main.runtimeconfig.json" (builtins.toJSON {
     runtimeOptions = { inherit tfm; framework = { name = "Microsoft.NETCore.App"; version = "${major}.0.0"; }; };
   })} "$out/${id}/Main.runtimeconfig.json"
-'' else if builtins.elem id [ "96" "20025" "20028" ] then let
-  version = { "96" = "22.0.2"; "20025" = "27.0.1.1"; "20028" = "25.0.5.1"; }.${id};
+'' else if builtins.elem id [ "96" "325" "328" ] then let
+  version = { "96" = "22.0.2"; "325" = "27.0.1.1"; "328" = "25.0.5.1"; }.${id};
   src = if id == "96" then sources.javafx else sources."javafx-${version}";
 in ''
   mkdir "$out/${id}"
   ${pkgs.unzip}/bin/unzip -q ${pkgs.fetchurl src} -d "$out/${id}"
   mv "$out/${id}/javafx-sdk-${version}" "$out/${id}/javafx"
-'' else if builtins.elem id [ "205" "20024" "20027" ] then ''
+'' else if builtins.elem id [ "205" "324" "327" ] then ''
   mkdir "$out/${id}"
   ln -s ${pkgs.fetchurl (if id == "205" then sources.junit else sources."junit-6.1.3")} "$out/${id}/junit.jar"
 '' else if id == "211" then ''

@@ -1,4 +1,4 @@
-id = 20005
+id = 305
 name = "C# Test (.NET SDK 10.0.404, NUnit 5.0.0)"
 source_file = "Test.cs"
 toolchain = "20003"

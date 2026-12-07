@@ -1,4 +1,4 @@
-id = 20006
+id = 306
 name = "C# (Mono 6.14.1)"
 source_file = "Main.cs"
 toolchain = "20006"

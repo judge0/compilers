@@ -34,11 +34,15 @@ The catalog contains one record. Look for `source_file: main.c` and two absolute
 
 ### Language directories and IDs
 
-Each entry owns one directory in [languages](languages). Use the lowercase display name with hyphens between words and keep version dots. Write `cpp`, `csharp`, `fsharp`, and `dotnet` for C++, C#, F#, and .NET. The [public ID registry](languages/registry.toml) maps each ID to its recipe directory. To add an entry, allocate the next ID starting at `20000` and use the same ID in `config.toml`. Never reuse an ID. The build rejects duplicate IDs and mismatches between the registry and recipes. CE IDs are unchanged. Former Extra CE entries use `200 + original ID`. IDs `216–219` are unused because [Extra CE archived entries 16–19](https://extra-ce.judge0.com/languages/all). Visual Basic and multi-file programs keep their CE IDs, `84` and `89`. The retired `10000 + original ID` values are not aliases.
+Each entry owns one directory in [languages](languages). Use the lowercase display name with hyphens between words and keep version dots. Write `cpp`, `csharp`, `fsharp`, and `dotnet` for C++, C#, F#, and .NET. The [public ID registry](languages/registry.toml) maps each ID to its recipe directory. The build rejects duplicate IDs and mismatches between the registry and recipes.
+
+New entries use consecutive IDs starting at `300`. The first 29 use `300–328`, so the next ID is `329`. Use the same ID in the registry and `config.toml`. Never reuse an ID. The retired IDs `20000–20028` are not aliases.
+
+CE IDs are unchanged. Former Extra CE entries use `200 + original ID`. IDs `216–219` are unused because [Extra CE archived entries 16–19](https://extra-ce.judge0.com/languages/all). Visual Basic and multi-file programs keep their CE IDs, `84` and `89`. The retired `10000 + original ID` values are not aliases.
 
 Each config declares `id`, `name`, and `run`. Omit `compile` for entries without compilation, and omit `source_file` for multi-file submissions. The generated JSON catalog represents those absent fields as `null` and lists entries in numeric ID order. `toolchain` is an optional string key for shared Nix packaging. For example, [Java](languages/java-openjdk-14.0.1) and [JUnit](languages/java-test-openjdk-14.0.1-junit-platform-console-standalone-1.6.2) both select `"10004"`, but each directory contains its own test program.
 
-For new entries, set `version_check` to a shell command that fails if the tool reports the wrong version. The image build runs it with the entry’s toolchain on `PATH`. For example, PyPy 8.1.1 on Linux x64 reports Python 3.12.15, so entry `20021` uses that version in its name and test.
+For new entries, set `version_check` to a shell command that fails if the tool reports the wrong version. The image build runs it with the entry’s toolchain on `PATH`. For example, PyPy 8.1.1 on Linux x64 reports Python 3.12.15, so entry `321` uses that version in its name and test.
 
 By default the runner tests three greetings. For a different assertion, add a `[test]` table and set `check` to `"fixed-output"`, `"junit"`, `"gtest"`, or `"nunit"`. This setting selects the assertion; it does not skip execution. The multi-file entry owns a `fixture/` directory, which the runner archives before each test. Test settings and fixture files are not part of the public JSON catalog.
 

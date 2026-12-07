@@ -1,4 +1,4 @@
-id = 20027
+id = 327
 name = "Java Test (Temurin JDK 25.0.5.1+2, JUnit Platform Console Standalone 6.1.3)"
 source_file = "MainTest.java"
 toolchain = "20026"

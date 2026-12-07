@@ -1,4 +1,4 @@
-id = 20004
+id = 304
 name = "F# (.NET SDK 10.0.404)"
 source_file = "script.fsx"
 toolchain = "20003"

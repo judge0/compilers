@@ -1,4 +1,4 @@
-id = 20026
+id = 326
 name = "Java (Temurin JDK 25.0.5.1+2)"
 source_file = "Main.java"
 toolchain = "20026"

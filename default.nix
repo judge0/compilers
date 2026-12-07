@@ -24,7 +24,7 @@ let
     id = toString entry.id;
     tools = toolchains entry;
     basicPackages = packagesAt "9d21fe813fd96afd4a08d5437186ebe438546693";
-    gtest = if builtins.elem entry.id [20011 20017] then
+    gtest = if builtins.elem entry.id [311 317] then
       (packagesAt pins."20008".rev).gtest
     else (packagesAt "43bd6a318e151cc724dd5071d8bf0e78d7b579da").gtest;
     command = phase: let body = entry.${phase}; in if body == null then null else
@@ -41,17 +41,17 @@ let
           fpc_libs=${lib.getLib (packagesAt "4aa5466cbc741097218a1c494a7b832a17d1967d").stdenv.cc.cc}/lib
           fpc_bin=${(packagesAt "4aa5466cbc741097218a1c494a7b832a17d1967d").stdenv.cc.bintools}/bin
         ''}
-        ${lib.optionalString (builtins.elem entry.id [212 215 20011 20017]) ''
+        ${lib.optionalString (builtins.elem entry.id [212 215 311 317]) ''
           gtest_include=${gtest.dev}/include
           gtest_lib=${gtest}/lib
         ''}
-        ${lib.optionalString (builtins.elem entry.id [79 20016]) ''
+        ${lib.optionalString (builtins.elem entry.id [79 316]) ''
           gnustep_headers=${pkgs.gnustep-base.dev}/include
           base_libs=${pkgs.gnustep-base.lib}/lib
           objc_libs=${pkgs.gnustep-libobjc}/lib
           objc_headers=${pkgs.gnustep-libobjc}/include
         ''}
-        ${lib.optionalString (entry.id == 20016) ''
+        ${lib.optionalString (entry.id == 316) ''
           base_dependencies=$(${pkgs.patchelf}/bin/patchelf --print-rpath "$base_libs/libgnustep-base.so")
         ''}
         ${lib.optionalString (entry.id == 112) ''

@@ -1,4 +1,4 @@
-id = 20003
+id = 303
 name = "C# (.NET SDK 10.0.404)"
 source_file = "Main.cs"
 toolchain = "20003"

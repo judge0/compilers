@@ -1,4 +1,4 @@
-id = 20008
+id = 308
 name = "C (GCC 16.2.0)"
 source_file = "main.c"
 toolchain = "20008"

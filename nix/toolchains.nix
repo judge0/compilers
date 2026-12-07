@@ -22,8 +22,8 @@ let
     pythonImportsCheck = [ "numpy" ];
   };
   interpreter = if entry ? python_packages then
-    main.withPackages (ps: map (name: if id == "20019" && name == "numpy" then numpy ps else ps.${name}) entry.python_packages)
-  else if id == "20020" then main.withPackages (ps: [ (ps.mpi4py.override { mpi = modernMpi; }) ])
+    main.withPackages (ps: map (name: if id == "319" && name == "numpy" then numpy ps else ps.${name}) entry.python_packages)
+  else if id == "320" then main.withPackages (ps: [ (ps.mpi4py.override { mpi = modernMpi; }) ])
   else main;
   extras = {
     "45" = [ pkgs.binutils ];
@@ -43,9 +43,9 @@ let
     "69" = [ (pinned "69").stdenv.cc ];
     "208" = [ mpiPython ];
     "211" = [ pkgs.jq ];
-    "20012" = [ modernMpi.dev ];
-    "20013" = [ modernMpi.dev ];
-    "20020" = [ modernMpi ];
-    "20022" = [ pkgs.stdenv.cc ];
+    "312" = [ modernMpi.dev ];
+    "313" = [ modernMpi.dev ];
+    "320" = [ modernMpi ];
+    "322" = [ pkgs.stdenv.cc ];
   };
 in if ! (entry ? toolchain) then [] else [ interpreter ] ++ (extras.${id} or [])
