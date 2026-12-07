@@ -13,13 +13,13 @@ let
   sources = builtins.fromJSON (builtins.readFile ./sources.json);
   nuget = builtins.fromJSON (builtins.readFile ./nunit-packages.json);
   modernSdk = builtins.elem (entry.toolchain or null) [ "20000" "20003" ];
-in if id == "10021" then ''
+in if id == "221" then ''
   mkdir "$out/${id}"
   ln -s ${project "netcoreapp3.1"} "$out/${id}/Main.csproj"
-'' else if builtins.elem id [ "10029" "10030" ] || modernSdk then let
+'' else if builtins.elem id [ "229" "230" ] || modernSdk then let
   sdk = builtins.head (toolchains entry);
-  root = if modernSdk then "${sdk}/share/dotnet" else if id == "10030" then "${sdk}/libexec" else sdk;
-  major = if modernSdk then pkgs.lib.versions.major sdk.version else if id == "10030" then "8" else "7";
+  root = if modernSdk then "${sdk}/share/dotnet" else if id == "230" then "${sdk}/libexec" else sdk;
+  major = if modernSdk then pkgs.lib.versions.major sdk.version else if id == "230" then "8" else "7";
   tfm = "net${major}.0";
   symbols = [ "TRACE" "DEBUG" "NET" "NETCOREAPP" "NET${major}_0" ]
     ++ map (v: "NET${toString v}_0_OR_GREATER") (pkgs.lib.range 5 (pkgs.lib.toInt major))
@@ -55,13 +55,13 @@ in ''
   mkdir "$out/${id}"
   ${pkgs.unzip}/bin/unzip -q ${pkgs.fetchurl src} -d "$out/${id}"
   mv "$out/${id}/javafx-sdk-${version}" "$out/${id}/javafx"
-'' else if builtins.elem id [ "10005" "20024" "20027" ] then ''
+'' else if builtins.elem id [ "205" "20024" "20027" ] then ''
   mkdir "$out/${id}"
-  ln -s ${pkgs.fetchurl (if id == "10005" then sources.junit else sources."junit-6.1.3")} "$out/${id}/junit.jar"
-'' else if id == "10011" then ''
+  ln -s ${pkgs.fetchurl (if id == "205" then sources.junit else sources."junit-6.1.3")} "$out/${id}/junit.jar"
+'' else if id == "211" then ''
   mkdir "$out/${id}"
   cp ${./bosque-package.json} "$out/${id}/package.json"
-'' else if id == "10023" then ''
+'' else if id == "223" then ''
   mkdir -p "$out/${id}/packages"
   cp ${./Test.csproj} "$out/${id}/Test.csproj"
   ${pkgs.lib.concatStringsSep "\n" (pkgs.lib.mapAttrsToList (file: src: ''

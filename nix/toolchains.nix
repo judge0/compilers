@@ -37,12 +37,12 @@ let
     "94" = [ pkgs.nodejs ];
     "101" = [ pkgs.nodejs ];
     "108" = [ pkgs.stdenv.cc ];
-    "10003" = [ pkgs.stdenv.cc ];
-    "10009" = [ pkgs.stdenv.cc ];
+    "203" = [ pkgs.stdenv.cc ];
+    "209" = [ pkgs.stdenv.cc ];
     "67" = [ (packagesAt "4aa5466cbc741097218a1c494a7b832a17d1967d").stdenv.cc ];
     "69" = [ (pinned "69").stdenv.cc ];
-    "10008" = [ mpiPython ];
-    "10011" = [ pkgs.jq ];
+    "208" = [ mpiPython ];
+    "211" = [ pkgs.jq ];
     "20012" = [ modernMpi.dev ];
     "20013" = [ modernMpi.dev ];
     "20020" = [ modernMpi ];

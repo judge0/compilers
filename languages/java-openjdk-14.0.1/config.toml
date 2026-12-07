@@ -1,4 +1,4 @@
-id = 10004
+id = 204
 name = "Java (OpenJDK 14.0.1)"
 source_file = "Main.java"
 toolchain = "10004"

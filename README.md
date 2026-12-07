@@ -4,12 +4,12 @@ This repository builds Linux amd64 compiler images for [Judge0](https://github.c
 
 ## Quick start: build and test one entry
 
-Docker is the only engine required to build images and test changes. Podman support is paused. From the repository root, build entry `10013`, C with Clang 9.0.1. Use a Linux amd64 host with a local rootful Docker daemon. The build downloads packages. The execution test runs offline.
+Docker is the only engine required to build images and test changes. Podman support is paused. From the repository root, build entry `213`, C with Clang 9.0.1. Use a Linux amd64 host with a local rootful Docker daemon. The build downloads packages. The execution test runs offline.
 
 ```sh
-docker build --platform linux/amd64 --build-arg LANGUAGE=10013 -t localhost/judge0-clang:9.0.1 .
+docker build --platform linux/amd64 --build-arg LANGUAGE=213 -t localhost/judge0-clang:9.0.1 .
 docker run --rm --network=none localhost/judge0-clang:9.0.1 cat /usr/local/share/judge0/languages/languages.json
-bin/run-tests docker 10013
+bin/run-tests docker 213
 ```
 
 The catalog contains one record. Look for `source_file: main.c` and two absolute paths under `/nix/store` in `compile_cmd` and `run_cmd`. The last command builds its own disposable image and tests those commands inside Isolate. It leaves the image you tagged in the first command alone.
@@ -20,21 +20,21 @@ The catalog contains one record. Look for `source_file: main.c` and two absolute
 | --- | --- | --- |
 | Change a compile or run command | Edit `config.toml` in the entry’s [language directory](languages). [default.nix](default.nix) turns it into a script. | Rebuild that ID, read its image catalog, and run its standalone test on Docker. |
 | Pin or replace a toolchain | Find the entry’s `toolchain` key. Follow it through [nix/toolchains.nix](nix/toolchains.nix) to [nix/pins.json](nix/pins.json) or [nix/custom.nix](nix/custom.nix). | Check the selected compiler or interpreter version, then test each ID that uses the changed key. A greeting alone does not establish a version. |
-| Add a file needed at runtime | Use [nix/resources.nix](nix/resources.nix). See the JUnit JAR for `10005` or the local NUnit packages for `10023`. | Add a fixture that actually uses the file and run the standalone test with the network disabled. |
+| Add a file needed at runtime | Use [nix/resources.nix](nix/resources.nix). See the JUnit JAR for `205` or the local NUnit packages for `223`. | Add a fixture that actually uses the file and run the standalone test with the network disabled. |
 | Change a submission fixture | Edit the file named by `source_file` beside `config.toml`, or the files under `fixture/` for a multi-file entry. Output assertions live in [tests/run-entry](tests/run-entry). | Run that entry. Check the specialized behavior as well as stdout. |
 | Change image build or cleanup behavior | Read the [Dockerfile](Dockerfile), [bin/run-tests](bin/run-tests), and [tests/test-runner-cleanup](tests/test-runner-cleanup). | Run the Docker cleanup suite. For image build changes, also build and test a real standalone entry. |
 
 ## From recipe to execution: C with Clang 9.0.1
 
-1. **Select the recipe.** The [Clang recipe](languages/c-clang-9.0.1/config.toml) records the public ID, name, and source filename. Entry `10013` expects `main.c`. Its compile recipe is `clang main.c -o main`; its run recipe is `./main`. Builds use the checked-in definitions and do not query the Judge0 APIs.
-2. **Resolve the toolchain.** [nix/toolchains.nix](nix/toolchains.nix) selects tools for the entry. For `10013`, [nix/pins.json](nix/pins.json) identifies the Nixpkgs revision, package attribute `clang_9`, and expected version `9.0.1`. [default.nix](default.nix) checks the package version for this pin. Other entries can use custom packages or add tools such as a linker to their command path.
+1. **Select the recipe.** The [Clang recipe](languages/c-clang-9.0.1/config.toml) records the public ID, name, and source filename. Entry `213` expects `main.c`. Its compile recipe is `clang main.c -o main`; its run recipe is `./main`. Builds use the checked-in definitions and do not query the Judge0 APIs.
+2. **Resolve the toolchain.** [nix/toolchains.nix](nix/toolchains.nix) selects tools for the entry. Entry `213` uses toolchain key `10013` in [nix/pins.json](nix/pins.json). That key selects the Nixpkgs revision, package attribute `clang_9`, and expected version `9.0.1`. [default.nix](default.nix) checks the package version for this pin. Other entries can use custom packages or add tools such as a linker to their command path.
 3. **Generate the commands.** Nix writes a compile script and a run script. Each sets `PATH` for this entry before executing its recipe. The generated execution record retains `id`, `name`, and `source_file`, but replaces recipe text with the script paths in `compile_cmd` and `run_cmd`. A worker reads these paths from the image it uses. Do not copy a store path from another build.
 4. **Assemble the image.** [bin/install-languages](bin/install-languages) builds the entry and asks Nix for its *closure*: the store paths the result references, including dependencies. It copies those paths into `/image/nix/store`, links any entry-specific files, and writes the execution catalog. The Dockerfile copies `/image/` into the Ubuntu 26.04 runtime image. The final image uses the stored tools directly and needs no Nix daemon at runtime.
 5. **Execute the entry.** Place `main.c` in the sandbox working directory. Invoke the catalog’s `compile_cmd` there. If compilation succeeds, invoke `run_cmd` in the same directory with the submission’s stdin. For this recipe, the `main` created by Clang is the executable that the run script starts. The test runner follows this path with the network disabled.
 
 ### Language directories and IDs
 
-Each entry owns one directory in [languages](languages). Use the lowercase display name with hyphens between words and keep version dots. Write `cpp`, `csharp`, `fsharp`, and `dotnet` for C++, C#, F#, and .NET. The [public ID registry](languages/registry.toml) maps each ID to its recipe directory. To add an entry, allocate the next ID starting at `20000` and use the same ID in `config.toml`. Never reuse an ID. The build rejects duplicate IDs and mismatches between the registry and recipes. CE IDs are unchanged. Former Extra CE entries retain `10000 + original ID` except for two duplicates: use `84` instead of `10020` for Visual Basic and `89` instead of `10089` for multi-file programs. The removed IDs are not aliases.
+Each entry owns one directory in [languages](languages). Use the lowercase display name with hyphens between words and keep version dots. Write `cpp`, `csharp`, `fsharp`, and `dotnet` for C++, C#, F#, and .NET. The [public ID registry](languages/registry.toml) maps each ID to its recipe directory. To add an entry, allocate the next ID starting at `20000` and use the same ID in `config.toml`. Never reuse an ID. The build rejects duplicate IDs and mismatches between the registry and recipes. CE IDs are unchanged. Former Extra CE entries use `200 + original ID`. IDs `216–219` are unused because [Extra CE archived entries 16–19](https://extra-ce.judge0.com/languages/all). Visual Basic and multi-file programs keep their CE IDs, `84` and `89`. The retired `10000 + original ID` values are not aliases.
 
 Each config declares `id`, `name`, and `run`. Omit `compile` for entries without compilation, and omit `source_file` for multi-file submissions. The generated JSON catalog represents those absent fields as `null` and lists entries in numeric ID order. `toolchain` is an optional string key for shared Nix packaging. For example, [Java](languages/java-openjdk-14.0.1) and [JUnit](languages/java-test-openjdk-14.0.1-junit-platform-console-standalone-1.6.2) both select `"10004"`, but each directory contains its own test program.
 
@@ -42,7 +42,7 @@ For new entries, set `version_check` to a shell command that fails if the tool r
 
 By default the runner tests three greetings. For a different assertion, add a `[test]` table and set `check` to `"fixed-output"`, `"junit"`, `"gtest"`, or `"nunit"`. This setting selects the assertion; it does not skip execution. The multi-file entry owns a `fixture/` directory, which the runner archives before each test. Test settings and fixture files are not part of the public JSON catalog.
 
-MPI C (`10006`) and MPI C++ (`10007`) declare separate toolchain keys. Both use the [same Nix package](nix/custom.nix), which builds Open MPI 3.1.3 with GCC and G++ 8.4.0 against one glibc. During installation, the package checks the `mpiexec` version and the compiler versions reported by `mpicc` and `mpicxx`. Each submission compiles with its language’s wrapper and runs with two local MPI processes. MPI Python (`10008`) keeps its previously pinned Open MPI package for `mpi4py`.
+MPI C (`206`) and MPI C++ (`207`) declare separate toolchain keys. Both use the [same Nix package](nix/custom.nix), which builds Open MPI 3.1.3 with GCC and G++ 8.4.0 against one glibc. During installation, the package checks the `mpiexec` version and the compiler versions reported by `mpicc` and `mpicxx`. Each submission compiles with its language’s wrapper and runs with two local MPI processes. MPI Python (`208`) keeps its previously pinned Open MPI package for `mpi4py`.
 
 ### How other entries differ
 
@@ -52,7 +52,7 @@ MPI C (`10006`) and MPI C++ (`10007`) declare separate toolchain keys. Both use 
 | `89`, multi-file program | `source_file` is null | Unpack the files into the working directory. The compile wrapper runs `compile` with Bash if the file exists. The run wrapper runs `run` with Bash. |
 | `44`, Executable | `a.out` | Skip compilation. The run wrapper sets the executable bit and starts the supplied amd64 binary. |
 
-An entry can also need data outside its source file. For example, `10005` uses a JUnit JAR packaged at build time. Its command can refer to `$profile`, which the wrapper sets to `/usr/local/share/judge0/languages/<id>`. Each Python-for-ML recipe declares its own `python_packages` list, currently NumPy. Change that entry’s list rather than adding packages to all Python interpreters.
+An entry can also need data outside its source file. For example, `205` uses a JUnit JAR packaged at build time. Its command can refer to `$profile`, which the wrapper sets to `/usr/local/share/judge0/languages/<id>`. Each Python-for-ML recipe declares its own `python_packages` list, currently NumPy. Change that entry’s list rather than adding packages to all Python interpreters.
 
 ## Build the combined image
 
@@ -82,7 +82,7 @@ Use a rootful engine on a Linux amd64 host with cgroup v2 and the `memory` and `
 
 | Scope | Docker command | What it tests |
 | --- | --- | --- |
-| One standalone entry | `bin/run-tests docker 10013` | The entry builds independently and runs its fixture offline. |
+| One standalone entry | `bin/run-tests docker 213` | The entry builds independently and runs its fixture offline. |
 | Combined image only | `bin/run-tests docker all` | The runner tests every entry in the same image. |
 | Full matrix | `bin/run-tests docker` | The runner tests each standalone image first and the combined image last. |
 | Runner cleanup | `tests/test-runner-cleanup docker` | Small local builds exercise cleanup without downloading toolchains. This suite needs a statically linked `/bin/busybox` on the host. |
@@ -97,11 +97,11 @@ At commit `4ea520e` (Isolate `v2.7`), 94 of 101 Docker standalone tests passed. 
 
 | Entry | Where it failed | Diagnostic |
 | --- | --- | --- |
-| `10004` Java 14 and `10005` JUnit | Image build (resolved) | The OpenJDK source build failed on missing `.vardeps` files. Commit `f5b12f4` packages the upstream binary instead. Both standalone entries passed offline on Docker and rootful Podman. |
-| `10006` MPI C and `10007` MPI C++ | Program startup after successful compilation | The old recipes rewrote the executable’s loader and mixed glibc versions. Both failed on `__clock_nanosleep, version GLIBC_PRIVATE`. The new recipes use the loader selected by the compiler and run the executable without patching it. MPI C passed the standalone Docker test with two processes. |
-| `10011` Bosque | First execution with empty stdin | The pinned compiler rejected `==` for strings in the fixture. The fixture now uses `name.empty()`. The wrapper also requests JSON output from the interpreter before extracting the result and reports parse errors on stderr. |
-| `10029` C# (.NET SDK 7) | SDK startup during `dotnet build` | Isolate returned `ENOSYS` for the file lock used by `NuGet-Migrations`. Skipping first-run setup exposed a second failure: MSBuild could not look up the sandbox user. The single-file recipe now invokes the SDK’s Roslyn compiler directly with the .NET 7 reference assemblies. |
-| `10030` C# (.NET SDK 8) | SDK startup and compilation (resolved) | The runtime could not load ICU, and Roslyn also needed OpenSSL on its library search path. The launcher now supplies both paths. The recipe compiles directly with Roslyn to avoid NuGet’s first-run lock in Isolate. The offline fixture checks Turkish casing and greeting output on Docker and rootful Podman. |
+| `204` Java 14 and `205` JUnit | Image build (resolved) | The OpenJDK source build failed on missing `.vardeps` files. Commit `f5b12f4` packages the upstream binary instead. Both standalone entries passed offline on Docker and rootful Podman. |
+| `206` MPI C and `207` MPI C++ | Program startup after successful compilation | The old recipes rewrote the executable’s loader and mixed glibc versions. Both failed on `__clock_nanosleep, version GLIBC_PRIVATE`. The new recipes use the loader selected by the compiler and run the executable without patching it. MPI C passed the standalone Docker test with two processes. |
+| `211` Bosque | First execution with empty stdin | The pinned compiler rejected `==` for strings in the fixture. The fixture now uses `name.empty()`. The wrapper also requests JSON output from the interpreter before extracting the result and reports parse errors on stderr. |
+| `229` C# (.NET SDK 7) | SDK startup during `dotnet build` | Isolate returned `ENOSYS` for the file lock used by `NuGet-Migrations`. Skipping first-run setup exposed a second failure: MSBuild could not look up the sandbox user. The single-file recipe now invokes the SDK’s Roslyn compiler directly with the .NET 7 reference assemblies. |
+| `230` C# (.NET SDK 8) | SDK startup and compilation (resolved) | The runtime could not load ICU, and Roslyn also needed OpenSSL on its library search path. The launcher now supplies both paths. The recipe compiles directly with Roslyn to avoid NuGet’s first-run lock in Isolate. The offline fixture checks Turkish casing and greeting output on Docker and rootful Podman. |
 
 ### Ownership, failure, and recovery
 

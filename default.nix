@@ -41,7 +41,7 @@ let
           fpc_libs=${lib.getLib (packagesAt "4aa5466cbc741097218a1c494a7b832a17d1967d").stdenv.cc.cc}/lib
           fpc_bin=${(packagesAt "4aa5466cbc741097218a1c494a7b832a17d1967d").stdenv.cc.bintools}/bin
         ''}
-        ${lib.optionalString (builtins.elem entry.id [10012 10015 20011 20017]) ''
+        ${lib.optionalString (builtins.elem entry.id [212 215 20011 20017]) ''
           gtest_include=${gtest.dev}/include
           gtest_lib=${gtest}/lib
         ''}

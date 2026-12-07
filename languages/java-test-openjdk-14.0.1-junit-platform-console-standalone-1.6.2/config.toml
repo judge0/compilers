@@ -1,4 +1,4 @@
-id = 10005
+id = 205
 name = "Java Test (OpenJDK 14.0.1, JUnit Platform Console Standalone 1.6.2)"
 source_file = "MainTest.java"
 toolchain = "10004"
