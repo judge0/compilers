@@ -1,0 +1,1362 @@
+[
+  {
+    "id": 1,
+    "name": "Bash (4.4)",
+    "is_archived": true,
+    "source_file": "script.sh",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/bash-4.4/bin/bash script.sh"
+  },
+  {
+    "id": 2,
+    "name": "Bash (4.0)",
+    "is_archived": true,
+    "source_file": "script.sh",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/bash-4.0/bin/bash script.sh"
+  },
+  {
+    "id": 3,
+    "name": "Basic (fbc 1.05.0)",
+    "is_archived": true,
+    "source_file": "main.bas",
+    "compile_cmd": "/usr/local/fbc-1.05.0/bin/fbc %s main.bas",
+    "run_cmd": "./main"
+  },
+  {
+    "id": 4,
+    "name": "C (gcc 7.2.0)",
+    "is_archived": true,
+    "source_file": "main.c",
+    "compile_cmd": "/usr/local/gcc-7.2.0/bin/gcc %s main.c",
+    "run_cmd": "./a.out"
+  },
+  {
+    "id": 5,
+    "name": "C (gcc 6.4.0)",
+    "is_archived": true,
+    "source_file": "main.c",
+    "compile_cmd": "/usr/local/gcc-6.4.0/bin/gcc %s main.c",
+    "run_cmd": "./a.out"
+  },
+  {
+    "id": 6,
+    "name": "C (gcc 6.3.0)",
+    "is_archived": true,
+    "source_file": "main.c",
+    "compile_cmd": "/usr/local/gcc-6.3.0/bin/gcc %s main.c",
+    "run_cmd": "./a.out"
+  },
+  {
+    "id": 7,
+    "name": "C (gcc 5.4.0)",
+    "is_archived": true,
+    "source_file": "main.c",
+    "compile_cmd": "/usr/local/gcc-5.4.0/bin/gcc %s main.c",
+    "run_cmd": "./a.out"
+  },
+  {
+    "id": 8,
+    "name": "C (gcc 4.9.4)",
+    "is_archived": true,
+    "source_file": "main.c",
+    "compile_cmd": "/usr/local/gcc-4.9.4/bin/gcc %s main.c",
+    "run_cmd": "./a.out"
+  },
+  {
+    "id": 9,
+    "name": "C (gcc 4.8.5)",
+    "is_archived": true,
+    "source_file": "main.c",
+    "compile_cmd": "/usr/local/gcc-4.8.5/bin/gcc %s main.c",
+    "run_cmd": "./a.out"
+  },
+  {
+    "id": 10,
+    "name": "C++ (g++ 7.2.0)",
+    "is_archived": true,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/gcc-7.2.0/bin/g++ %s main.cpp",
+    "run_cmd": "LD_LIBRARY_PATH=/usr/local/gcc-7.2.0/lib64 ./a.out"
+  },
+  {
+    "id": 11,
+    "name": "C++ (g++ 6.4.0)",
+    "is_archived": true,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/gcc-6.4.0/bin/g++ %s main.cpp",
+    "run_cmd": "LD_LIBRARY_PATH=/usr/local/gcc-6.4.0/lib64 ./a.out"
+  },
+  {
+    "id": 12,
+    "name": "C++ (g++ 6.3.0)",
+    "is_archived": true,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/gcc-6.3.0/bin/g++ %s main.cpp",
+    "run_cmd": "LD_LIBRARY_PATH=/usr/local/gcc-6.3.0/lib64 ./a.out"
+  },
+  {
+    "id": 13,
+    "name": "C++ (g++ 5.4.0)",
+    "is_archived": true,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/gcc-5.4.0/bin/g++ %s main.cpp",
+    "run_cmd": "LD_LIBRARY_PATH=/usr/local/gcc-5.4.0/lib64 ./a.out"
+  },
+  {
+    "id": 14,
+    "name": "C++ (g++ 4.9.4)",
+    "is_archived": true,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/gcc-4.9.4/bin/g++ %s main.cpp",
+    "run_cmd": "LD_LIBRARY_PATH=/usr/local/gcc-4.9.4/lib64 ./a.out"
+  },
+  {
+    "id": 15,
+    "name": "C++ (g++ 4.8.5)",
+    "is_archived": true,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/gcc-4.8.5/bin/g++ %s main.cpp",
+    "run_cmd": "LD_LIBRARY_PATH=/usr/local/gcc-4.8.5/lib64 ./a.out"
+  },
+  {
+    "id": 16,
+    "name": "C# (mono 5.4.0.167)",
+    "is_archived": true,
+    "source_file": "Main.cs",
+    "compile_cmd": "/usr/local/mono-5.4.0.167/bin/mcs %s Main.cs",
+    "run_cmd": "/usr/local/mono-5.4.0.167/bin/mono Main.exe"
+  },
+  {
+    "id": 17,
+    "name": "C# (mono 5.2.0.224)",
+    "is_archived": true,
+    "source_file": "Main.cs",
+    "compile_cmd": "/usr/local/mono-5.2.0.224/bin/mcs %s Main.cs",
+    "run_cmd": "/usr/local/mono-5.2.0.224/bin/mono Main.exe"
+  },
+  {
+    "id": 18,
+    "name": "Clojure (1.8.0)",
+    "is_archived": true,
+    "source_file": "main.clj",
+    "compile_cmd": null,
+    "run_cmd": "/usr/bin/java -cp /usr/local/clojure-1.8.0/clojure-1.8.0.jar clojure.main main.clj"
+  },
+  {
+    "id": 19,
+    "name": "Crystal (0.23.1)",
+    "is_archived": true,
+    "source_file": "main.cr",
+    "compile_cmd": "/usr/local/crystal-0.23.1-3/bin/crystal build %s main.cr",
+    "run_cmd": "./main"
+  },
+  {
+    "id": 20,
+    "name": "Elixir (1.5.1)",
+    "is_archived": true,
+    "source_file": "main.exs",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/elixir-1.5.1/bin/elixir main.exs"
+  },
+  {
+    "id": 21,
+    "name": "Erlang (OTP 20.0)",
+    "is_archived": true,
+    "source_file": "main.erl",
+    "compile_cmd": null,
+    "run_cmd": "/bin/sed -i \"s/^/\\n/\" main.erl && /usr/local/erlang-20.0/bin/escript main.erl"
+  },
+  {
+    "id": 22,
+    "name": "Go (1.9)",
+    "is_archived": true,
+    "source_file": "main.go",
+    "compile_cmd": "/usr/local/go-1.9/bin/go build %s main.go",
+    "run_cmd": "./main"
+  },
+  {
+    "id": 23,
+    "name": "Haskell (ghc 8.2.1)",
+    "is_archived": true,
+    "source_file": "main.hs",
+    "compile_cmd": "/usr/local/ghc-8.2.1/bin/ghc %s main.hs",
+    "run_cmd": "./main"
+  },
+  {
+    "id": 24,
+    "name": "Haskell (ghc 8.0.2)",
+    "is_archived": true,
+    "source_file": "main.hs",
+    "compile_cmd": "/usr/local/ghc-8.0.2/bin/ghc %s main.hs",
+    "run_cmd": "./main"
+  },
+  {
+    "id": 25,
+    "name": "Insect (5.0.0)",
+    "is_archived": true,
+    "source_file": "main.ins",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/insect-5.0.0/insect main.ins"
+  },
+  {
+    "id": 26,
+    "name": "Java (OpenJDK 9 with Eclipse OpenJ9)",
+    "is_archived": true,
+    "source_file": "Main.java",
+    "compile_cmd": "/usr/local/openjdk9-openj9/bin/javac %s Main.java",
+    "run_cmd": "/usr/local/openjdk9-openj9/bin/java Main"
+  },
+  {
+    "id": 27,
+    "name": "Java (OpenJDK 8)",
+    "is_archived": true,
+    "source_file": "Main.java",
+    "compile_cmd": "/usr/lib/jvm/java-8-openjdk-amd64/bin/javac %s Main.java",
+    "run_cmd": "/usr/lib/jvm/java-8-openjdk-amd64/bin/java Main"
+  },
+  {
+    "id": 28,
+    "name": "Java (OpenJDK 7)",
+    "is_archived": true,
+    "source_file": "Main.java",
+    "compile_cmd": "/usr/lib/jvm/java-7-openjdk-amd64/bin/javac %s Main.java",
+    "run_cmd": "/usr/lib/jvm/java-7-openjdk-amd64/bin/java Main"
+  },
+  {
+    "id": 29,
+    "name": "JavaScript (nodejs 8.5.0)",
+    "is_archived": true,
+    "source_file": "main.js",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/node-8.5.0/bin/node main.js"
+  },
+  {
+    "id": 30,
+    "name": "JavaScript (nodejs 7.10.1)",
+    "is_archived": true,
+    "source_file": "main.js",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/node-7.10.1/bin/node main.js"
+  },
+  {
+    "id": 31,
+    "name": "OCaml (4.05.0)",
+    "is_archived": true,
+    "source_file": "main.ml",
+    "compile_cmd": "/usr/local/ocaml-4.05.0/bin/ocamlc %s main.ml",
+    "run_cmd": "./a.out"
+  },
+  {
+    "id": 32,
+    "name": "Octave (4.2.0)",
+    "is_archived": true,
+    "source_file": "file.m",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/octave-4.2.0/bin/octave-cli -q --no-gui --no-history file.m"
+  },
+  {
+    "id": 33,
+    "name": "Pascal (fpc 3.0.0)",
+    "is_archived": true,
+    "source_file": "main.pas",
+    "compile_cmd": "/usr/local/fpc-3.0.0/bin/fpc %s main.pas",
+    "run_cmd": "./main"
+  },
+  {
+    "id": 34,
+    "name": "Python (3.6.0)",
+    "is_archived": true,
+    "source_file": "main.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/python-3.6.0/bin/python3 main.py"
+  },
+  {
+    "id": 35,
+    "name": "Python (3.5.3)",
+    "is_archived": true,
+    "source_file": "main.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/python-3.5.3/bin/python3 main.py"
+  },
+  {
+    "id": 36,
+    "name": "Python (2.7.9)",
+    "is_archived": true,
+    "source_file": "main.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/python-2.7.9/bin/python main.py"
+  },
+  {
+    "id": 37,
+    "name": "Python (2.6.9)",
+    "is_archived": true,
+    "source_file": "main.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/python-2.6.9/bin/python main.py"
+  },
+  {
+    "id": 38,
+    "name": "Ruby (2.4.0)",
+    "is_archived": true,
+    "source_file": "main.rb",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/ruby-2.4.0/bin/ruby main.rb"
+  },
+  {
+    "id": 39,
+    "name": "Ruby (2.3.3)",
+    "is_archived": true,
+    "source_file": "main.rb",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/ruby-2.3.3/bin/ruby main.rb"
+  },
+  {
+    "id": 40,
+    "name": "Ruby (2.2.6)",
+    "is_archived": true,
+    "source_file": "main.rb",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/ruby-2.2.6/bin/ruby main.rb"
+  },
+  {
+    "id": 41,
+    "name": "Ruby (2.1.9)",
+    "is_archived": true,
+    "source_file": "main.rb",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/ruby-2.1.9/bin/ruby main.rb"
+  },
+  {
+    "id": 42,
+    "name": "Rust (1.20.0)",
+    "is_archived": true,
+    "source_file": "main.rs",
+    "compile_cmd": "/usr/local/rust-1.20.0/bin/rustc %s main.rs",
+    "run_cmd": "./main"
+  },
+  {
+    "id": 43,
+    "name": "Plain Text",
+    "is_archived": false,
+    "source_file": "text.txt",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/43/run"
+  },
+  {
+    "id": 44,
+    "name": "Executable",
+    "is_archived": false,
+    "source_file": "a.out",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/44/run"
+  },
+  {
+    "id": 45,
+    "name": "Assembly (NASM 2.14.02)",
+    "is_archived": false,
+    "source_file": "main.asm",
+    "compile_cmd": "/usr/local/share/judge0/languages/45/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/45/run"
+  },
+  {
+    "id": 46,
+    "name": "Bash (5.0.0)",
+    "is_archived": false,
+    "source_file": "script.sh",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/46/run"
+  },
+  {
+    "id": 47,
+    "name": "Basic (FBC 1.07.1)",
+    "is_archived": false,
+    "source_file": "main.bas",
+    "compile_cmd": "/usr/local/share/judge0/languages/47/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/47/run"
+  },
+  {
+    "id": 48,
+    "name": "C (GCC 7.4.0)",
+    "is_archived": false,
+    "source_file": "main.c",
+    "compile_cmd": "/usr/local/share/judge0/languages/48/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/48/run"
+  },
+  {
+    "id": 49,
+    "name": "C (GCC 8.3.0)",
+    "is_archived": false,
+    "source_file": "main.c",
+    "compile_cmd": "/usr/local/share/judge0/languages/49/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/49/run"
+  },
+  {
+    "id": 50,
+    "name": "C (GCC 9.2.0)",
+    "is_archived": false,
+    "source_file": "main.c",
+    "compile_cmd": "/usr/local/share/judge0/languages/50/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/50/run"
+  },
+  {
+    "id": 51,
+    "name": "C# (Mono 6.6.0.161)",
+    "is_archived": false,
+    "source_file": "Main.cs",
+    "compile_cmd": "/usr/local/share/judge0/languages/51/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/51/run"
+  },
+  {
+    "id": 52,
+    "name": "C++ (GCC 7.4.0)",
+    "is_archived": false,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/share/judge0/languages/52/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/52/run"
+  },
+  {
+    "id": 53,
+    "name": "C++ (GCC 8.3.0)",
+    "is_archived": false,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/share/judge0/languages/53/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/53/run"
+  },
+  {
+    "id": 54,
+    "name": "C++ (GCC 9.2.0)",
+    "is_archived": false,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/share/judge0/languages/54/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/54/run"
+  },
+  {
+    "id": 55,
+    "name": "Common Lisp (SBCL 2.0.0)",
+    "is_archived": false,
+    "source_file": "script.lisp",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/55/run"
+  },
+  {
+    "id": 56,
+    "name": "D (DMD 2.089.1)",
+    "is_archived": false,
+    "source_file": "main.d",
+    "compile_cmd": "/usr/local/share/judge0/languages/56/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/56/run"
+  },
+  {
+    "id": 57,
+    "name": "Elixir (1.9.4)",
+    "is_archived": false,
+    "source_file": "script.exs",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/57/run"
+  },
+  {
+    "id": 58,
+    "name": "Erlang (OTP 22.2)",
+    "is_archived": false,
+    "source_file": "main.erl",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/58/run"
+  },
+  {
+    "id": 59,
+    "name": "Fortran (GFortran 9.2.0)",
+    "is_archived": false,
+    "source_file": "main.f90",
+    "compile_cmd": "/usr/local/share/judge0/languages/59/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/59/run"
+  },
+  {
+    "id": 60,
+    "name": "Go (1.13.5)",
+    "is_archived": false,
+    "source_file": "main.go",
+    "compile_cmd": "/usr/local/share/judge0/languages/60/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/60/run"
+  },
+  {
+    "id": 61,
+    "name": "Haskell (GHC 8.8.1)",
+    "is_archived": false,
+    "source_file": "main.hs",
+    "compile_cmd": "/usr/local/share/judge0/languages/61/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/61/run"
+  },
+  {
+    "id": 62,
+    "name": "Java (OpenJDK 13.0.1)",
+    "is_archived": false,
+    "source_file": "Main.java",
+    "compile_cmd": "/usr/local/share/judge0/languages/62/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/62/run"
+  },
+  {
+    "id": 63,
+    "name": "JavaScript (Node.js 12.14.0)",
+    "is_archived": false,
+    "source_file": "script.js",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/63/run"
+  },
+  {
+    "id": 64,
+    "name": "Lua (5.3.5)",
+    "is_archived": false,
+    "source_file": "script.lua",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/64/run"
+  },
+  {
+    "id": 65,
+    "name": "OCaml (4.09.0)",
+    "is_archived": false,
+    "source_file": "main.ml",
+    "compile_cmd": "/usr/local/share/judge0/languages/65/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/65/run"
+  },
+  {
+    "id": 66,
+    "name": "Octave (5.1.0)",
+    "is_archived": false,
+    "source_file": "script.m",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/66/run"
+  },
+  {
+    "id": 67,
+    "name": "Pascal (FPC 3.0.4)",
+    "is_archived": false,
+    "source_file": "main.pas",
+    "compile_cmd": "/usr/local/share/judge0/languages/67/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/67/run"
+  },
+  {
+    "id": 68,
+    "name": "PHP (7.4.1)",
+    "is_archived": false,
+    "source_file": "script.php",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/68/run"
+  },
+  {
+    "id": 69,
+    "name": "Prolog (GNU Prolog 1.4.5)",
+    "is_archived": false,
+    "source_file": "main.pro",
+    "compile_cmd": "/usr/local/share/judge0/languages/69/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/69/run"
+  },
+  {
+    "id": 70,
+    "name": "Python (2.7.17)",
+    "is_archived": false,
+    "source_file": "script.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/70/run"
+  },
+  {
+    "id": 71,
+    "name": "Python (3.8.1)",
+    "is_archived": false,
+    "source_file": "script.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/71/run"
+  },
+  {
+    "id": 72,
+    "name": "Ruby (2.7.0)",
+    "is_archived": false,
+    "source_file": "script.rb",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/72/run"
+  },
+  {
+    "id": 73,
+    "name": "Rust (1.40.0)",
+    "is_archived": false,
+    "source_file": "main.rs",
+    "compile_cmd": "/usr/local/share/judge0/languages/73/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/73/run"
+  },
+  {
+    "id": 74,
+    "name": "TypeScript (3.7.4)",
+    "is_archived": false,
+    "source_file": "script.ts",
+    "compile_cmd": "/usr/local/share/judge0/languages/74/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/74/run"
+  },
+  {
+    "id": 75,
+    "name": "C (Clang 7.0.1)",
+    "is_archived": false,
+    "source_file": "main.c",
+    "compile_cmd": "/usr/local/share/judge0/languages/75/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/75/run"
+  },
+  {
+    "id": 76,
+    "name": "C++ (Clang 7.0.1)",
+    "is_archived": false,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/share/judge0/languages/76/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/76/run"
+  },
+  {
+    "id": 77,
+    "name": "COBOL (GnuCOBOL 2.2)",
+    "is_archived": false,
+    "source_file": "main.cob",
+    "compile_cmd": "/usr/local/share/judge0/languages/77/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/77/run"
+  },
+  {
+    "id": 78,
+    "name": "Kotlin (1.3.70)",
+    "is_archived": false,
+    "source_file": "Main.kt",
+    "compile_cmd": "/usr/local/share/judge0/languages/78/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/78/run"
+  },
+  {
+    "id": 79,
+    "name": "Objective-C (Clang 7.0.1)",
+    "is_archived": false,
+    "source_file": "main.m",
+    "compile_cmd": "/usr/local/share/judge0/languages/79/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/79/run"
+  },
+  {
+    "id": 80,
+    "name": "R (4.0.0)",
+    "is_archived": false,
+    "source_file": "script.r",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/80/run"
+  },
+  {
+    "id": 81,
+    "name": "Scala (2.13.2)",
+    "is_archived": false,
+    "source_file": "Main.scala",
+    "compile_cmd": "/usr/local/share/judge0/languages/81/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/81/run"
+  },
+  {
+    "id": 82,
+    "name": "SQL (SQLite 3.27.2)",
+    "is_archived": false,
+    "source_file": "script.sql",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/82/run"
+  },
+  {
+    "id": 83,
+    "name": "Swift (5.2.3)",
+    "is_archived": false,
+    "source_file": "Main.swift",
+    "compile_cmd": "/usr/local/share/judge0/languages/83/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/83/run"
+  },
+  {
+    "id": 84,
+    "name": "Visual Basic.Net (vbnc 0.0.0.5943)",
+    "is_archived": false,
+    "source_file": "Main.vb",
+    "compile_cmd": "/usr/local/share/judge0/languages/84/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/84/run"
+  },
+  {
+    "id": 85,
+    "name": "Perl (5.28.1)",
+    "is_archived": false,
+    "source_file": "script.pl",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/85/run"
+  },
+  {
+    "id": 86,
+    "name": "Clojure (1.10.1)",
+    "is_archived": false,
+    "source_file": "main.clj",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/86/run"
+  },
+  {
+    "id": 87,
+    "name": "F# (.NET Core SDK 3.1.202)",
+    "is_archived": false,
+    "source_file": "script.fsx",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/87/run"
+  },
+  {
+    "id": 88,
+    "name": "Groovy (3.0.3)",
+    "is_archived": false,
+    "source_file": "script.groovy",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/88/run"
+  },
+  {
+    "id": 89,
+    "name": "Multi-file program",
+    "is_archived": false,
+    "source_file": null,
+    "compile_cmd": "/usr/local/share/judge0/languages/89/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/89/run"
+  },
+  {
+    "id": 90,
+    "name": "Dart (2.19.2)",
+    "is_archived": false,
+    "source_file": "main.dart",
+    "compile_cmd": "/usr/local/share/judge0/languages/90/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/90/run"
+  },
+  {
+    "id": 91,
+    "name": "Java (JDK 17.0.6)",
+    "is_archived": false,
+    "source_file": "Main.java",
+    "compile_cmd": "/usr/local/share/judge0/languages/91/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/91/run"
+  },
+  {
+    "id": 92,
+    "name": "Python (3.11.2)",
+    "is_archived": false,
+    "source_file": "script.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/92/run"
+  },
+  {
+    "id": 93,
+    "name": "JavaScript (Node.js 18.15.0)",
+    "is_archived": false,
+    "source_file": "script.js",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/93/run"
+  },
+  {
+    "id": 94,
+    "name": "TypeScript (5.0.3)",
+    "is_archived": false,
+    "source_file": "script.ts",
+    "compile_cmd": "/usr/local/share/judge0/languages/94/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/94/run"
+  },
+  {
+    "id": 95,
+    "name": "Go (1.18.5)",
+    "is_archived": false,
+    "source_file": "main.go",
+    "compile_cmd": "/usr/local/share/judge0/languages/95/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/95/run"
+  },
+  {
+    "id": 96,
+    "name": "JavaFX (JDK 17.0.6, OpenJFX 22.0.2)",
+    "is_archived": false,
+    "source_file": "Main.java",
+    "compile_cmd": "/usr/local/share/judge0/languages/96/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/96/run"
+  },
+  {
+    "id": 97,
+    "name": "JavaScript (Node.js 20.17.0)",
+    "is_archived": false,
+    "source_file": "script.js",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/97/run"
+  },
+  {
+    "id": 98,
+    "name": "PHP (8.3.11)",
+    "is_archived": false,
+    "source_file": "script.php",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/98/run"
+  },
+  {
+    "id": 99,
+    "name": "R (4.4.1)",
+    "is_archived": false,
+    "source_file": "script.r",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/99/run"
+  },
+  {
+    "id": 100,
+    "name": "Python (3.12.5)",
+    "is_archived": false,
+    "source_file": "script.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/100/run"
+  },
+  {
+    "id": 101,
+    "name": "TypeScript (5.6.2)",
+    "is_archived": false,
+    "source_file": "script.ts",
+    "compile_cmd": "/usr/local/share/judge0/languages/101/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/101/run"
+  },
+  {
+    "id": 102,
+    "name": "JavaScript (Node.js 22.08.0)",
+    "is_archived": false,
+    "source_file": "script.js",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/102/run"
+  },
+  {
+    "id": 103,
+    "name": "C (GCC 14.1.0)",
+    "is_archived": false,
+    "source_file": "main.c",
+    "compile_cmd": "/usr/local/share/judge0/languages/103/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/103/run"
+  },
+  {
+    "id": 104,
+    "name": "C (Clang 18.1.8)",
+    "is_archived": false,
+    "source_file": "main.c",
+    "compile_cmd": "/usr/local/share/judge0/languages/104/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/104/run"
+  },
+  {
+    "id": 105,
+    "name": "C++ (GCC 14.1.0)",
+    "is_archived": false,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/share/judge0/languages/105/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/105/run"
+  },
+  {
+    "id": 106,
+    "name": "Go (1.22.0)",
+    "is_archived": false,
+    "source_file": "main.go",
+    "compile_cmd": "/usr/local/share/judge0/languages/106/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/106/run"
+  },
+  {
+    "id": 107,
+    "name": "Go (1.23.5)",
+    "is_archived": false,
+    "source_file": "main.go",
+    "compile_cmd": "/usr/local/share/judge0/languages/107/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/107/run"
+  },
+  {
+    "id": 108,
+    "name": "Rust (1.85.0)",
+    "is_archived": false,
+    "source_file": "main.rs",
+    "compile_cmd": "/usr/local/share/judge0/languages/108/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/108/run"
+  },
+  {
+    "id": 109,
+    "name": "Python (3.13.2)",
+    "is_archived": false,
+    "source_file": "script.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/109/run"
+  },
+  {
+    "id": 110,
+    "name": "C (Clang 19.1.7)",
+    "is_archived": false,
+    "source_file": "main.c",
+    "compile_cmd": "/usr/local/share/judge0/languages/110/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/110/run"
+  },
+  {
+    "id": 111,
+    "name": "Kotlin (2.1.10)",
+    "is_archived": false,
+    "source_file": "Main.kt",
+    "compile_cmd": "/usr/local/share/judge0/languages/111/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/111/run"
+  },
+  {
+    "id": 112,
+    "name": "Scala (3.4.2)",
+    "is_archived": false,
+    "source_file": "Main.scala",
+    "compile_cmd": "/usr/local/share/judge0/languages/112/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/112/run"
+  },
+  {
+    "id": 113,
+    "name": "Python (3.14.0)",
+    "is_archived": false,
+    "source_file": "script.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/113/run"
+  },
+  {
+    "id": 201,
+    "name": "C (Clang 10.0.1)",
+    "is_archived": false,
+    "source_file": "main.c",
+    "compile_cmd": "/usr/local/share/judge0/languages/201/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/201/run"
+  },
+  {
+    "id": 202,
+    "name": "C++ (Clang 10.0.1)",
+    "is_archived": false,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/share/judge0/languages/202/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/202/run"
+  },
+  {
+    "id": 203,
+    "name": "C3 (latest)",
+    "is_archived": false,
+    "source_file": "main.c3",
+    "compile_cmd": "/usr/local/share/judge0/languages/203/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/203/run"
+  },
+  {
+    "id": 204,
+    "name": "Java (OpenJDK 14.0.1)",
+    "is_archived": false,
+    "source_file": "Main.java",
+    "compile_cmd": "/usr/local/share/judge0/languages/204/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/204/run"
+  },
+  {
+    "id": 205,
+    "name": "Java Test (OpenJDK 14.0.1, JUnit Platform Console Standalone 1.6.2)",
+    "is_archived": false,
+    "source_file": "MainTest.java",
+    "compile_cmd": "/usr/local/share/judge0/languages/205/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/205/run"
+  },
+  {
+    "id": 206,
+    "name": "MPI (OpenRTE 3.1.3) with C (GCC 8.4.0)",
+    "is_archived": false,
+    "source_file": "main.c",
+    "compile_cmd": "/usr/local/share/judge0/languages/206/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/206/run"
+  },
+  {
+    "id": 207,
+    "name": "MPI (OpenRTE 3.1.3) with C++ (GCC 8.4.0)",
+    "is_archived": false,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/share/judge0/languages/207/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/207/run"
+  },
+  {
+    "id": 208,
+    "name": "MPI (OpenRTE 3.1.3) with Python (3.7.7)",
+    "is_archived": false,
+    "source_file": "script.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/208/run"
+  },
+  {
+    "id": 209,
+    "name": "Nim (stable)",
+    "is_archived": false,
+    "source_file": "main.nim",
+    "compile_cmd": "/usr/local/share/judge0/languages/209/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/209/run"
+  },
+  {
+    "id": 210,
+    "name": "Python for ML (3.7.7)",
+    "is_archived": false,
+    "source_file": "script.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/210/run"
+  },
+  {
+    "id": 211,
+    "name": "Bosque (latest)",
+    "is_archived": false,
+    "source_file": "main.bsq",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/211/run"
+  },
+  {
+    "id": 212,
+    "name": "C++ Test (GCC 8.4.0, Google Test 1.8.1)",
+    "is_archived": false,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/share/judge0/languages/212/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/212/run"
+  },
+  {
+    "id": 213,
+    "name": "C (Clang 9.0.1)",
+    "is_archived": false,
+    "source_file": "main.c",
+    "compile_cmd": "/usr/local/share/judge0/languages/213/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/213/run"
+  },
+  {
+    "id": 214,
+    "name": "C++ (Clang 9.0.1)",
+    "is_archived": false,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/share/judge0/languages/214/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/214/run"
+  },
+  {
+    "id": 215,
+    "name": "C++ Test (Clang 10.0.1, Google Test 1.8.1)",
+    "is_archived": false,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/share/judge0/languages/215/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/215/run"
+  },
+  {
+    "id": 221,
+    "name": "C# (.NET Core SDK 3.1.406)",
+    "is_archived": false,
+    "source_file": "Main.cs",
+    "compile_cmd": "/usr/local/share/judge0/languages/221/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/221/run"
+  },
+  {
+    "id": 222,
+    "name": "C# (Mono 6.12.0.122)",
+    "is_archived": false,
+    "source_file": "Main.cs",
+    "compile_cmd": "/usr/local/share/judge0/languages/222/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/222/run"
+  },
+  {
+    "id": 223,
+    "name": "C# Test (.NET Core SDK 3.1.406, NUnit 3.12.0)",
+    "is_archived": false,
+    "source_file": "Test.cs",
+    "compile_cmd": "/usr/local/share/judge0/languages/223/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/223/run"
+  },
+  {
+    "id": 224,
+    "name": "F# (.NET Core SDK 3.1.406)",
+    "is_archived": false,
+    "source_file": "script.fsx",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/224/run"
+  },
+  {
+    "id": 225,
+    "name": "Python for ML (3.11.2)",
+    "is_archived": false,
+    "source_file": "script.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/225/run"
+  },
+  {
+    "id": 226,
+    "name": "Python 2.7 (PyPy 7.3.12)",
+    "is_archived": false,
+    "source_file": "script.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/226/run"
+  },
+  {
+    "id": 227,
+    "name": "Python 3.9 (PyPy 7.3.12)",
+    "is_archived": false,
+    "source_file": "script.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/227/run"
+  },
+  {
+    "id": 228,
+    "name": "Python 3.10 (PyPy 7.3.12)",
+    "is_archived": false,
+    "source_file": "script.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/228/run"
+  },
+  {
+    "id": 229,
+    "name": "C# (.NET Core SDK 7.0.400)",
+    "is_archived": false,
+    "source_file": "Main.cs",
+    "compile_cmd": "/usr/local/share/judge0/languages/229/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/229/run"
+  },
+  {
+    "id": 230,
+    "name": "C# (.NET Core SDK 8.0.302)",
+    "is_archived": false,
+    "source_file": "Main.cs",
+    "compile_cmd": "/usr/local/share/judge0/languages/230/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/230/run"
+  },
+  {
+    "id": 231,
+    "name": "Python for ML (3.12.5)",
+    "is_archived": false,
+    "source_file": "script.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/231/run"
+  },
+  {
+    "id": 232,
+    "name": "Python for ML (3.13.2)",
+    "is_archived": false,
+    "source_file": "script.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/232/run"
+  },
+  {
+    "id": 233,
+    "name": "Python for ML (3.14.0)",
+    "is_archived": false,
+    "source_file": "script.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/233/run"
+  },
+  {
+    "id": 300,
+    "name": "C# (.NET SDK 11.0.100)",
+    "is_archived": false,
+    "source_file": "Main.cs",
+    "compile_cmd": "/usr/local/share/judge0/languages/300/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/300/run"
+  },
+  {
+    "id": 301,
+    "name": "F# (.NET SDK 11.0.100)",
+    "is_archived": false,
+    "source_file": "script.fsx",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/301/run"
+  },
+  {
+    "id": 302,
+    "name": "C# Test (.NET SDK 11.0.100, NUnit 5.0.0)",
+    "is_archived": false,
+    "source_file": "Test.cs",
+    "compile_cmd": "/usr/local/share/judge0/languages/302/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/302/run"
+  },
+  {
+    "id": 303,
+    "name": "C# (.NET SDK 10.0.404)",
+    "is_archived": false,
+    "source_file": "Main.cs",
+    "compile_cmd": "/usr/local/share/judge0/languages/303/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/303/run"
+  },
+  {
+    "id": 304,
+    "name": "F# (.NET SDK 10.0.404)",
+    "is_archived": false,
+    "source_file": "script.fsx",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/304/run"
+  },
+  {
+    "id": 305,
+    "name": "C# Test (.NET SDK 10.0.404, NUnit 5.0.0)",
+    "is_archived": false,
+    "source_file": "Test.cs",
+    "compile_cmd": "/usr/local/share/judge0/languages/305/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/305/run"
+  },
+  {
+    "id": 306,
+    "name": "C# (Mono 6.14.1)",
+    "is_archived": false,
+    "source_file": "Main.cs",
+    "compile_cmd": "/usr/local/share/judge0/languages/306/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/306/run"
+  },
+  {
+    "id": 307,
+    "name": "Ruby (4.0.10)",
+    "is_archived": false,
+    "source_file": "script.rb",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/307/run"
+  },
+  {
+    "id": 308,
+    "name": "C (GCC 16.2.0)",
+    "is_archived": false,
+    "source_file": "main.c",
+    "compile_cmd": "/usr/local/share/judge0/languages/308/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/308/run"
+  },
+  {
+    "id": 309,
+    "name": "C++ (GCC 16.2.0)",
+    "is_archived": false,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/share/judge0/languages/309/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/309/run"
+  },
+  {
+    "id": 310,
+    "name": "Fortran (GFortran 16.2.0)",
+    "is_archived": false,
+    "source_file": "main.f90",
+    "compile_cmd": "/usr/local/share/judge0/languages/310/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/310/run"
+  },
+  {
+    "id": 311,
+    "name": "C++ Test (GCC 16.2.0, Google Test 1.18.0)",
+    "is_archived": false,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/share/judge0/languages/311/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/311/run"
+  },
+  {
+    "id": 312,
+    "name": "MPI (Open MPI 5.0.11) with C (GCC 16.2.0)",
+    "is_archived": false,
+    "source_file": "main.c",
+    "compile_cmd": "/usr/local/share/judge0/languages/312/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/312/run"
+  },
+  {
+    "id": 313,
+    "name": "MPI (Open MPI 5.0.11) with C++ (GCC 16.2.0)",
+    "is_archived": false,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/share/judge0/languages/313/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/313/run"
+  },
+  {
+    "id": 314,
+    "name": "C (Clang 23.1.7)",
+    "is_archived": false,
+    "source_file": "main.c",
+    "compile_cmd": "/usr/local/share/judge0/languages/314/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/314/run"
+  },
+  {
+    "id": 315,
+    "name": "C++ (Clang 23.1.7)",
+    "is_archived": false,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/share/judge0/languages/315/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/315/run"
+  },
+  {
+    "id": 316,
+    "name": "Objective-C (Clang 23.1.7)",
+    "is_archived": false,
+    "source_file": "main.m",
+    "compile_cmd": "/usr/local/share/judge0/languages/316/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/316/run"
+  },
+  {
+    "id": 317,
+    "name": "C++ Test (Clang 23.1.7, Google Test 1.18.0)",
+    "is_archived": false,
+    "source_file": "main.cpp",
+    "compile_cmd": "/usr/local/share/judge0/languages/317/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/317/run"
+  },
+  {
+    "id": 318,
+    "name": "Python (3.15.2)",
+    "is_archived": false,
+    "source_file": "script.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/318/run"
+  },
+  {
+    "id": 319,
+    "name": "Python for ML (3.15.2)",
+    "is_archived": false,
+    "source_file": "script.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/319/run"
+  },
+  {
+    "id": 320,
+    "name": "MPI (Open MPI 5.0.11) with Python (3.15.2)",
+    "is_archived": false,
+    "source_file": "script.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/320/run"
+  },
+  {
+    "id": 321,
+    "name": "Python 3.12.15 (PyPy 8.1.1)",
+    "is_archived": false,
+    "source_file": "script.py",
+    "compile_cmd": null,
+    "run_cmd": "/usr/local/share/judge0/languages/321/run"
+  },
+  {
+    "id": 322,
+    "name": "Rust (1.100.1)",
+    "is_archived": false,
+    "source_file": "main.rs",
+    "compile_cmd": "/usr/local/share/judge0/languages/322/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/322/run"
+  },
+  {
+    "id": 323,
+    "name": "Java (OpenJDK 27.0.1.1)",
+    "is_archived": false,
+    "source_file": "Main.java",
+    "compile_cmd": "/usr/local/share/judge0/languages/323/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/323/run"
+  },
+  {
+    "id": 324,
+    "name": "Java Test (OpenJDK 27.0.1.1, JUnit Platform Console Standalone 6.1.3)",
+    "is_archived": false,
+    "source_file": "MainTest.java",
+    "compile_cmd": "/usr/local/share/judge0/languages/324/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/324/run"
+  },
+  {
+    "id": 325,
+    "name": "JavaFX (OpenJDK 27.0.1.1, OpenJFX 27.0.1.1)",
+    "is_archived": false,
+    "source_file": "Main.java",
+    "compile_cmd": "/usr/local/share/judge0/languages/325/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/325/run"
+  },
+  {
+    "id": 326,
+    "name": "Java (Temurin JDK 25.0.5.1+2)",
+    "is_archived": false,
+    "source_file": "Main.java",
+    "compile_cmd": "/usr/local/share/judge0/languages/326/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/326/run"
+  },
+  {
+    "id": 327,
+    "name": "Java Test (Temurin JDK 25.0.5.1+2, JUnit Platform Console Standalone 6.1.3)",
+    "is_archived": false,
+    "source_file": "MainTest.java",
+    "compile_cmd": "/usr/local/share/judge0/languages/327/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/327/run"
+  },
+  {
+    "id": 328,
+    "name": "JavaFX (Temurin JDK 25.0.5.1+2, OpenJFX 25.0.5.1)",
+    "is_archived": false,
+    "source_file": "Main.java",
+    "compile_cmd": "/usr/local/share/judge0/languages/328/compile",
+    "run_cmd": "/usr/local/share/judge0/languages/328/run"
+  }
+]

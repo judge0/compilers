@@ -11,7 +11,7 @@ fi
 
 directory=/image/usr/local/share/judge0/languages
 mkdir -p "$directory" /image/nix/store
-catalogs=()
+cp languages.json "$directory/languages.json"
 for id in "${ids[@]}"; do
     profile=$(nix-build --no-out-link --argstr language "$id")
     nix-store -qR "$profile" > /tmp/closure
@@ -20,9 +20,5 @@ for id in "${ids[@]}"; do
             cp -a "$path" /image/nix/store
         fi
     done < /tmp/closure
-    if [[ -d $profile/$id ]]; then
-        ln -s "$profile/$id" "$directory/$id"
-    fi
-    catalogs+=("$profile/languages.json")
+    ln -s "$profile/$id" "$directory/$id"
 done
-jq -s 'add' "${catalogs[@]}" > "$directory/languages.json"

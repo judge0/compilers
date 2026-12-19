@@ -1,6 +1,6 @@
 # Judge0 Compilers
 
-This repository builds Linux amd64 compiler images for [Judge0](https://github.com/judge0/judge0). A standalone image contains one language entry. The combined CE image contains the entries from both CE and the former Extra CE catalog. Both image types include [Isolate](https://github.com/ioi/isolate) and an execution catalog that tells a worker how to compile and run each entry.
+This repository builds Linux amd64 compiler images for [Judge0](https://github.com/judge0/judge0). A standalone image installs one language. The combined CE image installs all active languages. Both include [Isolate](https://github.com/ioi/isolate) and the complete [language catalog](languages.json).
 
 ## Quick start: build and test one entry
 
@@ -12,7 +12,15 @@ docker run --rm --network=none localhost/judge0-clang:9.0.1 cat /usr/local/share
 bin/run-tests docker 213
 ```
 
-The catalog contains one record. Look for `source_file: main.c` and two absolute paths under `/nix/store` in `compile_cmd` and `run_cmd`. The last command builds its own disposable image and tests those commands inside Isolate. It leaves the image you tagged in the first command alone.
+Find ID `213` in the catalog. Its source file is `main.c`. Its commands are `/usr/local/share/judge0/languages/213/compile` and `/usr/local/share/judge0/languages/213/run`. The last command builds a disposable image and tests both commands inside Isolate.
+
+## Language catalog
+
+Every image includes an exact copy of [languages.json](languages.json) at `/usr/local/share/judge0/languages/languages.json`. The array lists all IDs in numeric order. Each row has six fields: `id`, `name`, `is_archived`, `source_file`, `compile_cmd`, and `run_cmd`. Missing values use JSON `null`.
+
+An active language has a recipe in this repository. A standalone image lists every active language but installs only the selected one. Workers must skip archived rows first. For each active row, test whether `run_cmd` exists and is executable inside the image. If `compile_cmd` is non-null, run it before `run_cmd`. Archived commands are historical data. Never execute them.
+
+The initial catalog uses Judge0 CE’s [active](https://github.com/judge0/judge0/blob/master/db/languages/active.rb) and [archived](https://github.com/judge0/judge0/blob/master/db/languages/archived.rb) records and the additional recipes here. Maintain `languages.json` in this repository. When adding a recipe, add its active row in the same change. The build compares all active rows with the recipes, even for standalone images. When retiring a recipe, remove its registry entry and set `is_archived` to `true`. Keep the row’s ID and all other values. Never assign that ID to another language.
 
 ## Task guide for contributors and agents
 
@@ -28,8 +36,8 @@ The catalog contains one record. Look for `source_file: main.c` and two absolute
 
 1. **Select the recipe.** The [Clang recipe](languages/c-clang-9.0.1/config.toml) records the public ID, name, and source filename. Entry `213` expects `main.c`. Its compile recipe is `clang main.c -o main`; its run recipe is `./main`. Builds use the checked-in definitions and do not query the Judge0 APIs.
 2. **Resolve the toolchain.** [nix/toolchains.nix](nix/toolchains.nix) selects tools for the entry. Entry `213` uses toolchain key `10013` in [nix/pins.json](nix/pins.json). That key selects the Nixpkgs revision, package attribute `clang_9`, and expected version `9.0.1`. [default.nix](default.nix) checks the package version for this pin. Other entries can use custom packages or add tools such as a linker to their command path.
-3. **Generate the commands.** Nix writes a compile script and a run script. Each sets `PATH` for this entry before executing its recipe. The generated execution record retains `id`, `name`, and `source_file`, but replaces recipe text with the script paths in `compile_cmd` and `run_cmd`. A worker reads these paths from the image it uses. Do not copy a store path from another build.
-4. **Assemble the image.** [bin/install-languages](bin/install-languages) builds the entry and asks Nix for its *closure*: the store paths the result references, including dependencies. It copies those paths into `/image/nix/store`, links any entry-specific files, and writes the execution catalog. The Dockerfile copies `/image/` into the Ubuntu 26.04 runtime image. The final image uses the stored tools directly and needs no Nix daemon at runtime.
+3. Generate the commands. Nix writes a compile script and a run script. Each sets `PATH` for this entry before executing its recipe. Nix links the scripts into the entry’s directory under the names `compile` and `run`.
+4. Assemble the image. [bin/install-languages](bin/install-languages) builds the entry and asks Nix for its *closure*: the store paths the result references, including dependencies. It copies those paths into `/image/nix/store`, links the entry’s directory, and copies the catalog. The Dockerfile copies `/image/` into the Ubuntu 26.04 runtime image. The final image uses the stored tools directly and needs no Nix daemon at runtime.
 5. **Execute the entry.** Place `main.c` in the sandbox working directory. Invoke the catalog’s `compile_cmd` there. If compilation succeeds, invoke `run_cmd` in the same directory with the submission’s stdin. For this recipe, the `main` created by Clang is the executable that the run script starts. The test runner follows this path with the network disabled.
 
 ### Language directories and IDs
@@ -40,7 +48,7 @@ New entries use consecutive IDs starting at `300`. The first 29 use `300–328`,
 
 CE IDs are unchanged. Former Extra CE entries use `200 + original ID`. IDs `216–219` are unused because [Extra CE archived entries 16–19](https://extra-ce.judge0.com/languages/all). Visual Basic and multi-file programs keep their CE IDs, `84` and `89`. The retired `10000 + original ID` values are not aliases.
 
-Each config declares `id`, `name`, and `run`. Omit `compile` for entries without compilation, and omit `source_file` for multi-file submissions. The generated JSON catalog represents those absent fields as `null` and lists entries in numeric ID order. `toolchain` is an optional string key for shared Nix packaging. For example, [Java](languages/java-openjdk-14.0.1) and [JUnit](languages/java-test-openjdk-14.0.1-junit-platform-console-standalone-1.6.2) both select `"10004"`, but each directory contains its own test program.
+Each config declares `id`, `name`, and `run`. Omit `compile` for entries without compilation, and omit `source_file` for multi-file submissions. Set the corresponding catalog fields to `null`. `toolchain` is an optional string key for shared Nix packaging. For example, [Java](languages/java-openjdk-14.0.1) and [JUnit](languages/java-test-openjdk-14.0.1-junit-platform-console-standalone-1.6.2) both select `"10004"`, but each directory contains its own test program.
 
 For new entries, set `version_check` to a shell command that fails if the tool reports the wrong version. The image build runs it with the entry’s toolchain on `PATH`. For example, PyPy 8.1.1 on Linux x64 reports Python 3.12.15, so entry `321` uses that version in its name and test.
 
@@ -66,7 +74,7 @@ Omit `LANGUAGE`, or set it to `all`:
 docker build --platform linux/amd64 -t judge0/compilers:ce .
 ```
 
-The installer builds each selected entry separately. It copies a store path only once, even when several entries need it. Different toolchain versions can coexist because each entry’s scripts select their own tools. The installer combines the records into `/usr/local/share/judge0/languages/languages.json`. Read it with the same `cat` command as in the quick start, using the combined image tag.
+The installer builds each selected entry separately. It copies a store path only once, even when several entries need it. Different toolchain versions can coexist because each entry’s scripts select their own tools.
 
 Normal builds use a persistent `/nix` build cache. Tests select the `test-image` target instead. That target builds without the persistent mount and copies the runtime files into the same Ubuntu base. Both paths build Isolate from a pinned commit on upstream `master`. To update it, run `git ls-remote https://github.com/ioi/isolate.git refs/heads/master` and set `ISOLATE_REV` in the Dockerfile to the full commit ID. The build checks that the downloaded commit matches the pin.
 
@@ -91,7 +99,7 @@ Use a rootful engine on a Linux amd64 host with cgroup v2 and the `memory` and `
 | Full matrix | `bin/run-tests docker` | The runner tests each standalone image first and the combined image last. |
 | Runner cleanup | `tests/test-runner-cleanup docker` | Small local builds exercise cleanup without downloading toolchains. This suite needs a statically linked `/bin/busybox` on the host. |
 
-The runner reads the catalog from the built image and compares its size and each entry’s `id`, `name`, and `source_file` with the recipes. It uses the image’s commands for execution. Most fixtures compile once if needed, then run three times. Empty stdin must produce `hello, world`; `Ada` and `Grace` on stdin must produce `hello, Ada` and `hello, Grace`. The ordinary comparison includes the trailing newline.
+The runner compares the image catalog with `languages.json` byte for byte. It compares all active IDs with the recipes and the installed executable paths with the selected commands. It runs only the selected entries. Most fixtures compile once if needed, then run three times. Empty stdin must produce `hello, world`; `Ada` and `Grace` on stdin must produce `hello, Ada` and `hello, Grace`. The ordinary comparison includes the trailing newline.
 
 Plain Text (`43`) copies the fixture text to stdout. SQL (`82`) feeds `script.sql` to SQLite on stdin. Each has one fixed-output check. Framework fixtures check the greeting and a successful test result. Specialized fixtures exercise features such as NumPy imports and communication between MPI processes. To rebuild the binary fixture for `44`, compile [main.asm](languages/assembly-nasm-2.14.02/main.asm) with entry `45` and copy the resulting `main` to `languages/executable/a.out`.
 

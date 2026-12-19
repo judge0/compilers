@@ -33,10 +33,12 @@ with tempfile.TemporaryDirectory() as tmp, ExitStack() as records:
     (context / 'languages/fixture/config.toml').write_text(
         'id = 1\nname = "fixture"\nsource_file = "test"\nrun = "true"\n'
     )
-    row = dict(id=1, name='fixture', source_file='test', compile_cmd='', run_cmd='true')
+    row = dict(id=1, name='fixture', is_archived=False, source_file='test', compile_cmd=None,
+               run_cmd='/usr/local/share/judge0/languages/1/run')
     (context / 'languages.json').write_text(json.dumps([row]))
     recipe = ('FROM scratch AS test-image\nCOPY busybox /bin/busybox\n'
               'COPY busybox /bin/cat\nCOPY busybox /bin/sh\n'
+              'COPY busybox /usr/local/share/judge0/languages/1/run\n'
               'COPY languages.json /usr/local/share/judge0/languages/languages.json\n')
     dockerfile = context / 'Dockerfile'
     dockerfile.write_text(recipe)

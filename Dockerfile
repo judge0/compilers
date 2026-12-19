@@ -35,7 +35,7 @@ RUN getent group nixbld > /dev/null || groupadd --system nixbld
 RUN for n in 1 2 3 4; do useradd -M -r -g nixbld -G nixbld -s /usr/sbin/nologin "judge0-build$n"; done && \
     sed -i 's/^build-users-group =$/build-users-group = nixbld/' /etc/nix/nix.conf
 WORKDIR /build
-COPY default.nix ./
+COPY default.nix languages.json ./
 COPY languages ./languages
 COPY nix ./nix
 COPY bin/install-languages /usr/local/bin/install-languages

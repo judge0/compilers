@@ -60,22 +60,24 @@ let
         profile=/usr/local/share/judge0/languages/${id}
         ${body}
       '');
-  in {
-    inherit (entry) id name source_file;
-    compile_cmd = command "compile";
-    run_cmd = command "run";
-  };
-  catalog = pkgs.writeText "languages.json" (builtins.toJSON (map buildEntry selected));
+  in ''
+    ${import ./nix/resources.nix { inherit pkgs entry toolchains; }}
+    mkdir -p "$out/${id}"
+    ln -s ${command "run"} "$out/${id}/run"
+    ${lib.optionalString (entry.compile != null) ''
+      ln -s ${command "compile"} "$out/${id}/compile"
+    ''}
+  '';
 in
 assert lib.assertMsg (selected != []) "Unknown language ID ${language}";
 pkgs.runCommand "judge0-languages-${language}" {} ''
   mkdir -p "$out"
-  ln -s ${catalog} "$out/languages.json"
+  ln -s ${./languages.json} "$out/languages.json"
   ${lib.concatMapStringsSep "\n" (entry: lib.optionalString (entry ? version_check) ''
     (
       export PATH=${lib.makeBinPath (toolchains entry)}:$PATH HOME="$TMPDIR"
       ${entry.version_check}
     )
   '') selected}
-  ${lib.concatMapStringsSep "\n" (entry: import ./nix/resources.nix { inherit pkgs entry toolchains; }) selected}
+  ${lib.concatMapStringsSep "\n" buildEntry selected}
 ''
